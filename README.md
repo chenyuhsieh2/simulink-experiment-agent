@@ -8,6 +8,41 @@
 
 Assignment 2 baseline：[7529550](https://github.com/chenyuhsieh2/simulink-experiment-agent/commit/7529550)；v3.0 checkpoint：`1fe9bea`（`a3-validated-v1`）；本分支最終程式為 v3.1。
 
+## Project at a glance｜專案快速導覽
+
+> **Current scope:** read-only Simulink model discovery, evidence-driven task completion and bounded repair. No real MATLAB simulation yet.
+
+| 276 整合執行 | 31 機制／規則測試 | 78/78 已知案例回歸 | −53.5% 原始集平均延遲 |
+|---:|---:|---:|---:|
+
+**教師查核：** [作業三成果與限制](#a3-overview) · [建置](#a3-build) · [實驗](#a3-experiments) · [原始證據](#a3-evidence) · [英文作品集案例](docs/PORTFOLIO.md)
+
+| 作業規範 | 查核入口 |
+|---|---|
+| 更新後程式碼 | [Agent](agent.py)、[Tools](tools.py)、[Containerfile.a3](Containerfile.a3) |
+| 測試集 | [原始集 evaluator](evaluation/evaluate.py)、[挑戰集](evaluation/holdout.py)、[受控](evaluation/controlled_tests.py)、[規則](evaluation/planning_tests.py) |
+| Before / After 與實驗 | A3.1、A3.3–A3.5；[七組原始摘要](evidence/assignment3/final_experiment_summary.csv) |
+| 結論及限制 | A3.6；[英文案例](docs/PORTFOLIO.md) |
+
+### 回應前次教師回饋
+
+作業二評語要求統一雙工具對符號連結的處理。`list_simulink_models` 排除 symlink；`check_simulink_model` 拒絕查詢 symlink；兩工具均以 `is_dir()` 確認有效目錄。A3T09（符號連結清單）及 A3T11（models 為普通檔案）在 A 組各 0/3，B/C/D 各 3/3。A→B 的 36/42→42/42 說明工具修正的貢獻，不將其誤歸因於 Agent 機制。
+
+### 部署邊界（本階段）
+
+Agent、Python Tools、Planning、State、Verification、Repair 均在 Podman 內；Windows 主機提供 LM Studio LLM Server 與唯讀模型資料來源。MATLAB Runner 尚未實作；期末 Runner 的容器／授權部署方式須另與教師確認，並非本次已部署的例外。
+
+### Offline verification（不需要 LLM、MATLAB 或模型）
+
+```bash
+python evaluation/audit_evidence.py
+python evaluation/tool_smoke_tests.py
+```
+
+新增離線工具對照七組原始 CSV、276 筆既有評分、log 路徑與 metadata，重新計算延遲分布；不重新評分或推論。另以暫存空白檔案驗證兩工具的基本一致性，與歷史 307 次實驗分開統計。測試與結果：[audit](docs/a3_evidence_audit.txt)、[smoke](docs/a3_offline_smoke.txt)、[latency CSV](docs/a3_latency_statistics.csv)。這次文件修訂由 ChatGPT 協助，核心程式及歷史紀錄未變更。
+
+<a id="a3-overview"></a>
+
 ## A3.1 研究問題與機制改善
 
 在相同 LLM 與工具環境下，加入任務狀態管理、規則式驗證、有限修正及意圖範圍控制，能否改善模型查詢可靠性與執行效率？本作業延續原雙工具，沒有新增真實 MATLAB 模擬功能。
@@ -32,6 +67,8 @@ flowchart TD
 - v3.1：原子化解析引號內完整檔名、改善空格與中文檔名、辨識部分否定語句及英文模擬意圖，缺檔名時具體要求澄清；當已辨識出必要工具範圍時拒絕範圍外工具呼叫，並禁止明確辨識出的清單工具禁令。
 - 狀態：`COMPLETED`、`PARTIAL`、`FAILED`、`BLOCKED`、`UNSUPPORTED`、`NEEDS_CLARIFICATION`。符合預期的拒絕與異常處理可以是測試 PASS，並非實際完成模擬；`exists=False` 是有效查詢結果。
 
+<a id="a3-build"></a>
+
 ## A3.2 建置及執行（Windows PowerShell）
 
 前提：Podman machine 啟動、LM Studio 載入 `google/gemma-4-e4b` 並啟動 Port 1234；自行合法準備 `models/AEBTestBench.slx`（不納入 Git）。使用當前容器可存取的主機 IP。正式環境為 Podman 5.8.10、LM Studio 0.4.28、Gemma Q4_K_M、Python 3.11.18。
@@ -54,6 +91,8 @@ podman run --rm -it -e "LM_STUDIO_BASE_URL=$BaseUrl" -v "${PWD}/models:/app/mode
 ```
 
 範例：請逐一確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在，並分別回報結果。
+
+<a id="a3-experiments"></a>
 
 ## A3.3 實驗設計與重現
 
@@ -126,6 +165,26 @@ C 的 H04/H12 額外解析 Test.slx；H09 違反不要列出全部模型的指�
 A 2/8、C 8/8、D 8/8；C01–C06 由 FAIL 轉 PASS，C07 API 失敗與 C08 負向查詢維持 PASS。C04 新版直接依證據回答，避免進入原腳本的矛盾候選答案，不宣稱 LLM 自我反思。D 的新增規劃/範圍測試 7/7（規則測試）。E11 真實 Gemma Trace 顯示一次 Repair 補齊第二個查詢，但原始組的複合查詢亦已通過，不能宣稱該機制必然提升所有實際任務。
 
 整體任務 PASS = 原定答案 rubric（含任務範圍）符合、適用工具證據通過、無逾時或非零退出；N/A 表示未規定必要 Observation，仍審查答案。276 筆主要整合實驗均無逾時或非零退出。原始 `answer_grade=PENDING` 保留不覆寫；ChatGPT 輔助逐筆審查，非獨立盲評，評分有主觀限制。主要整合與機制測試合計 307 次，不含 Smoke Tests，不把異質測試合併計算成功率。
+
+### 延遲分布（從既有 CSV 離線重算）
+
+| Dataset / group | n | Mean | Median | Sample SD | P95 |
+|---|---:|---:|---:|---:|---:|
+| Original A | 42 | 9.998 | 8.123 | 4.577 | 16.091 |
+| Original B | 42 | 9.899 | 7.915 | 4.488 | 15.936 |
+| Original C | 42 | 5.286 | 5.412 | 2.917 | 10.745 |
+| Original D | 42 | 4.648 | 4.197 | 2.915 | 10.286 |
+| Challenge B | 36 | 6.861 | 5.817 | 2.596 | 12.093 |
+| Challenge C | 36 | 5.222 | 4.036 | 3.137 | 12.583 |
+| Challenge D | 36 | 3.324 | 3.006 | 1.692 | 7.458 |
+
+單位秒；P95 採 nearest rank（ceil(0.95n)），SD 為樣本標準差。原始 D 的 median 與 P95 亦低於 A，但這是小樣本描述統計，無法排除執行順序、暖機與任務組成影響。未做顯著性檢定。
+
+### E11 真實 Repair（v3.0，非 v3.1）
+
+[原始截圖](evidence/assignment3/after/E11_Enhanced_Agent_Task_Verification.png) 中，使用者要求逐一確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在。第一次工具回傳前者 `exists=True`；Verification 發現後者仍 pending，Repair 1/2 後取得 `exists=False`；pending 清空、狀態 COMPLETED，最後分別回報存在與不存在。Metrics：2 LLM calls / 2 tool attempts / 1 repair / 0 cache hits。這是單一實際執行證據，不是全體任務效益的因果證明。
+
+<a id="a3-evidence"></a>
 
 ## A3.5 原始證據與可追溯性
 

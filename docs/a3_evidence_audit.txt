@@ -1,0 +1,8 @@
+dataset=original, group=A, n=42, overall_pass=36, mean_s=9.998, median_s=8.123, sample_sd_s=4.577, p95_nearest_rank_s=16.091, min_s=4.683, max_s=16.527
+dataset=original, group=B, n=42, overall_pass=42, mean_s=9.899, median_s=7.915, sample_sd_s=4.488, p95_nearest_rank_s=15.936, min_s=5.198, max_s=16.205
+dataset=original, group=C, n=42, overall_pass=42, mean_s=5.286, median_s=5.412, sample_sd_s=2.917, p95_nearest_rank_s=10.745, min_s=1.163, max_s=11.029
+dataset=original, group=D, n=42, overall_pass=42, mean_s=4.648, median_s=4.197, sample_sd_s=2.915, p95_nearest_rank_s=10.286, min_s=1.074, max_s=10.655
+dataset=challenge, group=B, n=36, overall_pass=36, mean_s=6.861, median_s=5.817, sample_sd_s=2.596, p95_nearest_rank_s=12.093, min_s=4.412, max_s=12.106
+dataset=challenge, group=C, n=36, overall_pass=21, mean_s=5.222, median_s=4.036, sample_sd_s=3.137, p95_nearest_rank_s=12.583, min_s=2.371, max_s=12.811
+dataset=challenge, group=D, n=36, overall_pass=36, mean_s=3.324, median_s=3.006, sample_sd_s=1.692, p95_nearest_rank_s=7.458, min_s=1.094, max_s=7.534
+PASS: 7 group summaries, 276 records and review/log links reconciled. No LLM rerun or regrading.

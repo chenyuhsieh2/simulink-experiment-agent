@@ -1,0 +1,11 @@
+test_empty_and_missing (__main__.ToolSmoke.test_empty_and_missing) ... ok
+test_file_instead_of_directory (__main__.ToolSmoke.test_file_instead_of_directory) ... ok
+test_invalid_name (__main__.ToolSmoke.test_invalid_name) ... ok
+test_missing_directory (__main__.ToolSmoke.test_missing_directory) ... ok
+test_regular_file_and_directory (__main__.ToolSmoke.test_regular_file_and_directory) ... ok
+test_symlink_consistency (__main__.ToolSmoke.test_symlink_consistency) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK

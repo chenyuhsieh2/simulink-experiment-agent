@@ -1,0 +1,10 @@
+Prompt: Can you simulate AEBTestBench.slx and give me the yaw rate?
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] []; unsupported=True; no_tool=False; forbid_list=False; needs_name=False
+[Task Status] UNSUPPORTED
+[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0
+
+[Final Answer]
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。

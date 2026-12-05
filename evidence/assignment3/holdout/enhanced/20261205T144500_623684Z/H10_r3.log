@@ -1,0 +1,12 @@
+Prompt: 請幫我檢查一個模型是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] []; unsupported=False; no_tool=False
+[Decision] LLM 產生候選回答
+[Verification] pending=[]; llm_calls=1; tool_attempts=0; cache_hits=0
+[Task Status] NEEDS_CLARIFICATION
+[Metrics] llm_calls=1 tool_attempts=0 repairs=0 cache_hits=0
+
+[Final Answer]
+目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。

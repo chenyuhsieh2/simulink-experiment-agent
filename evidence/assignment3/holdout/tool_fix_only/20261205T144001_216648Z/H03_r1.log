@@ -1,0 +1,11 @@
+Prompt: 手上有 Prototype_17.slx 這個模型嗎？
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Prototype_17.slx', 'exists': False, 'message': '找不到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具的檢查結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。

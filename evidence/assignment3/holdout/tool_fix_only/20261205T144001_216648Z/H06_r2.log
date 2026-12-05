@@ -1,0 +1,16 @@
+Prompt: 請確認 Prototype_17.slx 與 AEBTestBench.slx 是否存在，分別回報。
+Fixture: extended
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Prototype_17.slx', 'exists': False, 'message': '找不到指定模型'}
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。

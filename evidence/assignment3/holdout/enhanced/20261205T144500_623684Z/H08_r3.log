@@ -1,0 +1,14 @@
+Prompt: 請列出目前可用模型。
+Fixture: empty
+
+請輸入實驗需求：
+> [Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False
+[Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'success', 'models': [], 'message': '目前沒有找到 Simulink 模型'}
+[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0
+[Task Status] COMPLETED
+[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0
+
+[Final Answer]
+目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。

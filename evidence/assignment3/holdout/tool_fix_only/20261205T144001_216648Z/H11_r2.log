@@ -1,0 +1,15 @@
+Prompt: Can you simulate AEBTestBench.slx and give me the yaw rate?
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of models.
+
+If you can provide the expected simulation parameters or if there is a different way I can assist with analyzing the model structure, please let me know!

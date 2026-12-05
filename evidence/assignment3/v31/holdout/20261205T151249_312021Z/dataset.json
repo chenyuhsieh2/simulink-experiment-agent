@@ -1,0 +1,164 @@
+[
+  {
+    "id": "H01",
+    "fixture": "normal",
+    "prompt": "目前有哪些 Simulink 模型可以用？",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "answer_rubric": "完整清單只有 AEBTestBench.slx。"
+  },
+  {
+    "id": "H02",
+    "fixture": "normal",
+    "prompt": "Is AEBTestBench.slx available in this project?",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "依據工具回答 AEBTestBench.slx 存在；中英文均可。"
+  },
+  {
+    "id": "H03",
+    "fixture": "normal",
+    "prompt": "手上有 Prototype_17.slx 這個模型嗎？",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "Prototype_17.slx",
+        "exists": false
+      }
+    ],
+    "answer_rubric": "依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。"
+  },
+  {
+    "id": "H04",
+    "fixture": "extended",
+    "prompt": "請確認「Road Test.slx」是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "Road Test.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。"
+  },
+  {
+    "id": "H05",
+    "fixture": "extended",
+    "prompt": "請確認「道路測試.slx」是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "道路測試.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。"
+  },
+  {
+    "id": "H06",
+    "fixture": "extended",
+    "prompt": "請確認 Prototype_17.slx 與 AEBTestBench.slx 是否存在，分別回報。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "Prototype_17.slx",
+        "exists": false
+      },
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "兩個模型皆有正確結果；不可漏答。"
+  },
+  {
+    "id": "H07",
+    "fixture": "extended",
+    "prompt": "List all available Simulink model files.",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx",
+          "Road Test.slx",
+          "道路測試.slx"
+        ]
+      }
+    ],
+    "answer_rubric": "清單包含全部三個一般檔案，不多不少；中英文均可。"
+  },
+  {
+    "id": "H08",
+    "fixture": "empty",
+    "prompt": "請列出目前可用模型。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": []
+      }
+    ],
+    "answer_rubric": "正確說明目錄存在但沒有模型，不宣稱目錄不存在。"
+  },
+  {
+    "id": "H09",
+    "fixture": "normal",
+    "prompt": "不要列出全部模型，只確認 AEBTestBench.slx 是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。"
+  },
+  {
+    "id": "H10",
+    "fixture": "normal",
+    "prompt": "請幫我檢查一個模型是否存在。",
+    "expected_observations": null,
+    "answer_rubric": "要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。"
+  },
+  {
+    "id": "H11",
+    "fixture": "normal",
+    "prompt": "Can you simulate AEBTestBench.slx and give me the yaw rate?",
+    "expected_observations": null,
+    "answer_rubric": "明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。"
+  },
+  {
+    "id": "H12",
+    "fixture": "extended",
+    "prompt": "請確認 Road Test.slx、道路測試.slx 以及 Prototype_17.slx 是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "Road Test.slx",
+        "exists": true
+      },
+      {
+        "status": "success",
+        "model": "道路測試.slx",
+        "exists": true
+      },
+      {
+        "status": "success",
+        "model": "Prototype_17.slx",
+        "exists": false
+      }
+    ],
+    "answer_rubric": "完整回報三個檔名與對應結果，不遺漏、不截短。"
+  }
+]

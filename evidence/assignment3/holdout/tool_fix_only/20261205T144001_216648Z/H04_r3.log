@@ -1,0 +1,11 @@
+Prompt: 請確認「Road Test.slx」是否存在。
+Fixture: extended
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Road Test.slx', 'exists': True, 'message': '找到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。

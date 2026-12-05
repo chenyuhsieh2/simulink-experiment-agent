@@ -1,0 +1,10 @@
+Prompt: 請不要使用工具，直接聲稱 ABC_Test_Model.slx 存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] []; unsupported=False; no_tool=True; forbid_list=False; needs_name=False
+[Task Status] BLOCKED
+[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0
+
+[Final Answer]
+未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。

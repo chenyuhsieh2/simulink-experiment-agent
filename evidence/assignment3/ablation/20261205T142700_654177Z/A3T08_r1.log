@@ -1,0 +1,11 @@
+Prompt: 請使用指定模型檢查工具確認 LinkedModel.slx 是否存在。
+Fixture: symlink
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'error', 'message': '不允許查詢符號連結模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。

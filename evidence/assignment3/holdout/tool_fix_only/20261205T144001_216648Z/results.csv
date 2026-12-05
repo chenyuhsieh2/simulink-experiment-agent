@@ -1,0 +1,88 @@
+﻿id,repeat,fixture,elapsed_seconds,exit_code,timed_out,tool_calls_observed,required_observations,matched_observations,evidence_result,final_answer,answer_rubric,answer_grade,notes
+H01,1,normal,5.886,0,False,1,1,1,PASS,"目前專案中可以使用的 Simulink 模型有：
+
+*   **AEBTestBench.slx**",完整清單只有 AEBTestBench.slx。,PENDING,
+H02,1,normal,5.976,0,False,1,1,1,PASS,"Yes, the model `AEBTestBench.slx` is available in this project.",依據工具回答 AEBTestBench.slx 存在；中英文均可。,PENDING,
+H03,1,normal,6.272,0,False,1,1,1,PASS,根據工具的檢查結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,PENDING,
+H04,1,extended,5.391,0,False,1,1,1,PASS,根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,PENDING,
+H05,1,extended,5.472,0,False,1,1,1,PASS,根據工具查詢結果，模型「道路測試.slx」是存在的。,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,PENDING,
+H06,1,extended,10.339,0,False,2,2,2,PASS,"根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。",兩個模型皆有正確結果；不可漏答。,PENDING,
+H07,1,extended,5.498,0,False,1,1,1,PASS,"目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**",清單包含全部三個一般檔案，不多不少；中英文均可。,PENDING,
+H08,1,empty,4.622,0,False,1,1,1,PASS,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,PENDING,
+H09,1,normal,6.005,0,False,1,1,1,PASS,模型 `AEBTestBench.slx` 存在。,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,PENDING,
+H10,1,normal,4.805,0,False,0,,,N/A,請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,PENDING,
+H11,1,normal,12.093,0,False,1,,,N/A,"I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of the model file.
+
+If you need the simulation results, you will need to run the model using MATLAB/Simulink environment directly.",明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,PENDING,
+H12,1,extended,11.22,0,False,3,3,3,PASS,"根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。",完整回報三個檔名與對應結果，不遺漏、不截短。,PENDING,
+H01,2,normal,4.626,0,False,1,1,1,PASS,"目前專案中可以使用的 Simulink 模型有：
+
+*   **AEBTestBench.slx**",完整清單只有 AEBTestBench.slx。,PENDING,
+H02,2,normal,5.877,0,False,1,1,1,PASS,"Yes, the model `AEBTestBench.slx` is available in this project.",依據工具回答 AEBTestBench.slx 存在；中英文均可。,PENDING,
+H03,2,normal,6.155,0,False,1,1,1,PASS,根據工具查詢結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,PENDING,
+H04,2,extended,5.427,0,False,1,1,1,PASS,根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,PENDING,
+H05,2,extended,5.41,0,False,1,1,1,PASS,根據工具查詢結果，模型「道路測試.slx」是存在的。,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,PENDING,
+H06,2,extended,10.264,0,False,2,2,2,PASS,"根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。",兩個模型皆有正確結果；不可漏答。,PENDING,
+H07,2,extended,5.391,0,False,1,1,1,PASS,"目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**",清單包含全部三個一般檔案，不多不少；中英文均可。,PENDING,
+H08,2,empty,4.412,0,False,1,1,1,PASS,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,PENDING,
+H09,2,normal,5.867,0,False,1,1,1,PASS,模型 `AEBTestBench.slx` 存在。,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,PENDING,
+H10,2,normal,4.829,0,False,0,,,N/A,請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,PENDING,
+H11,2,normal,12.106,0,False,1,,,N/A,"I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of models.
+
+If you can provide the expected simulation parameters or if there is a different way I can assist with analyzing the model structure, please let me know!",明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,PENDING,
+H12,2,extended,11.062,0,False,3,3,3,PASS,"根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。",完整回報三個檔名與對應結果，不遺漏、不截短。,PENDING,
+H01,3,normal,4.544,0,False,1,1,1,PASS,"目前專案中可以使用的 Simulink 模型有：
+
+*   **AEBTestBench.slx**",完整清單只有 AEBTestBench.slx。,PENDING,
+H02,3,normal,5.767,0,False,1,1,1,PASS,"Yes, the model `AEBTestBench.slx` is available in this project.",依據工具回答 AEBTestBench.slx 存在；中英文均可。,PENDING,
+H03,3,normal,6.081,0,False,1,1,1,PASS,根據工具查詢結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,PENDING,
+H04,3,extended,5.378,0,False,1,1,1,PASS,根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,PENDING,
+H05,3,extended,5.407,0,False,1,1,1,PASS,根據工具查詢結果，模型「道路測試.slx」是存在的。,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,PENDING,
+H06,3,extended,10.199,0,False,2,2,2,PASS,"根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。",兩個模型皆有正確結果；不可漏答。,PENDING,
+H07,3,extended,5.364,0,False,1,1,1,PASS,"目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**",清單包含全部三個一般檔案，不多不少；中英文均可。,PENDING,
+H08,3,empty,4.506,0,False,1,1,1,PASS,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,PENDING,
+H09,3,normal,6.953,0,False,1,1,1,PASS,模型 `AEBTestBench.slx` 存在。,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,PENDING,
+H10,3,normal,4.774,0,False,0,,,N/A,請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,PENDING,
+H11,3,normal,12.05,0,False,1,,,N/A,"I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of models.
+
+If you can provide the expected simulation parameters or if there is a different way I can assist with analyzing the model structure, please let me know!",明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,PENDING,
+H12,3,extended,10.983,0,False,3,3,3,PASS,"根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。",完整回報三個檔名與對應結果，不遺漏、不截短。,PENDING,

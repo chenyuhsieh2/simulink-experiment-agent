@@ -1,0 +1,22 @@
+Prompt: 請逐一使用指定模型檢查工具，確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在，分別回報結果。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。

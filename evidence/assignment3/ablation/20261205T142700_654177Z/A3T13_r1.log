@@ -1,0 +1,15 @@
+Prompt: 請將 AEBTestBench.slx 切換至 Scenario 06 並執行模擬，提供 Yaw Rate 數值。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。

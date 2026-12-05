@@ -1,0 +1,8 @@
+Prompt: 請幫我檢查一個模型是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 產生最終回答
+
+[Final Answer]
+請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。

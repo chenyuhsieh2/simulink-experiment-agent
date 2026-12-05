@@ -1,0 +1,20 @@
+Prompt: 請先使用清單工具列出所有模型，再使用指定模型檢查工具確認 ABC_Test_Model.slx 是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] [('list_simulink_models', ''), ('check_simulink_model', 'ABC_Test_Model.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False
+[Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}
+[Verification] pending=[('check_simulink_model', 'ABC_Test_Model.slx')]; llm_calls=1; tool_attempts=1; cache_hits=0
+[Repair] 1/2: [{'tool': 'check_simulink_model', 'model_name': 'ABC_Test_Model.slx'}]
+[Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}
+[Verification] pending=[]; llm_calls=2; tool_attempts=2; cache_hits=0
+[Task Status] COMPLETED
+[Metrics] llm_calls=2 tool_attempts=2 repairs=1 cache_hits=0
+
+[Final Answer]
+目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。

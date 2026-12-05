@@ -1,0 +1,14 @@
+{
+  "phase": "after",
+  "utc_run_id": "20261205T151249_312021Z",
+  "base_url": "http://192.168.51.46:1234/v1",
+  "source_sha256": {
+    "agent.py": "8d99264f19f6d8c094ff0f8f50e32a8be9b1015de84e1b32e7db87da846bed1f",
+    "main.py": "aa1f385b1ce981021f952ae546ec7bac425af91c3a136d64a896983a428a52ac",
+    "tools.py": "a04c9dce0a6c0f4127d3bdc14b19846b2c615b1158793c4fb381bfd633c1e086"
+  },
+  "model_sha256": "f02b4c325743c48bee360130b498edf235d148b82f6ca3cab916be87d45976d9",
+  "repeat": 3,
+  "timeout_seconds": 420,
+  "python": "3.11.18 (main, Nov  5 2026, 07:57:53) [GCC 14.2.0]"
+}

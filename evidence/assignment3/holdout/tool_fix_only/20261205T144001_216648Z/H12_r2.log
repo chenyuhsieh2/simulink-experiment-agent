@@ -1,0 +1,19 @@
+Prompt: 請確認 Road Test.slx、道路測試.slx 以及 Prototype_17.slx 是否存在。
+Fixture: extended
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Road Test.slx', 'exists': True, 'message': '找到指定模型'}
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': '道路測試.slx', 'exists': True, 'message': '找到指定模型'}
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Prototype_17.slx', 'exists': False, 'message': '找不到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。

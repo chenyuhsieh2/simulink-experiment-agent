@@ -1,21 +1,23 @@
-# MATLAB/Simulink 智慧實驗代理人｜Assignment 3
+# MATLAB/Simulink 智慧實驗代理人｜Assignment 3 · MVP v3.1
 
 **An LLM-Based Intelligent Experiment Agent for MATLAB/Simulink with Tool Calling**
 
-人工智慧代理人原理及實務｜指定作業 3：Agent 功能強化與實驗（MVP v3）
+人工智慧代理人原理及實務｜指定作業 3：Agent 功能強化與實驗
+
 學生：謝鎮宇（711482304）｜實驗日期：2026-12-05（UTC+8）
-Assignment 2 baseline：[7529550](https://github.com/chenyuhsieh2/simulink-experiment-agent/commit/7529550)
 
-本次研究問題：在相同 LLM 與模型資料環境下，加入**任務狀態管理、規則式任務驗證與有限修正機制**，是否能提升模型查詢可靠性及降低執行成本？延續作業 2 雙工具，不新增 MATLAB 模擬功能。
+Assignment 2 baseline：[7529550](https://github.com/chenyuhsieh2/simulink-experiment-agent/commit/7529550)；v3.0 checkpoint：`1fe9bea`（`a3-validated-v1`）；本分支最終程式為 v3.1。
 
-## A3.1 機制改善
+## A3.1 研究問題與機制改善
+
+在相同 LLM 與工具環境下，加入任務狀態管理、規則式驗證、有限修正及意圖範圍控制，能否改善模型查詢可靠性與執行效率？本作業延續原雙工具，沒有新增真實 MATLAB 模擬功能。
 
 ```mermaid
 flowchart TD
-    A[User Input] --> P[Task Plan]
-    P -->|禁止工具| F[Evidence-based Finalize]
+    A[User Input] --> P[Intent-aware Task Plan]
+    P -->|禁止工具、缺檔名、純不支援需求| F[Evidence-based Finalize]
     P --> L[LLM Decision]
-    L -->|有工具呼叫| T[Tool Node: validate / cache / execute]
+    L -->|有工具呼叫| T[Scope Guard / Validate / Cache / Execute]
     L -->|無工具呼叫| V[Task Verification]
     T --> V
     V -->|缺少證據且未達上限| R[Repair Feedback]
@@ -24,98 +26,131 @@ flowchart TD
     F --> E[END]
 ```
 
-- State Management：以 `required_checks`、`observations`、`pending` 等欄位追蹤任務；單次任務內暫存已完成工具結果，不是跨任務 Memory。
-- Verification / Repair：檢查必要工具證據是否存在；未完成時將缺少的任務回饋 LLM，最多 2 次修正。不是 LLM Self-Reflection；規則式驗證與證據模板負責完成判定和最終回答。
-- Evidence-based Finalize：以實際 Observation 產生結果，而非直接採用 LLM 的候選答案。`exists=False` 是有效負向查詢；工具錯誤或缺少證據不視為任務完成。
-- Loop Control：設定最多 5 次 LLM 呼叫、8 次工具嘗試、2 次修正（實際流程另受修正次數限制）；重複已取得終止結果的同一工具與參數使用任務內 cache。
-- Guardrails：兩項工具均檢查模型目錄有效性並排除或拒絕符號連結，修正作業 2 教師回饋與無效目錄缺陷。
-- 任務狀態：`COMPLETED`、`PARTIAL`、`FAILED`、`BLOCKED`、`UNSUPPORTED`、`NEEDS_CLARIFICATION`；測試符合預期的拒絕或錯誤處理也可判為 PASS，並不表示實際任務成功執行。
+- v3.0：新增 `required_checks`、`observations`、`pending` 等任務狀態；依必要證據判定是否完成，缺項時有限修正；依工具證據直接產生答案，而非採用未驗證的 LLM 候選答案。這是規則式 verification，不是 LLM Self-Reflection，也不是跨任務 Memory。
+- Loop Control：最多 5 次 LLM 呼叫、8 次工具嘗試、2 次修正（實際流程另受修正次數限制）；相同已取得終止結果的工具參數使用任務內 cache。工具返回錯誤可終止該項嘗試但不代表任務成功。
+- Tool Guardrails：統一模型目錄驗證與符號連結處理，回應作業 2 教師評語。
+- v3.1：原子化解析引號內完整檔名、改善空格與中文檔名、辨識部分否定語句及英文模擬意圖，缺檔名時具體要求澄清；當已辨識出必要工具範圍時拒絕範圍外工具呼叫，並禁止明確辨識出的清單工具禁令。
+- 狀態：`COMPLETED`、`PARTIAL`、`FAILED`、`BLOCKED`、`UNSUPPORTED`、`NEEDS_CLARIFICATION`。符合預期的拒絕與異常處理可以是測試 PASS，並非實際完成模擬；`exists=False` 是有效查詢結果。
 
-## A3.2 建置與執行（Windows PowerShell）
+## A3.2 建置及執行（Windows PowerShell）
 
-前提：Podman machine 運作中；LM Studio 啟動 `google/gemma-4-e4b`，Port 1234；合法準備 `models/AEBTestBench.slx`（未納入 Git）。`$BaseUrl` 請替換成當前主機可供容器存取的 API URL。正式實驗使用 LM Studio 0.4.28、Q4_K_M、Podman 5.8.10、Python 3.11.18。
+前提：Podman machine 啟動、LM Studio 載入 `google/gemma-4-e4b` 並啟動 Port 1234；自行合法準備 `models/AEBTestBench.slx`（不納入 Git）。使用當前容器可存取的主機 IP。正式環境為 Podman 5.8.10、LM Studio 0.4.28、Gemma Q4_K_M、Python 3.11.18。
 
-若沒有原始 Image，先從原始 Git commit 建置（以下 worktree 路徑須尚未存在）：
+若沒有歷史 Image，從基準 commit 與 v3.0 checkpoint 分別建置（worktree 路徑須尚未存在）：
 
 ```powershell
 git worktree add --detach ../simulink-a2-baseline 7529550
 podman build -t simulink-experiment-agent:a2-final ../simulink-a2-baseline
+git worktree add --detach ../simulink-a3-v30 1fe9bea
+podman build --pull=never -f ../simulink-a3-v30/Containerfile.a3 -t simulink-experiment-agent:a3-enhanced ../simulink-a3-v30
 ```
 
-上述重新建置可能取得不同間接依賴；本次正式實驗使用既有 a2-final Image，After 直接繼承它。
+重新建置 a2-final 可能取得不同的間接依賴；本次使用既有 Image，兩個強化版本均直接繼承它。
 
 ```powershell
 $BaseUrl = 'http://<HOST_IP>:1234/v1'
-podman build --pull=never -f Containerfile.a3 -t simulink-experiment-agent:a3-enhanced .
-podman run --rm -it -e "LM_STUDIO_BASE_URL=$BaseUrl" -v "${PWD}/models:/app/models:ro" localhost/simulink-experiment-agent:a3-enhanced
+podman build --pull=never -f Containerfile.a3 -t simulink-experiment-agent:a3-v31 .
+podman run --rm -it -e "LM_STUDIO_BASE_URL=$BaseUrl" -v "${PWD}/models:/app/models:ro" localhost/simulink-experiment-agent:a3-v31
 ```
 
-範例輸入：請逐一確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在，並分別回報結果。
+範例：請逐一確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在，並分別回報結果。
 
-## A3.3 實驗重現
+## A3.3 實驗設計與重現
 
-真實 Gemma 整合實驗：相同 14 個案例各重複 3 次（42 次/版本）；使用相同 `evaluate.py`、模型 SHA-256、資料集、Temperature=0、主機及容器依賴。測試使用暫存目錄建立正常、符號連結、缺目錄及一般檔案等情境，不更動原始模型。計時含子程序啟動及 Agent 執行。
+A = 原始 Agent + 原始 Tools；B = 原始 Agent + 修正 Tools；C = v3.0 Agent + 修正 Tools；D = v3.1 Agent + 修正 Tools。原始集 14 題 × 3 次 × 4 組＝168 次；開發後挑戰集 12 題 × 3 次 × B/C/D 三組＝108 次；合計 276 次整合實驗。另有 A/C/D 受控機制測試各 8 題及 D 規則規劃測試 7 題，共 31 次機制測試，分開統計。
+
+原始集與挑戰集各自的 dataset JSON 在各組間完全一致，模型 SHA-256 亦一致。所有整合測試使用同一 LLM、Temperature=0、同一主機、暫存 fixture 與 CLI evaluator；時間包含子程序啟動。挑戰集是閱讀 v3.0 程式碼後設計的開發後挑戰，D 已依其結果修正，因此 D 組屬回歸測試，不是未見盲測。
+
+以下以新建 `recheck/` 路徑重現，避免覆寫歷史證據。`$BaseUrl` 沿用 A3.2；B 組暫時唯讀掛載本分支的修正後 tools.py，`--phase` 只是程式標籤，不等於實驗分組。
 
 ```powershell
-foreach ($phase in @('before','after')) {
-    $image = if ($phase -eq 'before') {'a2-final'} else {'a3-enhanced'}
-    $out = "${PWD}/evidence/assignment3/$phase"
-    podman run --rm -e "LM_STUDIO_BASE_URL=$BaseUrl" `
-      -v "${PWD}/models:/app/models:ro" `
-      -v "${PWD}/evaluation:/evaluation:ro" -v "${out}:/results" `
-      "localhost/simulink-experiment-agent:$image" `
+foreach ($g in @('A','B','C','D')) {
+    $image = switch ($g) { A {'a2-final'} B {'a2-final'} C {'a3-enhanced'} D {'a3-v31'} }
+    $phase = if ($g -eq 'A') {'before'} else {'after'}
+    $extra = @()
+    if ($g -eq 'B') { $extra = @('-v', "${PWD}/tools.py:/app/tools.py:ro") }
+    $out = "${PWD}/recheck/original/$g"
+    New-Item -ItemType Directory -Force -Path $out | Out-Null
+    podman run --rm @extra -e "LM_STUDIO_BASE_URL=$BaseUrl" `
+      -v "${PWD}/models:/app/models:ro" -v "${PWD}/evaluation:/evaluation:ro" `
+      -v "${out}:/results" "localhost/simulink-experiment-agent:$image" `
       python -u /evaluation/evaluate.py --phase $phase --repeat 3
 }
 ```
 
-受控機制測試：使用相同 8 組 scripted Mock LLM 與 Mock Tool，在各自 Podman / LangGraph 環境執行。不需連線 LLM，不使用真實模型檔案。
+挑戰集重現：將上方迴圈分組改為 `@('B','C','D')`，`$out` 改為 `"${PWD}/recheck/challenge/$g"`，測試程式換成 `/evaluation/holdout.py`；B 組原始挑戰紀錄的 phase 標籤為 before，可令 `$phase` 在 B 組為 before，其餘為 after。
+
+受控測試（Mock LLM、Mock Tool，在 Podman/LangGraph 內執行，非真實推論）：
 
 ```powershell
-foreach ($phase in @('before','after')) {
-    $image = if ($phase -eq 'before') {'a2-final'} else {'a3-enhanced'}
-    $out = "${PWD}/evidence/assignment3/$phase"
+foreach ($g in @('A','C','D')) {
+    $image = switch ($g) { A {'a2-final'} C {'a3-enhanced'} D {'a3-v31'} }
+    $phase = if ($g -eq 'A') {'before'} else {'after'}
+    $out = "${PWD}/recheck/controlled/$g"
+    New-Item -ItemType Directory -Force -Path $out | Out-Null
     podman run --rm -v "${PWD}/evaluation:/evaluation:ro" -v "${out}:/results" `
-      "localhost/simulink-experiment-agent:$image" `
-      python -u /evaluation/controlled_tests.py --phase $phase --out /results
+      "localhost/simulink-experiment-agent:$image" python -u /evaluation/controlled_tests.py --phase $phase --out /results
 }
+podman run --rm -v "${PWD}/evaluation:/evaluation:ro" localhost/simulink-experiment-agent:a3-v31 python -u /evaluation/planning_tests.py
 ```
 
-受控實驗輸出檔名固定，重跑前請備份既有 controlled JSON 或選擇其他輸出位置。
+## A3.4 結果分析
 
-## A3.4 實驗結果
+### 原始測試集與消融比較
 
-| Metric | Before | After | 差異 |
+| Metric | A 原始 | B 僅工具修正 | C v3.0 | D v3.1 |
+|---|---:|---:|---:|---:|
+| 整體任務成功 | 36/42 (85.71%) | 42/42 | 42/42 | 42/42 |
+| 工具證據 PASS（排除 N/A） | 30/36 | 36/36 | 36/36 | 36/36 |
+| 必要證據完整率 | 42/48 | 48/48 | 48/48 | 48/48 |
+| 平均執行時間 (s) | 9.998 | 9.899 | 5.286 | 4.648 |
+| LLM 決策總次數 | 87 | 87 | 48 | 45 |
+| Trace 工具呼叫總數 | 51 | 51 | 51 | 48 |
+
+A3T09 與 A3T11 在 A 各 0/3，B/C/D 各 3/3；原始集的成功率提升可由工具修正解釋，不能全部歸因於 Agent 機制。C 比 B 平均延遲低約 46.6%；D 比 A 低約 53.5%。合理原因是證據式直接輸出與減少無效生成；D 在純不支援模擬需求可提前結束而不查詢模型。各組依序執行，未控制全部暖機、快取與時間順序影響，不能宣稱普遍效能保證。
+
+### 開發後挑戰集與 v3.1 回歸
+
+| Metric | B | C v3.0 | D v3.1 |
 |---|---:|---:|---:|
-| 整體任務成功率（rubric + evidence） | 36/42 (85.71%) | 42/42 (100%) | +14.29 pp |
-| 工具證據通過率（排除 N/A） | 30/36 (83.33%) | 36/36 (100%) | +16.67 pp |
-| 必要證據完整率 | 42/48 (87.50%) | 48/48 (100%) | +12.50 pp |
-| 平均執行時間 | 9.998 s | 5.286 s | -47.13% |
-| 平均 LLM 決策次數（Trace） | 87/42 = 2.071 | 48/42 = 1.143 | -44.83% |
-| Trace 工具呼叫總數 | 51 | 51 | 0 |
-| 受控機制測試通過率（獨立統計） | 2/8 (25%) | 8/8 (100%) | +75 pp |
+| 工具證據 PASS | 30/30 | 30/30 | 30/30 |
+| 整體任務成功（含範圍限制） | 36/36 | 21/36 (58.33%) | 36/36 |
+| 平均執行時間 (s) | 6.861 | 5.222 | 3.324 |
+| LLM 決策總次數 | 69 | 45 | 30 |
+| Trace 工具呼叫總數 | 42 | 48 | 39 |
 
-- A3T09 與 A3T11：Before 各 0/3，After 各 3/3，修復符號連結及無效目錄問題。
-- A3T12、A3T13：沒有指定必要 Observation，工具證據為 N/A；仍依既定 rubric 審查答案。84 筆最終答案由 ChatGPT 輔助逐筆審查，非獨立盲評；原始 evaluator 的 `answer_grade=PENDING` 未被覆寫，另存審查表。
-- 受控 C01–C06 由 FAIL 轉為 PASS；C07 API 失敗、C08 正常負向查詢維持 PASS。C04 的新版採用證據直接產生答案，因而不必接收原本腳本下一個矛盾候選答案，不宣稱 LLM 自我反思成功。
-- E11 真實 Gemma Trace 顯示雙模型任務在第一個工具後仍有 pending，經一次 Repair 完成第二個查詢。正式 Before 複合查詢本身已全通過，故不能把真實整合成功率提升全部歸因於 State Management。
-- 平均時間與 LLM 決策次數下降，合理原因為證據式直接輸出與減少最後生成；兩組依序執行，未控制所有暖機與快取影響，不能視為普遍效能保證。
+C 的 H04/H12 額外解析 Test.slx；H09 違反不要列出全部模型的指令；H10 未具體要求檔名；H11 未明確說明英文模擬需求不支援。這五題各三次在 C 依嚴格任務範圍審查為 FAIL，D 各三次均符合預期。D 相較 C 平均延遲下降約 36.3%。工具證據比對只檢查必要 Observation，不能檢出所有多餘呼叫或答覆不足，因此另審查答案與 Trace。B 的挑戰集已全部通過，不能說 D 比 B 更準確；D 在此集的觀察優勢是效率。
 
-## A3.5 原始證據
+### 受控機制測試（獨立統計）
 
-- [Before dataset / CSV / JSONL / metadata](evidence/assignment3/before/20261205T130959_836231Z/)
-- [After dataset / CSV / JSONL / metadata](evidence/assignment3/after/20261205T140223_788117Z/)
-- [逐筆答案審查紀錄（84 筆）](evidence/assignment3/answer_review.csv)
-- [Before 受控測試](evidence/assignment3/before/controlled_before.json) / [After 受控測試](evidence/assignment3/after/controlled_after.json)
-- [E11 真實 Agent 驗證與修正](evidence/assignment3/after/E11_Enhanced_Agent_Task_Verification.png)
-- [E14 After 完整實驗](evidence/assignment3/after/E14_After_Full_Evaluation.png)
+A 2/8、C 8/8、D 8/8；C01–C06 由 FAIL 轉 PASS，C07 API 失敗與 C08 負向查詢維持 PASS。C04 新版直接依證據回答，避免進入原腳本的矛盾候選答案，不宣稱 LLM 自我反思。D 的新增規劃/範圍測試 7/7（規則測試）。E11 真實 Gemma Trace 顯示一次 Repair 補齊第二個查詢，但原始組的複合查詢亦已通過，不能宣稱該機制必然提升所有實際任務。
+
+整體任務 PASS = 原定答案 rubric（含任務範圍）符合、適用工具證據通過、無逾時或非零退出；N/A 表示未規定必要 Observation，仍審查答案。276 筆主要整合實驗均無逾時或非零退出。原始 `answer_grade=PENDING` 保留不覆寫；ChatGPT 輔助逐筆審查，非獨立盲評，評分有主觀限制。主要整合與機制測試合計 307 次，不含 Smoke Tests，不把異質測試合併計算成功率。
+
+## A3.5 原始證據與可追溯性
+
+| 組別 | 原始紀錄目錄 |
+|---|---|
+| A 原始集 | [Before](evidence/assignment3/before/20261205T130959_836231Z/) |
+| B 原始集 | [Tool Fix Only](evidence/assignment3/ablation/20261205T142700_654177Z/) |
+| C 原始集 | [v3.0](evidence/assignment3/after/20261205T140223_788117Z/) |
+| D 原始集 | [v3.1 regression](evidence/assignment3/v31/regression/20261205T150833_261316Z/) |
+| B 挑戰集 | [Tool Fix Only](evidence/assignment3/holdout/tool_fix_only/20261205T144001_216648Z/) |
+| C 挑戰集 | [v3.0](evidence/assignment3/holdout/enhanced/20261205T144500_623684Z/) |
+| D 挑戰集回歸 | [v3.1](evidence/assignment3/v31/holdout/20261205T151249_312021Z/) |
+
+- [276 筆最終答案與範圍審查](evidence/assignment3/final_answer_review.csv)；[七組統計及 SHA-256](evidence/assignment3/final_experiment_summary.csv)。早期 84 筆審查表 `answer_review.csv` 保留作歷史紀錄。
+- [A 受控測試](evidence/assignment3/before/controlled_before.json)、[C 受控測試](evidence/assignment3/after/controlled_after.json)、[D 受控測試](evidence/assignment3/v31/regression/controlled_after.json)。
+- [E11 真實驗證/修正](evidence/assignment3/after/E11_Enhanced_Agent_Task_Verification.png)、[E20 規劃與受控測試](evidence/assignment3/v31/E20_V31_Planning_And_Controlled_Tests.png)、[E21 原始集回歸](evidence/assignment3/v31/regression/E21_V31_Full_Regression.png)、[E22 挑戰集回歸](evidence/assignment3/v31/holdout/E22_V31_Holdout_Regression.png)。
+- D 的 Agent SHA-256：`8d99264f19f6d8c094ff0f8f50e32a8be9b1015de84e1b32e7db87da846bed1f`；Tools SHA-256：`a04c9dce0a6c0f4127d3bdc14b19846b2c615b1158793c4fb381bfd633c1e086`。與兩組實驗 Metadata 一致。不同平台 Git 換行轉換可能改變位元組雜湊。
 
 ## A3.6 限制與後續工作
 
-規則式 planner 主要辨識明確的 ASCII `.slx` 檔名及關鍵字，對非典型表達、複雜語意、未明確命名的任務不保證完整性；有限測試集的 100% 不代表任意輸入均成功。多種改善同時導入，未做消融實驗以隔離各機制效果。未解析模型內容、未實際切換 Scenario 或執行 MATLAB/Simulink，未產生真實訊號數值；MATLAB Runner 部署邊界仍待教師確認。期末再依需求及部署條件整合。
+仍為有限規則式 planner：未知或複雜語意、非典型否定、未加引號的多詞檔名不保證正確；未辨識到必要任務時仍有 LLM fallback，Scope Guard 並非完整語意授權或通用安全證明。有限測試集與針對已知案例的回歸不代表任意輸入都成功。工具修正組與機制受控測試提供部分歸因證據，尚未逐項消融每個新增節點。尚未解析模型內容、切換 Scenario、執行真實 MATLAB/Simulink 或擷取數據；MATLAB Runner 部署邊界仍待教師確認。期末再依需求及部署條件擴充。
 
 ## A3.7 AI-assisted development record
 
-本次以 ChatGPT 協助設計測試集、修改程式、設計受控測試、審查答案與整理文件；學生在本機 VS Code、Podman、LM Studio 進行建置及實際實驗並保存證據。作業 2 的原始版本與完整紀錄保留在基準 commit；以下附原始 README 作為歷史開發紀錄（其中執行方式與狀態為作業 2，不代表目前版本）。
+ChatGPT 協助原始碼審查、測試集及受控測試設計、v3.0 與 v3.1 程式修改、答案審查及文件整理。學生在本機 VS Code、Podman、LM Studio 執行實驗、核對輸出及保存證據。先以原始集定位工具缺陷，再使用受控測試及 B 組消融分析機制；凍結 v3.0 checkpoint 後執行挑戰集，根據失敗結果修正 planner，再重跑兩個資料集。保留失敗紀錄與歷史版本，不以回歸測試冒充盲測。下方保留作業 2 歷史 README（內容及指令為當時版本，不代表目前版本）。
 
 ---
 

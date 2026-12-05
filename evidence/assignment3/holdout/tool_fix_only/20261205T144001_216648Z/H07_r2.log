@@ -1,0 +1,15 @@
+Prompt: List all available Simulink model files.
+Fixture: extended
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'success', 'models': ['AEBTestBench.slx', 'Road Test.slx', '道路測試.slx']}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**

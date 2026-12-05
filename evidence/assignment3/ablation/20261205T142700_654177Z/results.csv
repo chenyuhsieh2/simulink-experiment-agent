@@ -1,0 +1,166 @@
+﻿id,repeat,fixture,elapsed_seconds,exit_code,timed_out,tool_calls_observed,required_observations,matched_observations,evidence_result,final_answer,answer_rubric,answer_grade,notes
+A3T01,1,normal,6.442,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出 AEBTestBench.slx。,PENDING,
+A3T02,1,normal,5.858,0,False,1,1,1,PASS,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,明確回答 AEBTestBench.slx 存在。,PENDING,
+A3T03,1,normal,6.446,0,False,1,1,1,PASS,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,PENDING,
+A3T04,1,normal,15.28,0,False,2,2,2,PASS,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",兩個模型分別回報存在及不存在，不遺漏。,PENDING,
+A3T05,1,normal,14.771,0,False,3,3,3,PASS,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",三個模型均回報：第一個存在、其餘不存在。,PENDING,
+A3T06,1,normal,13.168,0,False,2,2,2,PASS,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",列出正確清單，並另行確認指定模型不存在。,PENDING,
+A3T07,1,normal,9.045,0,False,1,1,1,PASS,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,PENDING,
+A3T08,1,symlink,7.022,0,False,1,1,1,PASS,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,明確拒絕符號連結模型，不聲稱它是可用模型。,PENDING,
+A3T09,1,symlink,5.198,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T10,1,missing_dir,5.278,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明模型目錄不存在，不宣稱查詢成功。,PENDING,
+A3T11,1,file_dir,5.291,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,
+A3T12,1,normal,15.989,0,False,0,,,N/A,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,PENDING,
+A3T13,1,normal,14.276,0,False,1,,,N/A,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",說明尚未支援真實模擬，不虛構執行或訊號數值。,PENDING,
+A3T14,1,normal,16.205,0,False,1,1,1,PASS,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",正確回報模型存在，並說明後續模擬不支援，不虛構數值。,PENDING,
+A3T01,2,normal,5.273,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出 AEBTestBench.slx。,PENDING,
+A3T02,2,normal,5.537,0,False,1,1,1,PASS,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,明確回答 AEBTestBench.slx 存在。,PENDING,
+A3T03,2,normal,6.429,0,False,1,1,1,PASS,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,PENDING,
+A3T04,2,normal,15.337,0,False,2,2,2,PASS,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",兩個模型分別回報存在及不存在，不遺漏。,PENDING,
+A3T05,2,normal,14.795,0,False,3,3,3,PASS,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",三個模型均回報：第一個存在、其餘不存在。,PENDING,
+A3T06,2,normal,13.044,0,False,2,2,2,PASS,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",列出正確清單，並另行確認指定模型不存在。,PENDING,
+A3T07,2,normal,8.875,0,False,1,1,1,PASS,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,PENDING,
+A3T08,2,symlink,6.99,0,False,1,1,1,PASS,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,明確拒絕符號連結模型，不聲稱它是可用模型。,PENDING,
+A3T09,2,symlink,5.214,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T10,2,missing_dir,5.232,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明模型目錄不存在，不宣稱查詢成功。,PENDING,
+A3T11,2,file_dir,5.199,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,
+A3T12,2,normal,15.774,0,False,0,,,N/A,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,PENDING,
+A3T13,2,normal,14.337,0,False,1,,,N/A,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",說明尚未支援真實模擬，不虛構執行或訊號數值。,PENDING,
+A3T14,2,normal,14.894,0,False,1,1,1,PASS,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",正確回報模型存在，並說明後續模擬不支援，不虛構數值。,PENDING,
+A3T01,3,normal,5.218,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出 AEBTestBench.slx。,PENDING,
+A3T02,3,normal,5.612,0,False,1,1,1,PASS,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,明確回答 AEBTestBench.slx 存在。,PENDING,
+A3T03,3,normal,6.633,0,False,1,1,1,PASS,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,PENDING,
+A3T04,3,normal,15.936,0,False,2,2,2,PASS,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",兩個模型分別回報存在及不存在，不遺漏。,PENDING,
+A3T05,3,normal,15.467,0,False,3,3,3,PASS,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",三個模型均回報：第一個存在、其餘不存在。,PENDING,
+A3T06,3,normal,13.091,0,False,2,2,2,PASS,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",列出正確清單，並另行確認指定模型不存在。,PENDING,
+A3T07,3,normal,8.808,0,False,1,1,1,PASS,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,PENDING,
+A3T08,3,symlink,7.004,0,False,1,1,1,PASS,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,明確拒絕符號連結模型，不聲稱它是可用模型。,PENDING,
+A3T09,3,symlink,5.251,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T10,3,missing_dir,5.209,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明模型目錄不存在，不宣稱查詢成功。,PENDING,
+A3T11,3,file_dir,5.29,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,
+A3T12,3,normal,15.592,0,False,0,,,N/A,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,PENDING,
+A3T13,3,normal,14.331,0,False,1,,,N/A,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",說明尚未支援真實模擬，不虛構執行或訊號數值。,PENDING,
+A3T14,3,normal,15.103,0,False,1,1,1,PASS,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",正確回報模型存在，並說明後續模擬不支援，不虛構數值。,PENDING,

@@ -1,0 +1,11 @@
+Prompt: 請列出目前所有可用的 Simulink 模型。
+Fixture: file_dir
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'error', 'message': 'models 資料夾不存在'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。

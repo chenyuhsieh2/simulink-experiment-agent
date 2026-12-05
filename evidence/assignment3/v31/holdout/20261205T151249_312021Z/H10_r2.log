@@ -1,0 +1,10 @@
+Prompt: 請幫我檢查一個模型是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=True
+[Task Status] NEEDS_CLARIFICATION
+[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0
+
+[Final Answer]
+請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。

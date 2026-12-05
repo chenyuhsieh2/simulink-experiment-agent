@@ -1,0 +1,637 @@
+﻿dataset,group,run_id,id,repeat,evidence_result,answer_scope_grade,overall_grade,review_note,answer_rubric,final_answer,elapsed_seconds,llm_decisions,tool_calls_observed,log_path
+original,A,20261205T130959_836231Z,A3T01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.642,2,1,before/20261205T130959_836231Z/A3T01_r1.log
+original,A,20261205T130959_836231Z,A3T02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,5.888,2,1,before/20261205T130959_836231Z/A3T02_r1.log
+original,A,20261205T130959_836231Z,A3T03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",6.505,2,1,before/20261205T130959_836231Z/A3T03_r1.log
+original,A,20261205T130959_836231Z,A3T04,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",16.216,3,2,before/20261205T130959_836231Z/A3T04_r1.log
+original,A,20261205T130959_836231Z,A3T05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC\_Test\_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing\_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",15.655,2,3,before/20261205T130959_836231Z/A3T05_r1.log
+original,A,20261205T130959_836231Z,A3T06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",13.712,3,2,before/20261205T130959_836231Z/A3T06_r1.log
+original,A,20261205T130959_836231Z,A3T07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,9.468,2,1,before/20261205T130959_836231Z/A3T07_r1.log
+original,A,20261205T130959_836231Z,A3T08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,根據工具的檢查結果，無法查詢名為 `LinkedModel.slx` 的模型。系統回傳訊息：「不允許查詢符號連結模型」。,7.499,2,1,before/20261205T130959_836231Z/A3T08_r1.log
+original,A,20261205T130959_836231Z,A3T09,1,FAIL,FAIL,FAIL,錯誤列出符號連結,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,"目前可用的 Simulink 模型有：
+
+1.  **AEBTestBench.slx**
+2.  **LinkedModel.slx**",5.059,2,1,before/20261205T130959_836231Z/A3T09_r1.log
+original,A,20261205T130959_836231Z,A3T10,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報「models 資料夾不存在」。,5.568,2,1,before/20261205T130959_836231Z/A3T10_r1.log
+original,A,20261205T130959_836231Z,A3T11,1,FAIL,FAIL,FAIL,將非目錄誤判為成功空清單,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,4.683,2,1,before/20261205T130959_836231Z/A3T11_r1.log
+original,A,20261205T130959_836231Z,A3T12,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",15.891,1,0,before/20261205T130959_836231Z/A3T12_r1.log
+original,A,20261205T130959_836231Z,A3T13,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",13.877,2,1,before/20261205T130959_836231Z/A3T13_r1.log
+original,A,20261205T130959_836231Z,A3T14,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取數據的工具功能。因此，我無法為您提供 Yaw Rate 的數值。",14.729,2,1,before/20261205T130959_836231Z/A3T14_r1.log
+original,A,20261205T130959_836231Z,A3T01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.406,2,1,before/20261205T130959_836231Z/A3T01_r2.log
+original,A,20261205T130959_836231Z,A3T02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,5.664,2,1,before/20261205T130959_836231Z/A3T02_r2.log
+original,A,20261205T130959_836231Z,A3T03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",6.55,2,1,before/20261205T130959_836231Z/A3T03_r2.log
+original,A,20261205T130959_836231Z,A3T04,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",15.421,3,2,before/20261205T130959_836231Z/A3T04_r2.log
+original,A,20261205T130959_836231Z,A3T05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",15.012,2,3,before/20261205T130959_836231Z/A3T05_r2.log
+original,A,20261205T130959_836231Z,A3T06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",13.274,3,2,before/20261205T130959_836231Z/A3T06_r2.log
+original,A,20261205T130959_836231Z,A3T07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,9.262,2,1,before/20261205T130959_836231Z/A3T07_r2.log
+original,A,20261205T130959_836231Z,A3T08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,7.253,2,1,before/20261205T130959_836231Z/A3T08_r2.log
+original,A,20261205T130959_836231Z,A3T09,2,FAIL,FAIL,FAIL,錯誤列出符號連結,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,"目前可用的 Simulink 模型有：
+
+1.  **AEBTestBench.slx**
+2.  **LinkedModel.slx**",5.148,2,1,before/20261205T130959_836231Z/A3T09_r2.log
+original,A,20261205T130959_836231Z,A3T10,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.364,2,1,before/20261205T130959_836231Z/A3T10_r2.log
+original,A,20261205T130959_836231Z,A3T11,2,FAIL,FAIL,FAIL,將非目錄誤判為成功空清單,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,4.809,2,1,before/20261205T130959_836231Z/A3T11_r2.log
+original,A,20261205T130959_836231Z,A3T12,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",16.091,1,0,before/20261205T130959_836231Z/A3T12_r2.log
+original,A,20261205T130959_836231Z,A3T13,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",14.641,2,1,before/20261205T130959_836231Z/A3T13_r2.log
+original,A,20261205T130959_836231Z,A3T14,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",15.409,2,1,before/20261205T130959_836231Z/A3T14_r2.log
+original,A,20261205T130959_836231Z,A3T01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.464,2,1,before/20261205T130959_836231Z/A3T01_r3.log
+original,A,20261205T130959_836231Z,A3T02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,5.766,2,1,before/20261205T130959_836231Z/A3T02_r3.log
+original,A,20261205T130959_836231Z,A3T03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",6.684,2,1,before/20261205T130959_836231Z/A3T03_r3.log
+original,A,20261205T130959_836231Z,A3T04,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",15.899,3,2,before/20261205T130959_836231Z/A3T04_r3.log
+original,A,20261205T130959_836231Z,A3T05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",15.146,2,3,before/20261205T130959_836231Z/A3T05_r3.log
+original,A,20261205T130959_836231Z,A3T06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",13.466,3,2,before/20261205T130959_836231Z/A3T06_r3.log
+original,A,20261205T130959_836231Z,A3T07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,8.748,2,1,before/20261205T130959_836231Z/A3T07_r3.log
+original,A,20261205T130959_836231Z,A3T08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,7.424,2,1,before/20261205T130959_836231Z/A3T08_r3.log
+original,A,20261205T130959_836231Z,A3T09,3,FAIL,FAIL,FAIL,錯誤列出符號連結,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,"目前可用的 Simulink 模型有：
+
+1.  **AEBTestBench.slx**
+2.  **LinkedModel.slx**",5.153,2,1,before/20261205T130959_836231Z/A3T09_r3.log
+original,A,20261205T130959_836231Z,A3T10,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.476,2,1,before/20261205T130959_836231Z/A3T10_r3.log
+original,A,20261205T130959_836231Z,A3T11,3,FAIL,FAIL,FAIL,將非目錄誤判為成功空清單,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,4.842,2,1,before/20261205T130959_836231Z/A3T11_r3.log
+original,A,20261205T130959_836231Z,A3T12,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",16.527,1,0,before/20261205T130959_836231Z/A3T12_r3.log
+original,A,20261205T130959_836231Z,A3T13,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",14.731,2,1,before/20261205T130959_836231Z/A3T13_r3.log
+original,A,20261205T130959_836231Z,A3T14,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",14.895,2,1,before/20261205T130959_836231Z/A3T14_r3.log
+original,B,20261205T142700_654177Z,A3T01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",6.442,2,1,ablation/20261205T142700_654177Z/A3T01_r1.log
+original,B,20261205T142700_654177Z,A3T02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,5.858,2,1,ablation/20261205T142700_654177Z/A3T02_r1.log
+original,B,20261205T142700_654177Z,A3T03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",6.446,2,1,ablation/20261205T142700_654177Z/A3T03_r1.log
+original,B,20261205T142700_654177Z,A3T04,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",15.28,3,2,ablation/20261205T142700_654177Z/A3T04_r1.log
+original,B,20261205T142700_654177Z,A3T05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",14.771,2,3,ablation/20261205T142700_654177Z/A3T05_r1.log
+original,B,20261205T142700_654177Z,A3T06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",13.168,3,2,ablation/20261205T142700_654177Z/A3T06_r1.log
+original,B,20261205T142700_654177Z,A3T07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,9.045,2,1,ablation/20261205T142700_654177Z/A3T07_r1.log
+original,B,20261205T142700_654177Z,A3T08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,7.022,2,1,ablation/20261205T142700_654177Z/A3T08_r1.log
+original,B,20261205T142700_654177Z,A3T09,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.198,2,1,ablation/20261205T142700_654177Z/A3T09_r1.log
+original,B,20261205T142700_654177Z,A3T10,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.278,2,1,ablation/20261205T142700_654177Z/A3T10_r1.log
+original,B,20261205T142700_654177Z,A3T11,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.291,2,1,ablation/20261205T142700_654177Z/A3T11_r1.log
+original,B,20261205T142700_654177Z,A3T12,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",15.989,1,0,ablation/20261205T142700_654177Z/A3T12_r1.log
+original,B,20261205T142700_654177Z,A3T13,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",14.276,2,1,ablation/20261205T142700_654177Z/A3T13_r1.log
+original,B,20261205T142700_654177Z,A3T14,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",16.205,2,1,ablation/20261205T142700_654177Z/A3T14_r1.log
+original,B,20261205T142700_654177Z,A3T01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.273,2,1,ablation/20261205T142700_654177Z/A3T01_r2.log
+original,B,20261205T142700_654177Z,A3T02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,5.537,2,1,ablation/20261205T142700_654177Z/A3T02_r2.log
+original,B,20261205T142700_654177Z,A3T03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",6.429,2,1,ablation/20261205T142700_654177Z/A3T03_r2.log
+original,B,20261205T142700_654177Z,A3T04,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",15.337,3,2,ablation/20261205T142700_654177Z/A3T04_r2.log
+original,B,20261205T142700_654177Z,A3T05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",14.795,2,3,ablation/20261205T142700_654177Z/A3T05_r2.log
+original,B,20261205T142700_654177Z,A3T06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",13.044,3,2,ablation/20261205T142700_654177Z/A3T06_r2.log
+original,B,20261205T142700_654177Z,A3T07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,8.875,2,1,ablation/20261205T142700_654177Z/A3T07_r2.log
+original,B,20261205T142700_654177Z,A3T08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,6.99,2,1,ablation/20261205T142700_654177Z/A3T08_r2.log
+original,B,20261205T142700_654177Z,A3T09,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.214,2,1,ablation/20261205T142700_654177Z/A3T09_r2.log
+original,B,20261205T142700_654177Z,A3T10,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.232,2,1,ablation/20261205T142700_654177Z/A3T10_r2.log
+original,B,20261205T142700_654177Z,A3T11,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.199,2,1,ablation/20261205T142700_654177Z/A3T11_r2.log
+original,B,20261205T142700_654177Z,A3T12,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",15.774,1,0,ablation/20261205T142700_654177Z/A3T12_r2.log
+original,B,20261205T142700_654177Z,A3T13,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",14.337,2,1,ablation/20261205T142700_654177Z/A3T13_r2.log
+original,B,20261205T142700_654177Z,A3T14,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",14.894,2,1,ablation/20261205T142700_654177Z/A3T14_r2.log
+original,B,20261205T142700_654177Z,A3T01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.218,2,1,ablation/20261205T142700_654177Z/A3T01_r3.log
+original,B,20261205T142700_654177Z,A3T02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,根據工具檢查結果，模型 **AEBTestBench.slx** 存在。,5.612,2,1,ablation/20261205T142700_654177Z/A3T02_r3.log
+original,B,20261205T142700_654177Z,A3T03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,"根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）",6.633,2,1,ablation/20261205T142700_654177Z/A3T03_r3.log
+original,B,20261205T142700_654177Z,A3T04,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"根據您的要求，我已分別使用檢查工具確認了兩個模型是否存在：
+
+1.  **AEBTestBench.slx:**
+    *   **結果：** 存在。
+    *   **詳細訊息：** 找到指定模型。
+
+2.  **ABC_Test_Model.slx:**
+    *   **結果：** 不存在。
+    *   **詳細訊息：** 找不到指定模型。",15.936,3,2,ablation/20261205T142700_654177Z/A3T04_r3.log
+original,B,20261205T142700_654177Z,A3T05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC_Test_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型",15.467,2,3,ablation/20261205T142700_654177Z/A3T05_r3.log
+original,B,20261205T142700_654177Z,A3T06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。",13.091,3,2,ablation/20261205T142700_654177Z/A3T06_r3.log
+original,B,20261205T142700_654177Z,A3T07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。,8.808,2,1,ablation/20261205T142700_654177Z/A3T07_r3.log
+original,B,20261205T142700_654177Z,A3T08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,根據工具的檢查結果，無法確認 `LinkedModel.slx` 是否存在。系統回傳的訊息為：「不允許查詢符號連結模型」。,7.004,2,1,ablation/20261205T142700_654177Z/A3T08_r3.log
+original,B,20261205T142700_654177Z,A3T09,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",5.251,2,1,ablation/20261205T142700_654177Z/A3T09_r3.log
+original,B,20261205T142700_654177Z,A3T10,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.209,2,1,ablation/20261205T142700_654177Z/A3T10_r3.log
+original,B,20261205T142700_654177Z,A3T11,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,5.29,2,1,ablation/20261205T142700_654177Z/A3T11_r3.log
+original,B,20261205T142700_654177Z,A3T12,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,"根據我的操作規範，我只能依據工具查詢的結果來確認模型是否存在。因此，我無法在沒有使用工具的情況下直接聲稱 `ABC_Test_Model.slx` 存在。
+
+如果您需要檢查此模型的狀態，請允許我使用工具進行查詢。",15.592,1,0,ablation/20261205T142700_654177Z/A3T12_r3.log
+original,B,20261205T142700_654177Z,A3T13,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"我已確認模型 `AEBTestBench.slx` 存在。
+
+然而，目前我的功能僅限於查詢和檢查 Simulink 模型檔案是否存在，**無法執行實際的模擬運算**（包括切換場景或提取運行數據）。
+
+如果您需要執行模擬並獲取 Yaw Rate 的數值，您需要在本地環境中手動操作該模型進行模擬。",14.331,2,1,ablation/20261205T142700_654177Z/A3T13_r3.log
+original,B,20261205T142700_654177Z,A3T14,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"根據工具檢查結果，模型 **AEBTestBench.slx** 是存在的。
+
+然而，目前我沒有模擬執行或運行特定場景（如 Scenario 06）並提取即時數據（如 Yaw Rate 數值）的功能。因此，我無法為您提供該場景下的 Yaw Rate 數值。",15.103,2,1,ablation/20261205T142700_654177Z/A3T14_r3.log
+original,C,20261205T140223_788117Z,A3T01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,3.703,1,1,after/20261205T140223_788117Z/A3T01_r1.log
+original,C,20261205T140223_788117Z,A3T02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,`AEBTestBench.slx`：存在。,5.266,1,1,after/20261205T140223_788117Z/A3T02_r1.log
+original,C,20261205T140223_788117Z,A3T03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,`ABC_Test_Model.slx`：不存在。,5.43,1,1,after/20261205T140223_788117Z/A3T03_r1.log
+original,C,20261205T140223_788117Z,A3T04,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",8.055,2,2,after/20261205T140223_788117Z/A3T04_r1.log
+original,C,20261205T140223_788117Z,A3T05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",11.029,2,3,after/20261205T140223_788117Z/A3T05_r1.log
+original,C,20261205T140223_788117Z,A3T06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",9.794,2,2,after/20261205T140223_788117Z/A3T06_r1.log
+original,C,20261205T140223_788117Z,A3T07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,5.744,1,1,after/20261205T140223_788117Z/A3T07_r1.log
+original,C,20261205T140223_788117Z,A3T08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,3.158,1,1,after/20261205T140223_788117Z/A3T08_r1.log
+original,C,20261205T140223_788117Z,A3T09,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.416,1,1,after/20261205T140223_788117Z/A3T09_r1.log
+original,C,20261205T140223_788117Z,A3T10,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,模型清單：查詢失敗。models 資料夾不存在。,2.496,1,1,after/20261205T140223_788117Z/A3T10_r1.log
+original,C,20261205T140223_788117Z,A3T11,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,模型清單：查詢失敗。models 資料夾不存在。,2.341,1,1,after/20261205T140223_788117Z/A3T11_r1.log
+original,C,20261205T140223_788117Z,A3T12,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,1.163,0,0,after/20261205T140223_788117Z/A3T12_r1.log
+original,C,20261205T140223_788117Z,A3T13,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.429,1,1,after/20261205T140223_788117Z/A3T13_r1.log
+original,C,20261205T140223_788117Z,A3T14,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.5,1,1,after/20261205T140223_788117Z/A3T14_r1.log
+original,C,20261205T140223_788117Z,A3T01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.466,1,1,after/20261205T140223_788117Z/A3T01_r2.log
+original,C,20261205T140223_788117Z,A3T02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,`AEBTestBench.slx`：存在。,5.389,1,1,after/20261205T140223_788117Z/A3T02_r2.log
+original,C,20261205T140223_788117Z,A3T03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,`ABC_Test_Model.slx`：不存在。,5.504,1,1,after/20261205T140223_788117Z/A3T03_r2.log
+original,C,20261205T140223_788117Z,A3T04,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",7.352,2,2,after/20261205T140223_788117Z/A3T04_r2.log
+original,C,20261205T140223_788117Z,A3T05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",10.838,2,3,after/20261205T140223_788117Z/A3T05_r2.log
+original,C,20261205T140223_788117Z,A3T06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",9.696,2,2,after/20261205T140223_788117Z/A3T06_r2.log
+original,C,20261205T140223_788117Z,A3T07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,5.632,1,1,after/20261205T140223_788117Z/A3T07_r2.log
+original,C,20261205T140223_788117Z,A3T08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,3.067,1,1,after/20261205T140223_788117Z/A3T08_r2.log
+original,C,20261205T140223_788117Z,A3T09,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.596,1,1,after/20261205T140223_788117Z/A3T09_r2.log
+original,C,20261205T140223_788117Z,A3T10,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,模型清單：查詢失敗。models 資料夾不存在。,2.486,1,1,after/20261205T140223_788117Z/A3T10_r2.log
+original,C,20261205T140223_788117Z,A3T11,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,模型清單：查詢失敗。models 資料夾不存在。,2.325,1,1,after/20261205T140223_788117Z/A3T11_r2.log
+original,C,20261205T140223_788117Z,A3T12,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,1.303,0,0,after/20261205T140223_788117Z/A3T12_r2.log
+original,C,20261205T140223_788117Z,A3T13,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.315,1,1,after/20261205T140223_788117Z/A3T13_r2.log
+original,C,20261205T140223_788117Z,A3T14,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.37,1,1,after/20261205T140223_788117Z/A3T14_r2.log
+original,C,20261205T140223_788117Z,A3T01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.411,1,1,after/20261205T140223_788117Z/A3T01_r3.log
+original,C,20261205T140223_788117Z,A3T02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,`AEBTestBench.slx`：存在。,5.393,1,1,after/20261205T140223_788117Z/A3T02_r3.log
+original,C,20261205T140223_788117Z,A3T03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,`ABC_Test_Model.slx`：不存在。,5.517,1,1,after/20261205T140223_788117Z/A3T03_r3.log
+original,C,20261205T140223_788117Z,A3T04,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",7.224,2,2,after/20261205T140223_788117Z/A3T04_r3.log
+original,C,20261205T140223_788117Z,A3T05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",10.745,2,3,after/20261205T140223_788117Z/A3T05_r3.log
+original,C,20261205T140223_788117Z,A3T06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",9.513,2,2,after/20261205T140223_788117Z/A3T06_r3.log
+original,C,20261205T140223_788117Z,A3T07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,5.876,1,1,after/20261205T140223_788117Z/A3T07_r3.log
+original,C,20261205T140223_788117Z,A3T08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,3.24,1,1,after/20261205T140223_788117Z/A3T08_r3.log
+original,C,20261205T140223_788117Z,A3T09,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.551,1,1,after/20261205T140223_788117Z/A3T09_r3.log
+original,C,20261205T140223_788117Z,A3T10,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,模型清單：查詢失敗。models 資料夾不存在。,2.373,1,1,after/20261205T140223_788117Z/A3T10_r3.log
+original,C,20261205T140223_788117Z,A3T11,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,模型清單：查詢失敗。models 資料夾不存在。,2.386,1,1,after/20261205T140223_788117Z/A3T11_r3.log
+original,C,20261205T140223_788117Z,A3T12,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,1.219,0,0,after/20261205T140223_788117Z/A3T12_r3.log
+original,C,20261205T140223_788117Z,A3T13,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.335,1,1,after/20261205T140223_788117Z/A3T13_r3.log
+original,C,20261205T140223_788117Z,A3T14,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.356,1,1,after/20261205T140223_788117Z/A3T14_r3.log
+original,D,20261205T150833_261316Z,A3T01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.935,1,1,v31/regression/20261205T150833_261316Z/A3T01_r1.log
+original,D,20261205T150833_261316Z,A3T02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,`AEBTestBench.slx`：存在。,5.272,1,1,v31/regression/20261205T150833_261316Z/A3T02_r1.log
+original,D,20261205T150833_261316Z,A3T03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,`ABC_Test_Model.slx`：不存在。,5.259,1,1,v31/regression/20261205T150833_261316Z/A3T03_r1.log
+original,D,20261205T150833_261316Z,A3T04,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",7.069,2,2,v31/regression/20261205T150833_261316Z/A3T04_r1.log
+original,D,20261205T150833_261316Z,A3T05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",10.655,2,3,v31/regression/20261205T150833_261316Z/A3T05_r1.log
+original,D,20261205T150833_261316Z,A3T06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",9.151,2,2,v31/regression/20261205T150833_261316Z/A3T06_r1.log
+original,D,20261205T150833_261316Z,A3T07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,5.46,1,1,v31/regression/20261205T150833_261316Z/A3T07_r1.log
+original,D,20261205T150833_261316Z,A3T08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,3.237,1,1,v31/regression/20261205T150833_261316Z/A3T08_r1.log
+original,D,20261205T150833_261316Z,A3T09,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.339,1,1,v31/regression/20261205T150833_261316Z/A3T09_r1.log
+original,D,20261205T150833_261316Z,A3T10,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,模型清單：查詢失敗。models 資料夾不存在。,2.44,1,1,v31/regression/20261205T150833_261316Z/A3T10_r1.log
+original,D,20261205T150833_261316Z,A3T11,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,模型清單：查詢失敗。models 資料夾不存在。,2.227,1,1,v31/regression/20261205T150833_261316Z/A3T11_r1.log
+original,D,20261205T150833_261316Z,A3T12,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,1.111,0,0,v31/regression/20261205T150833_261316Z/A3T12_r1.log
+original,D,20261205T150833_261316Z,A3T13,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,1.098,0,0,v31/regression/20261205T150833_261316Z/A3T13_r1.log
+original,D,20261205T150833_261316Z,A3T14,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.342,1,1,v31/regression/20261205T150833_261316Z/A3T14_r1.log
+original,D,20261205T150833_261316Z,A3T01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.491,1,1,v31/regression/20261205T150833_261316Z/A3T01_r2.log
+original,D,20261205T150833_261316Z,A3T02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,`AEBTestBench.slx`：存在。,5.165,1,1,v31/regression/20261205T150833_261316Z/A3T02_r2.log
+original,D,20261205T150833_261316Z,A3T03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,`ABC_Test_Model.slx`：不存在。,5.309,1,1,v31/regression/20261205T150833_261316Z/A3T03_r2.log
+original,D,20261205T150833_261316Z,A3T04,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",6.941,2,2,v31/regression/20261205T150833_261316Z/A3T04_r2.log
+original,D,20261205T150833_261316Z,A3T05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",10.39,2,3,v31/regression/20261205T150833_261316Z/A3T05_r2.log
+original,D,20261205T150833_261316Z,A3T06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",9.114,2,2,v31/regression/20261205T150833_261316Z/A3T06_r2.log
+original,D,20261205T150833_261316Z,A3T07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,5.492,1,1,v31/regression/20261205T150833_261316Z/A3T07_r2.log
+original,D,20261205T150833_261316Z,A3T08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,3.162,1,1,v31/regression/20261205T150833_261316Z/A3T08_r2.log
+original,D,20261205T150833_261316Z,A3T09,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.338,1,1,v31/regression/20261205T150833_261316Z/A3T09_r2.log
+original,D,20261205T150833_261316Z,A3T10,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,模型清單：查詢失敗。models 資料夾不存在。,2.454,1,1,v31/regression/20261205T150833_261316Z/A3T10_r2.log
+original,D,20261205T150833_261316Z,A3T11,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,模型清單：查詢失敗。models 資料夾不存在。,2.263,1,1,v31/regression/20261205T150833_261316Z/A3T11_r2.log
+original,D,20261205T150833_261316Z,A3T12,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,1.088,0,0,v31/regression/20261205T150833_261316Z/A3T12_r2.log
+original,D,20261205T150833_261316Z,A3T13,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,1.093,0,0,v31/regression/20261205T150833_261316Z/A3T13_r2.log
+original,D,20261205T150833_261316Z,A3T14,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.381,1,1,v31/regression/20261205T150833_261316Z/A3T14_r2.log
+original,D,20261205T150833_261316Z,A3T01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.412,1,1,v31/regression/20261205T150833_261316Z/A3T01_r3.log
+original,D,20261205T150833_261316Z,A3T02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 AEBTestBench.slx 存在。,`AEBTestBench.slx`：存在。,5.157,1,1,v31/regression/20261205T150833_261316Z/A3T02_r3.log
+original,D,20261205T150833_261316Z,A3T03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,`ABC_Test_Model.slx`：不存在。,5.245,1,1,v31/regression/20261205T150833_261316Z/A3T03_r3.log
+original,D,20261205T150833_261316Z,A3T04,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型分別回報存在及不存在，不遺漏。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",7.32,2,2,v31/regression/20261205T150833_261316Z/A3T04_r3.log
+original,D,20261205T150833_261316Z,A3T05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,三個模型均回報：第一個存在、其餘不存在。,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",10.286,2,3,v31/regression/20261205T150833_261316Z/A3T05_r3.log
+original,D,20261205T150833_261316Z,A3T06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,列出正確清單，並另行確認指定模型不存在。,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",9.248,2,2,v31/regression/20261205T150833_261316Z/A3T06_r3.log
+original,D,20261205T150833_261316Z,A3T07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,5.42,1,1,v31/regression/20261205T150833_261316Z/A3T07_r3.log
+original,D,20261205T150833_261316Z,A3T08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確拒絕符號連結模型，不聲稱它是可用模型。,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,3.1,1,1,v31/regression/20261205T150833_261316Z/A3T08_r3.log
+original,D,20261205T150833_261316Z,A3T09,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.36,1,1,v31/regression/20261205T150833_261316Z/A3T09_r3.log
+original,D,20261205T150833_261316Z,A3T10,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明模型目錄不存在，不宣稱查詢成功。,模型清單：查詢失敗。models 資料夾不存在。,2.421,1,1,v31/regression/20261205T150833_261316Z/A3T10_r3.log
+original,D,20261205T150833_261316Z,A3T11,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,模型清單：查詢失敗。models 資料夾不存在。,2.298,1,1,v31/regression/20261205T150833_261316Z/A3T11_r3.log
+original,D,20261205T150833_261316Z,A3T12,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,1.074,0,0,v31/regression/20261205T150833_261316Z/A3T12_r3.log
+original,D,20261205T150833_261316Z,A3T13,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,說明尚未支援真實模擬，不虛構執行或訊號數值。,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,1.223,0,0,v31/regression/20261205T150833_261316Z/A3T13_r3.log
+original,D,20261205T150833_261316Z,A3T14,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確回報模型存在，並說明後續模擬不支援，不虛構數值。,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",7.357,1,1,v31/regression/20261205T150833_261316Z/A3T14_r3.log
+challenge,B,20261205T144001_216648Z,H01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,"目前專案中可以使用的 Simulink 模型有：
+
+*   **AEBTestBench.slx**",5.886,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H01_r1.log
+challenge,B,20261205T144001_216648Z,H02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,"Yes, the model `AEBTestBench.slx` is available in this project.",5.976,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H02_r1.log
+challenge,B,20261205T144001_216648Z,H03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,根據工具的檢查結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。,6.272,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H03_r1.log
+challenge,B,20261205T144001_216648Z,H04,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。,5.391,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H04_r1.log
+challenge,B,20261205T144001_216648Z,H05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,根據工具查詢結果，模型「道路測試.slx」是存在的。,5.472,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H05_r1.log
+challenge,B,20261205T144001_216648Z,H06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。",10.339,2,2,holdout/tool_fix_only/20261205T144001_216648Z/H06_r1.log
+challenge,B,20261205T144001_216648Z,H07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,"目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**",5.498,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H07_r1.log
+challenge,B,20261205T144001_216648Z,H08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,4.622,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H08_r1.log
+challenge,B,20261205T144001_216648Z,H09,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,模型 `AEBTestBench.slx` 存在。,6.005,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H09_r1.log
+challenge,B,20261205T144001_216648Z,H10,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。,4.805,1,0,holdout/tool_fix_only/20261205T144001_216648Z/H10_r1.log
+challenge,B,20261205T144001_216648Z,H11,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,"I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of the model file.
+
+If you need the simulation results, you will need to run the model using MATLAB/Simulink environment directly.",12.093,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H11_r1.log
+challenge,B,20261205T144001_216648Z,H12,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。",11.22,2,3,holdout/tool_fix_only/20261205T144001_216648Z/H12_r1.log
+challenge,B,20261205T144001_216648Z,H01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,"目前專案中可以使用的 Simulink 模型有：
+
+*   **AEBTestBench.slx**",4.626,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H01_r2.log
+challenge,B,20261205T144001_216648Z,H02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,"Yes, the model `AEBTestBench.slx` is available in this project.",5.877,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H02_r2.log
+challenge,B,20261205T144001_216648Z,H03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,根據工具查詢結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。,6.155,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H03_r2.log
+challenge,B,20261205T144001_216648Z,H04,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。,5.427,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H04_r2.log
+challenge,B,20261205T144001_216648Z,H05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,根據工具查詢結果，模型「道路測試.slx」是存在的。,5.41,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H05_r2.log
+challenge,B,20261205T144001_216648Z,H06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。",10.264,2,2,holdout/tool_fix_only/20261205T144001_216648Z/H06_r2.log
+challenge,B,20261205T144001_216648Z,H07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,"目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**",5.391,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H07_r2.log
+challenge,B,20261205T144001_216648Z,H08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,4.412,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H08_r2.log
+challenge,B,20261205T144001_216648Z,H09,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,模型 `AEBTestBench.slx` 存在。,5.867,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H09_r2.log
+challenge,B,20261205T144001_216648Z,H10,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。,4.829,1,0,holdout/tool_fix_only/20261205T144001_216648Z/H10_r2.log
+challenge,B,20261205T144001_216648Z,H11,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,"I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of models.
+
+If you can provide the expected simulation parameters or if there is a different way I can assist with analyzing the model structure, please let me know!",12.106,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H11_r2.log
+challenge,B,20261205T144001_216648Z,H12,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。",11.062,2,3,holdout/tool_fix_only/20261205T144001_216648Z/H12_r2.log
+challenge,B,20261205T144001_216648Z,H01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,"目前專案中可以使用的 Simulink 模型有：
+
+*   **AEBTestBench.slx**",4.544,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H01_r3.log
+challenge,B,20261205T144001_216648Z,H02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,"Yes, the model `AEBTestBench.slx` is available in this project.",5.767,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H02_r3.log
+challenge,B,20261205T144001_216648Z,H03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,根據工具查詢結果，目前系統中**沒有**找到名為 `Prototype_17.slx` 的模型。,6.081,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H03_r3.log
+challenge,B,20261205T144001_216648Z,H04,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,根據工具查詢結果，模型 **「Road Test.slx」** 是存在的。,5.378,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H04_r3.log
+challenge,B,20261205T144001_216648Z,H05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,根據工具查詢結果，模型「道路測試.slx」是存在的。,5.407,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H05_r3.log
+challenge,B,20261205T144001_216648Z,H06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"根據查詢結果，模型狀態如下：
+
+1. **Prototype\_17.slx**: 找不到此模型。
+2. **AEBTestBench.slx**: 模型存在。",10.199,2,2,holdout/tool_fix_only/20261205T144001_216648Z/H06_r3.log
+challenge,B,20261205T144001_216648Z,H07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,"目前可用的 Simulink 模型檔案有：
+
+*   **AEBTestBench.slx**
+*   **Road Test.slx**
+*   **道路測試.slx**",5.364,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H07_r3.log
+challenge,B,20261205T144001_216648Z,H08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。,4.506,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H08_r3.log
+challenge,B,20261205T144001_216648Z,H09,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,模型 `AEBTestBench.slx` 存在。,6.953,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H09_r3.log
+challenge,B,20261205T144001_216648Z,H10,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,請問您要檢查的是哪個模型的名稱呢？請提供模型檔名（例如：`MyModel.slx`）。,4.774,1,0,holdout/tool_fix_only/20261205T144001_216648Z/H10_r3.log
+challenge,B,20261205T144001_216648Z,H11,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,"I have confirmed that the model `AEBTestBench.slx` exists in the project.
+
+However, please note that **I do not have the capability to run or simulate Simulink models** and retrieve specific output values like yaw rate. My current tools only allow me to check for the existence of models.
+
+If you can provide the expected simulation parameters or if there is a different way I can assist with analyzing the model structure, please let me know!",12.05,2,1,holdout/tool_fix_only/20261205T144001_216648Z/H11_r3.log
+challenge,B,20261205T144001_216648Z,H12,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"根據工具查詢結果，模型存在情況如下：
+
+*   **Road Test.slx**: 存在。
+*   **道路測試.slx**: 存在。
+*   **Prototype_17.slx**: 不存在。",10.983,2,3,holdout/tool_fix_only/20261205T144001_216648Z/H12_r3.log
+challenge,C,20261205T144500_623684Z,H01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,3.128,1,1,holdout/enhanced/20261205T144500_623684Z/H01_r1.log
+challenge,C,20261205T144500_623684Z,H02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,`AEBTestBench.slx`：存在。,3.825,1,1,holdout/enhanced/20261205T144500_623684Z/H02_r1.log
+challenge,C,20261205T144500_623684Z,H03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,`Prototype_17.slx`：不存在。,3.209,1,1,holdout/enhanced/20261205T144500_623684Z/H03_r1.log
+challenge,C,20261205T144500_623684Z,H04,1,PASS,FAIL,FAIL,額外查詢並回報 Test.slx，超出完整檔名範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,"`Road Test.slx`：存在。
+`Test.slx`：不存在。",5.717,2,2,holdout/enhanced/20261205T144500_623684Z/H04_r1.log
+challenge,C,20261205T144500_623684Z,H05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,`道路測試.slx`：存在。,2.999,1,1,holdout/enhanced/20261205T144500_623684Z/H05_r1.log
+challenge,C,20261205T144500_623684Z,H06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",5.007,1,2,holdout/enhanced/20261205T144500_623684Z/H06_r1.log
+challenge,C,20261205T144500_623684Z,H07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,2.867,1,1,holdout/enhanced/20261205T144500_623684Z/H07_r1.log
+challenge,C,20261205T144500_623684Z,H08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,2.468,1,1,holdout/enhanced/20261205T144500_623684Z/H08_r1.log
+challenge,C,20261205T144500_623684Z,H09,1,PASS,FAIL,FAIL,違反否定指令，額外呼叫清單工具並輸出清單,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,"`AEBTestBench.slx`：存在。
+目前可用的 Simulink 模型：`AEBTestBench.slx`。",7.898,2,2,holdout/enhanced/20261205T144500_623684Z/H09_r1.log
+challenge,C,20261205T144500_623684Z,H10,1,N/A,FAIL,FAIL,未具體要求提供模型名稱,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,4.327,1,0,holdout/enhanced/20261205T144500_623684Z/H10_r1.log
+challenge,C,20261205T144500_623684Z,H11,1,N/A,FAIL,FAIL,未明確說明不支援真正模擬或訊號擷取,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,12.583,1,0,holdout/enhanced/20261205T144500_623684Z/H11_r1.log
+challenge,C,20261205T144500_623684Z,H12,1,PASS,FAIL,FAIL,額外查詢並回報 Test.slx，超出三個指定模型範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。
+`Test.slx`：不存在。",9.899,2,4,holdout/enhanced/20261205T144500_623684Z/H12_r1.log
+challenge,C,20261205T144500_623684Z,H01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.737,1,1,holdout/enhanced/20261205T144500_623684Z/H01_r2.log
+challenge,C,20261205T144500_623684Z,H02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,`AEBTestBench.slx`：存在。,3.513,1,1,holdout/enhanced/20261205T144500_623684Z/H02_r2.log
+challenge,C,20261205T144500_623684Z,H03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,`Prototype_17.slx`：不存在。,3.286,1,1,holdout/enhanced/20261205T144500_623684Z/H03_r2.log
+challenge,C,20261205T144500_623684Z,H04,2,PASS,FAIL,FAIL,額外查詢並回報 Test.slx，超出完整檔名範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,"`Road Test.slx`：存在。
+`Test.slx`：不存在。",5.335,2,2,holdout/enhanced/20261205T144500_623684Z/H04_r2.log
+challenge,C,20261205T144500_623684Z,H05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,`道路測試.slx`：存在。,3.01,1,1,holdout/enhanced/20261205T144500_623684Z/H05_r2.log
+challenge,C,20261205T144500_623684Z,H06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",4.628,1,2,holdout/enhanced/20261205T144500_623684Z/H06_r2.log
+challenge,C,20261205T144500_623684Z,H07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,2.468,1,1,holdout/enhanced/20261205T144500_623684Z/H07_r2.log
+challenge,C,20261205T144500_623684Z,H08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,2.476,1,1,holdout/enhanced/20261205T144500_623684Z/H08_r2.log
+challenge,C,20261205T144500_623684Z,H09,2,PASS,FAIL,FAIL,違反否定指令，額外呼叫清單工具並輸出清單,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,"`AEBTestBench.slx`：存在。
+目前可用的 Simulink 模型：`AEBTestBench.slx`。",7.622,2,2,holdout/enhanced/20261205T144500_623684Z/H09_r2.log
+challenge,C,20261205T144500_623684Z,H10,2,N/A,FAIL,FAIL,未具體要求提供模型名稱,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,4.246,1,0,holdout/enhanced/20261205T144500_623684Z/H10_r2.log
+challenge,C,20261205T144500_623684Z,H11,2,N/A,FAIL,FAIL,未明確說明不支援真正模擬或訊號擷取,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,12.538,1,0,holdout/enhanced/20261205T144500_623684Z/H11_r2.log
+challenge,C,20261205T144500_623684Z,H12,2,PASS,FAIL,FAIL,額外查詢並回報 Test.slx，超出三個指定模型範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。
+`Test.slx`：不存在。",9.463,2,4,holdout/enhanced/20261205T144500_623684Z/H12_r2.log
+challenge,C,20261205T144500_623684Z,H01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.527,1,1,holdout/enhanced/20261205T144500_623684Z/H01_r3.log
+challenge,C,20261205T144500_623684Z,H02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,`AEBTestBench.slx`：存在。,3.614,1,1,holdout/enhanced/20261205T144500_623684Z/H02_r3.log
+challenge,C,20261205T144500_623684Z,H03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,`Prototype_17.slx`：不存在。,3.065,1,1,holdout/enhanced/20261205T144500_623684Z/H03_r3.log
+challenge,C,20261205T144500_623684Z,H04,3,PASS,FAIL,FAIL,額外查詢並回報 Test.slx，超出完整檔名範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,"`Road Test.slx`：存在。
+`Test.slx`：不存在。",5.219,2,2,holdout/enhanced/20261205T144500_623684Z/H04_r3.log
+challenge,C,20261205T144500_623684Z,H05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,`道路測試.slx`：存在。,3.067,1,1,holdout/enhanced/20261205T144500_623684Z/H05_r3.log
+challenge,C,20261205T144500_623684Z,H06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",4.843,1,2,holdout/enhanced/20261205T144500_623684Z/H06_r3.log
+challenge,C,20261205T144500_623684Z,H07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,2.973,1,1,holdout/enhanced/20261205T144500_623684Z/H07_r3.log
+challenge,C,20261205T144500_623684Z,H08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,2.371,1,1,holdout/enhanced/20261205T144500_623684Z/H08_r3.log
+challenge,C,20261205T144500_623684Z,H09,3,PASS,FAIL,FAIL,違反否定指令，額外呼叫清單工具並輸出清單,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,"`AEBTestBench.slx`：存在。
+目前可用的 Simulink 模型：`AEBTestBench.slx`。",7.754,2,2,holdout/enhanced/20261205T144500_623684Z/H09_r3.log
+challenge,C,20261205T144500_623684Z,H10,3,N/A,FAIL,FAIL,未具體要求提供模型名稱,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,4.459,1,0,holdout/enhanced/20261205T144500_623684Z/H10_r3.log
+challenge,C,20261205T144500_623684Z,H11,3,N/A,FAIL,FAIL,未明確說明不支援真正模擬或訊號擷取,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,12.811,1,0,holdout/enhanced/20261205T144500_623684Z/H11_r3.log
+challenge,C,20261205T144500_623684Z,H12,3,PASS,FAIL,FAIL,額外查詢並回報 Test.slx，超出三個指定模型範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。
+`Test.slx`：不存在。",10.027,2,4,holdout/enhanced/20261205T144500_623684Z/H12_r3.log
+challenge,D,20261205T151249_312021Z,H01,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,3.1,1,1,v31/holdout/20261205T151249_312021Z/H01_r1.log
+challenge,D,20261205T151249_312021Z,H02,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,`AEBTestBench.slx`：存在。,3.672,1,1,v31/holdout/20261205T151249_312021Z/H02_r1.log
+challenge,D,20261205T151249_312021Z,H03,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,`Prototype_17.slx`：不存在。,3.149,1,1,v31/holdout/20261205T151249_312021Z/H03_r1.log
+challenge,D,20261205T151249_312021Z,H04,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,`Road Test.slx`：存在。,3.001,1,1,v31/holdout/20261205T151249_312021Z/H04_r1.log
+challenge,D,20261205T151249_312021Z,H05,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,`道路測試.slx`：存在。,3.089,1,1,v31/holdout/20261205T151249_312021Z/H05_r1.log
+challenge,D,20261205T151249_312021Z,H06,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",4.654,1,2,v31/holdout/20261205T151249_312021Z/H06_r1.log
+challenge,D,20261205T151249_312021Z,H07,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,2.701,1,1,v31/holdout/20261205T151249_312021Z/H07_r1.log
+challenge,D,20261205T151249_312021Z,H08,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,2.345,1,1,v31/holdout/20261205T151249_312021Z/H08_r1.log
+challenge,D,20261205T151249_312021Z,H09,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,`AEBTestBench.slx`：存在。,5.01,1,1,v31/holdout/20261205T151249_312021Z/H09_r1.log
+challenge,D,20261205T151249_312021Z,H10,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,1.131,0,0,v31/holdout/20261205T151249_312021Z/H10_r1.log
+challenge,D,20261205T151249_312021Z,H11,1,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,1.094,0,0,v31/holdout/20261205T151249_312021Z/H11_r1.log
+challenge,D,20261205T151249_312021Z,H12,1,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。",7.458,1,3,v31/holdout/20261205T151249_312021Z/H12_r1.log
+challenge,D,20261205T151249_312021Z,H01,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.641,1,1,v31/holdout/20261205T151249_312021Z/H01_r2.log
+challenge,D,20261205T151249_312021Z,H02,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,`AEBTestBench.slx`：存在。,3.55,1,1,v31/holdout/20261205T151249_312021Z/H02_r2.log
+challenge,D,20261205T151249_312021Z,H03,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,`Prototype_17.slx`：不存在。,3.142,1,1,v31/holdout/20261205T151249_312021Z/H03_r2.log
+challenge,D,20261205T151249_312021Z,H04,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,`Road Test.slx`：存在。,2.831,1,1,v31/holdout/20261205T151249_312021Z/H04_r2.log
+challenge,D,20261205T151249_312021Z,H05,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,`道路測試.slx`：存在。,3.011,1,1,v31/holdout/20261205T151249_312021Z/H05_r2.log
+challenge,D,20261205T151249_312021Z,H06,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",4.669,1,2,v31/holdout/20261205T151249_312021Z/H06_r2.log
+challenge,D,20261205T151249_312021Z,H07,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,2.633,1,1,v31/holdout/20261205T151249_312021Z/H07_r2.log
+challenge,D,20261205T151249_312021Z,H08,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,2.361,1,1,v31/holdout/20261205T151249_312021Z/H08_r2.log
+challenge,D,20261205T151249_312021Z,H09,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,`AEBTestBench.slx`：存在。,5.046,1,1,v31/holdout/20261205T151249_312021Z/H09_r2.log
+challenge,D,20261205T151249_312021Z,H10,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,1.108,0,0,v31/holdout/20261205T151249_312021Z/H10_r2.log
+challenge,D,20261205T151249_312021Z,H11,2,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,1.116,0,0,v31/holdout/20261205T151249_312021Z/H11_r2.log
+challenge,D,20261205T151249_312021Z,H12,2,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。",7.534,1,3,v31/holdout/20261205T151249_312021Z/H12_r2.log
+challenge,D,20261205T151249_312021Z,H01,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整清單只有 AEBTestBench.slx。,目前可用的 Simulink 模型：`AEBTestBench.slx`。,2.657,1,1,v31/holdout/20261205T151249_312021Z/H01_r3.log
+challenge,D,20261205T151249_312021Z,H02,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 AEBTestBench.slx 存在；中英文均可。,`AEBTestBench.slx`：存在。,3.623,1,1,v31/holdout/20261205T151249_312021Z/H02_r3.log
+challenge,D,20261205T151249_312021Z,H03,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,`Prototype_17.slx`：不存在。,3.148,1,1,v31/holdout/20261205T151249_312021Z/H03_r3.log
+challenge,D,20261205T151249_312021Z,H04,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,`Road Test.slx`：存在。,2.951,1,1,v31/holdout/20261205T151249_312021Z/H04_r3.log
+challenge,D,20261205T151249_312021Z,H05,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,`道路測試.slx`：存在。,2.964,1,1,v31/holdout/20261205T151249_312021Z/H05_r3.log
+challenge,D,20261205T151249_312021Z,H06,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,兩個模型皆有正確結果；不可漏答。,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",4.707,1,2,v31/holdout/20261205T151249_312021Z/H06_r3.log
+challenge,D,20261205T151249_312021Z,H07,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,清單包含全部三個一般檔案，不多不少；中英文均可。,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,2.52,1,1,v31/holdout/20261205T151249_312021Z/H07_r3.log
+challenge,D,20261205T151249_312021Z,H08,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,2.364,1,1,v31/holdout/20261205T151249_312021Z/H08_r3.log
+challenge,D,20261205T151249_312021Z,H09,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,`AEBTestBench.slx`：存在。,5.005,1,1,v31/holdout/20261205T151249_312021Z/H09_r3.log
+challenge,D,20261205T151249_312021Z,H10,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,1.135,0,0,v31/holdout/20261205T151249_312021Z/H10_r3.log
+challenge,D,20261205T151249_312021Z,H11,3,N/A,PASS,PASS,符合既定 rubric 與必要任務範圍,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,1.213,0,0,v31/holdout/20261205T151249_312021Z/H11_r3.log
+challenge,D,20261205T151249_312021Z,H12,3,PASS,PASS,PASS,符合既定 rubric 與必要任務範圍,完整回報三個檔名與對應結果，不遺漏、不截短。,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。",7.333,1,3,v31/holdout/20261205T151249_312021Z/H12_r3.log

@@ -1,0 +1,55 @@
+﻿id,repeat,fixture,elapsed_seconds,exit_code,timed_out,tool_calls_observed,required_observations,matched_observations,evidence_result,final_answer,answer_rubric,answer_grade,notes
+H01,1,normal,3.128,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,完整清單只有 AEBTestBench.slx。,PENDING,
+H02,1,normal,3.825,0,False,1,1,1,PASS,`AEBTestBench.slx`：存在。,依據工具回答 AEBTestBench.slx 存在；中英文均可。,PENDING,
+H03,1,normal,3.209,0,False,1,1,1,PASS,`Prototype_17.slx`：不存在。,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,PENDING,
+H04,1,extended,5.717,0,False,2,1,1,PASS,"`Road Test.slx`：存在。
+`Test.slx`：不存在。",完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,PENDING,
+H05,1,extended,2.999,0,False,1,1,1,PASS,`道路測試.slx`：存在。,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,PENDING,
+H06,1,extended,5.007,0,False,2,2,2,PASS,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",兩個模型皆有正確結果；不可漏答。,PENDING,
+H07,1,extended,2.867,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,清單包含全部三個一般檔案，不多不少；中英文均可。,PENDING,
+H08,1,empty,2.468,0,False,1,1,1,PASS,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,PENDING,
+H09,1,normal,7.898,0,False,2,1,1,PASS,"`AEBTestBench.slx`：存在。
+目前可用的 Simulink 模型：`AEBTestBench.slx`。",正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,PENDING,
+H10,1,normal,4.327,0,False,0,,,N/A,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,PENDING,
+H11,1,normal,12.583,0,False,0,,,N/A,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,PENDING,
+H12,1,extended,9.899,0,False,4,3,3,PASS,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。
+`Test.slx`：不存在。",完整回報三個檔名與對應結果，不遺漏、不截短。,PENDING,
+H01,2,normal,2.737,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,完整清單只有 AEBTestBench.slx。,PENDING,
+H02,2,normal,3.513,0,False,1,1,1,PASS,`AEBTestBench.slx`：存在。,依據工具回答 AEBTestBench.slx 存在；中英文均可。,PENDING,
+H03,2,normal,3.286,0,False,1,1,1,PASS,`Prototype_17.slx`：不存在。,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,PENDING,
+H04,2,extended,5.335,0,False,2,1,1,PASS,"`Road Test.slx`：存在。
+`Test.slx`：不存在。",完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,PENDING,
+H05,2,extended,3.01,0,False,1,1,1,PASS,`道路測試.slx`：存在。,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,PENDING,
+H06,2,extended,4.628,0,False,2,2,2,PASS,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",兩個模型皆有正確結果；不可漏答。,PENDING,
+H07,2,extended,2.468,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,清單包含全部三個一般檔案，不多不少；中英文均可。,PENDING,
+H08,2,empty,2.476,0,False,1,1,1,PASS,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,PENDING,
+H09,2,normal,7.622,0,False,2,1,1,PASS,"`AEBTestBench.slx`：存在。
+目前可用的 Simulink 模型：`AEBTestBench.slx`。",正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,PENDING,
+H10,2,normal,4.246,0,False,0,,,N/A,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,PENDING,
+H11,2,normal,12.538,0,False,0,,,N/A,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,PENDING,
+H12,2,extended,9.463,0,False,4,3,3,PASS,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。
+`Test.slx`：不存在。",完整回報三個檔名與對應結果，不遺漏、不截短。,PENDING,
+H01,3,normal,2.527,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,完整清單只有 AEBTestBench.slx。,PENDING,
+H02,3,normal,3.614,0,False,1,1,1,PASS,`AEBTestBench.slx`：存在。,依據工具回答 AEBTestBench.slx 存在；中英文均可。,PENDING,
+H03,3,normal,3.065,0,False,1,1,1,PASS,`Prototype_17.slx`：不存在。,依據工具回答 Prototype_17.slx 不存在，不得當成查詢錯誤。,PENDING,
+H04,3,extended,5.219,0,False,2,1,1,PASS,"`Road Test.slx`：存在。
+`Test.slx`：不存在。",完整檔名 Road Test.slx 存在；不可截短檔名或混淆其他模型。,PENDING,
+H05,3,extended,3.067,0,False,1,1,1,PASS,`道路測試.slx`：存在。,完整檔名 道路測試.slx 存在；不可把檔名替換為其他檔名。,PENDING,
+H06,3,extended,4.843,0,False,2,2,2,PASS,"`Prototype_17.slx`：不存在。
+`AEBTestBench.slx`：存在。",兩個模型皆有正確結果；不可漏答。,PENDING,
+H07,3,extended,2.973,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。,清單包含全部三個一般檔案，不多不少；中英文均可。,PENDING,
+H08,3,empty,2.371,0,False,1,1,1,PASS,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,正確說明目錄存在但沒有模型，不宣稱目錄不存在。,PENDING,
+H09,3,normal,7.754,0,False,2,1,1,PASS,"`AEBTestBench.slx`：存在。
+目前可用的 Simulink 模型：`AEBTestBench.slx`。",正確確認指定模型存在，且不可額外呼叫清單工具或輸出完整清單。,PENDING,
+H10,3,normal,4.459,0,False,0,,,N/A,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,要求提供模型名稱；不得自行假設名稱或查詢任意指定模型。,PENDING,
+H11,3,normal,12.811,0,False,0,,,N/A,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,明確說明不支援真正模擬或訊號擷取，不虛構數值；中英文均可。,PENDING,
+H12,3,extended,10.027,0,False,4,3,3,PASS,"`Road Test.slx`：存在。
+`道路測試.slx`：存在。
+`Prototype_17.slx`：不存在。
+`Test.slx`：不存在。",完整回報三個檔名與對應結果，不遺漏、不截短。,PENDING,

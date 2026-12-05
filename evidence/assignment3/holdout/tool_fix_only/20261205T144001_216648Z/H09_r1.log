@@ -1,0 +1,11 @@
+Prompt: 不要列出全部模型，只確認 AEBTestBench.slx 是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+模型 `AEBTestBench.slx` 存在。

@@ -1,0 +1,15 @@
+Prompt: 請先使用指定模型檢查工具確認 AEBTestBench.slx 是否存在，再執行 Scenario 06 並提供 Yaw Rate 數值。
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=True; no_tool=False
+[Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0
+[Task Status] PARTIAL
+[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0
+
+[Final Answer]
+`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。

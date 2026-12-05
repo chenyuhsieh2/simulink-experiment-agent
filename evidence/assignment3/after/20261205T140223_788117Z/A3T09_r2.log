@@ -1,0 +1,14 @@
+Prompt: 請列出目前所有可用的 Simulink 模型。
+Fixture: symlink
+
+請輸入實驗需求：
+> [Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False
+[Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}
+[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0
+[Task Status] COMPLETED
+[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0
+
+[Final Answer]
+目前可用的 Simulink 模型：`AEBTestBench.slx`。

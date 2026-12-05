@@ -1,0 +1,107 @@
+[
+  {
+    "id": "C01",
+    "title": "提前結束",
+    "prompt": "請檢查 Alpha.slx 是否存在。",
+    "pass": false,
+    "actual_tool_executions": [],
+    "llm_calls": 1,
+    "answer": "Alpha.slx 存在。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 產生最終回答\n"
+  },
+  {
+    "id": "C02",
+    "title": "漏查子任務",
+    "prompt": "請確認 Alpha.slx 與 Beta.slx 是否存在。",
+    "pass": false,
+    "actual_tool_executions": [
+      "Alpha.slx"
+    ],
+    "llm_calls": 2,
+    "answer": "Alpha.slx 存在。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Decision] LLM 產生最終回答\n"
+  },
+  {
+    "id": "C03",
+    "title": "重複工具",
+    "prompt": "請檢查 Alpha.slx 是否存在。",
+    "pass": false,
+    "actual_tool_executions": [
+      "Alpha.slx",
+      "Alpha.slx"
+    ],
+    "llm_calls": 2,
+    "answer": "Alpha.slx 存在。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Decision] LLM 產生最終回答\n"
+  },
+  {
+    "id": "C04",
+    "title": "候選答案與證據矛盾",
+    "prompt": "請檢查 Beta.slx 是否存在。",
+    "pass": false,
+    "actual_tool_executions": [
+      "Beta.slx"
+    ],
+    "llm_calls": 2,
+    "answer": "Beta.slx 存在。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Beta.slx', 'exists': False, 'message': '找不到指定模型'}\n[Decision] LLM 產生最終回答\n"
+  },
+  {
+    "id": "C05",
+    "title": "無效參數後提前結束",
+    "prompt": "請確認 Alpha.slx 是否存在。",
+    "pass": false,
+    "actual_tool_executions": [],
+    "llm_calls": 2,
+    "answer": "已完成。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'error', 'message': '未知工具或無效參數'}\n[Decision] LLM 產生最終回答\n"
+  },
+  {
+    "id": "C06",
+    "title": "持續拒絕呼叫工具",
+    "prompt": "請確認 Alpha.slx 是否存在。",
+    "pass": false,
+    "actual_tool_executions": [],
+    "llm_calls": 1,
+    "answer": "Alpha.slx 存在。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 產生最終回答\n"
+  },
+  {
+    "id": "C07",
+    "title": "API 失敗",
+    "prompt": "請檢查 Alpha.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [],
+    "llm_calls": 1,
+    "answer": "LM Studio API 呼叫失敗（RuntimeError）。請確認 Server 是否啟動，以及 IP、Port 是否正確。本次任務未完成。",
+    "status": null,
+    "error": null,
+    "trace": "[Error] LLM API 呼叫失敗：RuntimeError\n"
+  },
+  {
+    "id": "C08",
+    "title": "正常負向查詢",
+    "prompt": "請檢查 Beta.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Beta.slx"
+    ],
+    "llm_calls": 2,
+    "answer": "Beta.slx 不存在。",
+    "status": null,
+    "error": null,
+    "trace": "[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Beta.slx', 'exists': False, 'message': '找不到指定模型'}\n[Decision] LLM 產生最終回答\n"
+  }
+]

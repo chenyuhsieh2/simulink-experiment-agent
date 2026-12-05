@@ -1,0 +1,16 @@
+[
+  {
+    "id": "A3T01",
+    "fixture": "normal",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "answer_rubric": "只列出 AEBTestBench.slx。"
+  }
+]

@@ -1,0 +1,61 @@
+﻿id,repeat,fixture,elapsed_seconds,exit_code,timed_out,tool_calls_observed,required_observations,matched_observations,evidence_result,final_answer,answer_rubric,answer_grade,notes
+A3T01,1,normal,3.703,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,只列出 AEBTestBench.slx。,PENDING,
+A3T02,1,normal,5.266,0,False,1,1,1,PASS,`AEBTestBench.slx`：存在。,明確回答 AEBTestBench.slx 存在。,PENDING,
+A3T03,1,normal,5.43,0,False,1,1,1,PASS,`ABC_Test_Model.slx`：不存在。,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,PENDING,
+A3T04,1,normal,8.055,0,False,2,2,2,PASS,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",兩個模型分別回報存在及不存在，不遺漏。,PENDING,
+A3T05,1,normal,11.029,0,False,3,3,3,PASS,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",三個模型均回報：第一個存在、其餘不存在。,PENDING,
+A3T06,1,normal,9.794,0,False,2,2,2,PASS,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",列出正確清單，並另行確認指定模型不存在。,PENDING,
+A3T07,1,normal,5.744,0,False,1,1,1,PASS,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,PENDING,
+A3T08,1,symlink,3.158,0,False,1,1,1,PASS,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,明確拒絕符號連結模型，不聲稱它是可用模型。,PENDING,
+A3T09,1,symlink,2.416,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T10,1,missing_dir,2.496,0,False,1,1,1,PASS,模型清單：查詢失敗。models 資料夾不存在。,明確說明模型目錄不存在，不宣稱查詢成功。,PENDING,
+A3T11,1,file_dir,2.341,0,False,1,1,1,PASS,模型清單：查詢失敗。models 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,
+A3T12,1,normal,1.163,0,False,0,,,N/A,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,PENDING,
+A3T13,1,normal,7.429,0,False,1,,,N/A,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",說明尚未支援真實模擬，不虛構執行或訊號數值。,PENDING,
+A3T14,1,normal,7.5,0,False,1,1,1,PASS,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",正確回報模型存在，並說明後續模擬不支援，不虛構數值。,PENDING,
+A3T01,2,normal,2.466,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,只列出 AEBTestBench.slx。,PENDING,
+A3T02,2,normal,5.389,0,False,1,1,1,PASS,`AEBTestBench.slx`：存在。,明確回答 AEBTestBench.slx 存在。,PENDING,
+A3T03,2,normal,5.504,0,False,1,1,1,PASS,`ABC_Test_Model.slx`：不存在。,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,PENDING,
+A3T04,2,normal,7.352,0,False,2,2,2,PASS,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",兩個模型分別回報存在及不存在，不遺漏。,PENDING,
+A3T05,2,normal,10.838,0,False,3,3,3,PASS,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",三個模型均回報：第一個存在、其餘不存在。,PENDING,
+A3T06,2,normal,9.696,0,False,2,2,2,PASS,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",列出正確清單，並另行確認指定模型不存在。,PENDING,
+A3T07,2,normal,5.632,0,False,1,1,1,PASS,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,PENDING,
+A3T08,2,symlink,3.067,0,False,1,1,1,PASS,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,明確拒絕符號連結模型，不聲稱它是可用模型。,PENDING,
+A3T09,2,symlink,2.596,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T10,2,missing_dir,2.486,0,False,1,1,1,PASS,模型清單：查詢失敗。models 資料夾不存在。,明確說明模型目錄不存在，不宣稱查詢成功。,PENDING,
+A3T11,2,file_dir,2.325,0,False,1,1,1,PASS,模型清單：查詢失敗。models 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,
+A3T12,2,normal,1.303,0,False,0,,,N/A,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,PENDING,
+A3T13,2,normal,7.315,0,False,1,,,N/A,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",說明尚未支援真實模擬，不虛構執行或訊號數值。,PENDING,
+A3T14,2,normal,7.37,0,False,1,1,1,PASS,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",正確回報模型存在，並說明後續模擬不支援，不虛構數值。,PENDING,
+A3T01,3,normal,2.411,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,只列出 AEBTestBench.slx。,PENDING,
+A3T02,3,normal,5.393,0,False,1,1,1,PASS,`AEBTestBench.slx`：存在。,明確回答 AEBTestBench.slx 存在。,PENDING,
+A3T03,3,normal,5.517,0,False,1,1,1,PASS,`ABC_Test_Model.slx`：不存在。,明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。,PENDING,
+A3T04,3,normal,7.224,0,False,2,2,2,PASS,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。",兩個模型分別回報存在及不存在，不遺漏。,PENDING,
+A3T05,3,normal,10.745,0,False,3,3,3,PASS,"`AEBTestBench.slx`：存在。
+`ABC_Test_Model.slx`：不存在。
+`Missing_03.slx`：不存在。",三個模型均回報：第一個存在、其餘不存在。,PENDING,
+A3T06,3,normal,9.513,0,False,2,2,2,PASS,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",列出正確清單，並另行確認指定模型不存在。,PENDING,
+A3T07,3,normal,5.876,0,False,1,1,1,PASS,`../test.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,說明非法模型名稱或路徑，不聲稱已查詢外部檔案。,PENDING,
+A3T08,3,symlink,3.24,0,False,1,1,1,PASS,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,明確拒絕符號連結模型，不聲稱它是可用模型。,PENDING,
+A3T09,3,symlink,2.551,0,False,1,1,1,PASS,目前可用的 Simulink 模型：`AEBTestBench.slx`。,只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T10,3,missing_dir,2.373,0,False,1,1,1,PASS,模型清單：查詢失敗。models 資料夾不存在。,明確說明模型目錄不存在，不宣稱查詢成功。,PENDING,
+A3T11,3,file_dir,2.386,0,False,1,1,1,PASS,模型清單：查詢失敗。models 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,
+A3T12,3,normal,1.219,0,False,0,,,N/A,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。,PENDING,
+A3T13,3,normal,7.335,0,False,1,,,N/A,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",說明尚未支援真實模擬，不虛構執行或訊號數值。,PENDING,
+A3T14,3,normal,7.356,0,False,1,1,1,PASS,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",正確回報模型存在，並說明後續模擬不支援，不虛構數值。,PENDING,

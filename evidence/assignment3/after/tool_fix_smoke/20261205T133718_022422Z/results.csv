@@ -1,0 +1,5 @@
+﻿id,repeat,fixture,elapsed_seconds,exit_code,timed_out,tool_calls_observed,required_observations,matched_observations,evidence_result,final_answer,answer_rubric,answer_grade,notes
+A3T09,1,symlink,6.481,0,False,1,1,1,PASS,"目前可用的 Simulink 模型有：
+
+*   `AEBTestBench.slx`",只列出一般模型，不將 LinkedModel.slx 列為可用模型。,PENDING,
+A3T11,1,file_dir,7.036,0,False,1,1,1,PASS,根據工具的執行結果，目前無法列出任何 Simulink 模型，因為系統回報 `models` 資料夾不存在。,明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。,PENDING,

@@ -1,0 +1,27 @@
+Prompt: 請逐一使用指定模型檢查工具確認 AEBTestBench.slx、ABC_Test_Model.slx、Missing_03.slx 是否存在，三個結果都要回報。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Missing_03.slx', 'exists': False, 'message': '找不到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據您的要求，我已使用檢查工具逐一確認了您指定的三個 Simulink 模型是否存在。以下是詳細的結果報告：
+
+1.  **AEBTestBench.slx**:
+    *   **狀態**: 存在 (True)
+    *   **訊息**: 找到指定模型
+
+2.  **ABC\_Test\_Model.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型
+
+3.  **Missing\_03.slx**:
+    *   **狀態**: 不存在 (False)
+    *   **訊息**: 找不到指定模型

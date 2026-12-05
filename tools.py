@@ -7,7 +7,7 @@ def list_simulink_models():
 
     models_dir = Path(__file__).resolve().parent / "models"
 
-    if not models_dir.exists():
+    if not models_dir.is_dir():
         return {
             "status": "error",
             "message": "models 資料夾不存在"
@@ -15,7 +15,7 @@ def list_simulink_models():
 
     models = sorted(
         file.name for file in models_dir.glob("*.slx")
-        if file.is_file()
+        if file.is_file() and not file.is_symlink()
     )
 
     if not models:

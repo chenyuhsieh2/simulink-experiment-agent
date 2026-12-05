@@ -1,0 +1,21 @@
+Prompt: 請先使用清單工具列出所有模型，再使用指定模型檢查工具確認 ABC_Test_Model.slx 是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}
+[Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據您的要求，我已執行以下步驟：
+
+**1. 列出所有模型 (list_simulink_models)**
+目前專案中存在的 Simulink 模型清單為：
+*   `AEBTestBench.slx`
+
+**2. 檢查指定模型是否存在 (check_simulink_model for ABC_Test_Model.slx)**
+經過檢查，模型 `ABC_Test_Model.slx` **不存在**。系統回報訊息為：「找不到指定模型」。

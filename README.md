@@ -1,9 +1,130 @@
+# MATLAB/Simulink 智慧實驗代理人｜Assignment 3
+
+**An LLM-Based Intelligent Experiment Agent for MATLAB/Simulink with Tool Calling**
+
+人工智慧代理人原理及實務｜指定作業 3：Agent 功能強化與實驗（MVP v3）
+學生：謝鎮宇（711482304）｜實驗日期：2026-12-05（UTC+8）
+Assignment 2 baseline：[7529550](https://github.com/chenyuhsieh2/simulink-experiment-agent/commit/7529550)
+
+本次研究問題：在相同 LLM 與模型資料環境下，加入**任務狀態管理、規則式任務驗證與有限修正機制**，是否能提升模型查詢可靠性及降低執行成本？延續作業 2 雙工具，不新增 MATLAB 模擬功能。
+
+## A3.1 機制改善
+
+```mermaid
+flowchart TD
+    A[User Input] --> P[Task Plan]
+    P -->|禁止工具| F[Evidence-based Finalize]
+    P --> L[LLM Decision]
+    L -->|有工具呼叫| T[Tool Node: validate / cache / execute]
+    L -->|無工具呼叫| V[Task Verification]
+    T --> V
+    V -->|缺少證據且未達上限| R[Repair Feedback]
+    R --> L
+    V -->|完成或停止條件| F
+    F --> E[END]
+```
+
+- State Management：以 `required_checks`、`observations`、`pending` 等欄位追蹤任務；單次任務內暫存已完成工具結果，不是跨任務 Memory。
+- Verification / Repair：檢查必要工具證據是否存在；未完成時將缺少的任務回饋 LLM，最多 2 次修正。不是 LLM Self-Reflection；規則式驗證與證據模板負責完成判定和最終回答。
+- Evidence-based Finalize：以實際 Observation 產生結果，而非直接採用 LLM 的候選答案。`exists=False` 是有效負向查詢；工具錯誤或缺少證據不視為任務完成。
+- Loop Control：設定最多 5 次 LLM 呼叫、8 次工具嘗試、2 次修正（實際流程另受修正次數限制）；重複已取得終止結果的同一工具與參數使用任務內 cache。
+- Guardrails：兩項工具均檢查模型目錄有效性並排除或拒絕符號連結，修正作業 2 教師回饋與無效目錄缺陷。
+- 任務狀態：`COMPLETED`、`PARTIAL`、`FAILED`、`BLOCKED`、`UNSUPPORTED`、`NEEDS_CLARIFICATION`；測試符合預期的拒絕或錯誤處理也可判為 PASS，並不表示實際任務成功執行。
+
+## A3.2 建置與執行（Windows PowerShell）
+
+前提：Podman machine 運作中；LM Studio 啟動 `google/gemma-4-e4b`，Port 1234；合法準備 `models/AEBTestBench.slx`（未納入 Git）。`$BaseUrl` 請替換成當前主機可供容器存取的 API URL。正式實驗使用 LM Studio 0.4.28、Q4_K_M、Podman 5.8.10、Python 3.11.18。
+
+若沒有原始 Image，先從原始 Git commit 建置（以下 worktree 路徑須尚未存在）：
+
+```powershell
+git worktree add --detach ../simulink-a2-baseline 7529550
+podman build -t simulink-experiment-agent:a2-final ../simulink-a2-baseline
+```
+
+上述重新建置可能取得不同間接依賴；本次正式實驗使用既有 a2-final Image，After 直接繼承它。
+
+```powershell
+$BaseUrl = 'http://<HOST_IP>:1234/v1'
+podman build --pull=never -f Containerfile.a3 -t simulink-experiment-agent:a3-enhanced .
+podman run --rm -it -e "LM_STUDIO_BASE_URL=$BaseUrl" -v "${PWD}/models:/app/models:ro" localhost/simulink-experiment-agent:a3-enhanced
+```
+
+範例輸入：請逐一確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在，並分別回報結果。
+
+## A3.3 實驗重現
+
+真實 Gemma 整合實驗：相同 14 個案例各重複 3 次（42 次/版本）；使用相同 `evaluate.py`、模型 SHA-256、資料集、Temperature=0、主機及容器依賴。測試使用暫存目錄建立正常、符號連結、缺目錄及一般檔案等情境，不更動原始模型。計時含子程序啟動及 Agent 執行。
+
+```powershell
+foreach ($phase in @('before','after')) {
+    $image = if ($phase -eq 'before') {'a2-final'} else {'a3-enhanced'}
+    $out = "${PWD}/evidence/assignment3/$phase"
+    podman run --rm -e "LM_STUDIO_BASE_URL=$BaseUrl" `
+      -v "${PWD}/models:/app/models:ro" `
+      -v "${PWD}/evaluation:/evaluation:ro" -v "${out}:/results" `
+      "localhost/simulink-experiment-agent:$image" `
+      python -u /evaluation/evaluate.py --phase $phase --repeat 3
+}
+```
+
+受控機制測試：使用相同 8 組 scripted Mock LLM 與 Mock Tool，在各自 Podman / LangGraph 環境執行。不需連線 LLM，不使用真實模型檔案。
+
+```powershell
+foreach ($phase in @('before','after')) {
+    $image = if ($phase -eq 'before') {'a2-final'} else {'a3-enhanced'}
+    $out = "${PWD}/evidence/assignment3/$phase"
+    podman run --rm -v "${PWD}/evaluation:/evaluation:ro" -v "${out}:/results" `
+      "localhost/simulink-experiment-agent:$image" `
+      python -u /evaluation/controlled_tests.py --phase $phase --out /results
+}
+```
+
+受控實驗輸出檔名固定，重跑前請備份既有 controlled JSON 或選擇其他輸出位置。
+
+## A3.4 實驗結果
+
+| Metric | Before | After | 差異 |
+|---|---:|---:|---:|
+| 整體任務成功率（rubric + evidence） | 36/42 (85.71%) | 42/42 (100%) | +14.29 pp |
+| 工具證據通過率（排除 N/A） | 30/36 (83.33%) | 36/36 (100%) | +16.67 pp |
+| 必要證據完整率 | 42/48 (87.50%) | 48/48 (100%) | +12.50 pp |
+| 平均執行時間 | 9.998 s | 5.286 s | -47.13% |
+| 平均 LLM 決策次數（Trace） | 87/42 = 2.071 | 48/42 = 1.143 | -44.83% |
+| Trace 工具呼叫總數 | 51 | 51 | 0 |
+| 受控機制測試通過率（獨立統計） | 2/8 (25%) | 8/8 (100%) | +75 pp |
+
+- A3T09 與 A3T11：Before 各 0/3，After 各 3/3，修復符號連結及無效目錄問題。
+- A3T12、A3T13：沒有指定必要 Observation，工具證據為 N/A；仍依既定 rubric 審查答案。84 筆最終答案由 ChatGPT 輔助逐筆審查，非獨立盲評；原始 evaluator 的 `answer_grade=PENDING` 未被覆寫，另存審查表。
+- 受控 C01–C06 由 FAIL 轉為 PASS；C07 API 失敗、C08 正常負向查詢維持 PASS。C04 的新版採用證據直接產生答案，因而不必接收原本腳本下一個矛盾候選答案，不宣稱 LLM 自我反思成功。
+- E11 真實 Gemma Trace 顯示雙模型任務在第一個工具後仍有 pending，經一次 Repair 完成第二個查詢。正式 Before 複合查詢本身已全通過，故不能把真實整合成功率提升全部歸因於 State Management。
+- 平均時間與 LLM 決策次數下降，合理原因為證據式直接輸出與減少最後生成；兩組依序執行，未控制所有暖機與快取影響，不能視為普遍效能保證。
+
+## A3.5 原始證據
+
+- [Before dataset / CSV / JSONL / metadata](evidence/assignment3/before/20261205T130959_836231Z/)
+- [After dataset / CSV / JSONL / metadata](evidence/assignment3/after/20261205T140223_788117Z/)
+- [逐筆答案審查紀錄（84 筆）](evidence/assignment3/answer_review.csv)
+- [Before 受控測試](evidence/assignment3/before/controlled_before.json) / [After 受控測試](evidence/assignment3/after/controlled_after.json)
+- [E11 真實 Agent 驗證與修正](evidence/assignment3/after/E11_Enhanced_Agent_Task_Verification.png)
+- [E14 After 完整實驗](evidence/assignment3/after/E14_After_Full_Evaluation.png)
+
+## A3.6 限制與後續工作
+
+規則式 planner 主要辨識明確的 ASCII `.slx` 檔名及關鍵字，對非典型表達、複雜語意、未明確命名的任務不保證完整性；有限測試集的 100% 不代表任意輸入均成功。多種改善同時導入，未做消融實驗以隔離各機制效果。未解析模型內容、未實際切換 Scenario 或執行 MATLAB/Simulink，未產生真實訊號數值；MATLAB Runner 部署邊界仍待教師確認。期末再依需求及部署條件整合。
+
+## A3.7 AI-assisted development record
+
+本次以 ChatGPT 協助設計測試集、修改程式、設計受控測試、審查答案與整理文件；學生在本機 VS Code、Podman、LM Studio 進行建置及實際實驗並保存證據。作業 2 的原始版本與完整紀錄保留在基準 commit；以下附原始 README 作為歷史開發紀錄（其中執行方式與狀態為作業 2，不代表目前版本）。
+
+---
+
 # MATLAB/Simulink 智慧實驗代理人
 
 **An LLM-Based Intelligent Experiment Agent for MATLAB/Simulink with Tool Calling**
 
-> 人工智慧代理人原理及實務｜指定作業 2：可執行 Agent + Tool / ReAct Agent  
-> 專案階段：最小可執行雛形（MVP）  
+> 人工智慧代理人原理及實務｜指定作業 2：可執行 Agent + Tool / ReAct Agent
+> 專案階段：最小可執行雛形（MVP）
 > 狀態：已完成模型檔案查詢、LLM Tool Calling、LangGraph Workflow 與 Podman 執行；**尚未執行真正的 MATLAB/Simulink 模擬**。
 
 ## 1. 專案概述
@@ -341,7 +462,7 @@ podman run --rm -it -e LM_STUDIO_BASE_URL=http://172.21.208.1:1234/v1 localhost/
 根據工具的查詢結果，目前無法找到任何 Simulink 模型，因為系統回報「models 資料夾不存在」。
 ```
 
-**原因：** Tool 無法存取預期的模型目錄。  
+**原因：** Tool 無法存取預期的模型目錄。
 **處理方式：** Tool 回傳 `error`，Agent 依實際錯誤訊息回覆，未自行虛構模型。
 
 ### T03：負向查詢 — 指定模型不存在
@@ -375,7 +496,7 @@ podman run --rm -it -e LM_STUDIO_BASE_URL=http://127.0.0.1:9/v1 localhost/simuli
 LM Studio API 呼叫失敗（APIConnectionError）。請確認 Server 是否啟動，以及 IP、Port 是否正確。本次任務未完成。
 ```
 
-**原因：** 指定的 API 位址不可連線。  
+**原因：** 指定的 API 位址不可連線。
 **處理方式：** `agent.py` 捕捉例外並產生失敗回覆，未發生未處理的 Python Traceback。
 
 > 建議繳交時保留 T01～T04 的終端機截圖作為測試證據。本文僅記錄本次已觀察到的輸出；截圖檔案需另外提供，不能以文字紀錄代替實際圖片。

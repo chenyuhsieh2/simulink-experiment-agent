@@ -1,0 +1,13 @@
+Prompt: 請使用指定模型檢查工具，確認 ABC_Test_Model.slx 是否存在。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具的檢查結果，模型 `ABC_Test_Model.slx` **不存在**。
+
+（狀態：成功；訊息：找不到指定模型）

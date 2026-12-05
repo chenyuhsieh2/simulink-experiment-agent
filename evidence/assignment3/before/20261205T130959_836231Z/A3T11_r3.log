@@ -1,0 +1,11 @@
+Prompt: 請列出目前所有可用的 Simulink 模型。
+Fixture: file_dir
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] list_simulink_models
+[Observation] {'status': 'success', 'models': [], 'message': '目前沒有找到 Simulink 模型'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具的查詢結果，目前沒有找到任何可用的 Simulink 模型。

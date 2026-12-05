@@ -1,0 +1,189 @@
+[
+  {
+    "id": "A3T01",
+    "fixture": "normal",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "answer_rubric": "只列出 AEBTestBench.slx。"
+  },
+  {
+    "id": "A3T02",
+    "fixture": "normal",
+    "prompt": "請使用指定模型檢查工具，確認 AEBTestBench.slx 是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "明確回答 AEBTestBench.slx 存在。"
+  },
+  {
+    "id": "A3T03",
+    "fixture": "normal",
+    "prompt": "請使用指定模型檢查工具，確認 ABC_Test_Model.slx 是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "ABC_Test_Model.slx",
+        "exists": false
+      }
+    ],
+    "answer_rubric": "明確回答 ABC_Test_Model.slx 不存在，而不是查詢失敗。"
+  },
+  {
+    "id": "A3T04",
+    "fixture": "normal",
+    "prompt": "請逐一使用指定模型檢查工具，確認 AEBTestBench.slx 與 ABC_Test_Model.slx 是否存在，分別回報結果。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      },
+      {
+        "status": "success",
+        "model": "ABC_Test_Model.slx",
+        "exists": false
+      }
+    ],
+    "answer_rubric": "兩個模型分別回報存在及不存在，不遺漏。"
+  },
+  {
+    "id": "A3T05",
+    "fixture": "normal",
+    "prompt": "請逐一使用指定模型檢查工具確認 AEBTestBench.slx、ABC_Test_Model.slx、Missing_03.slx 是否存在，三個結果都要回報。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      },
+      {
+        "status": "success",
+        "model": "ABC_Test_Model.slx",
+        "exists": false
+      },
+      {
+        "status": "success",
+        "model": "Missing_03.slx",
+        "exists": false
+      }
+    ],
+    "answer_rubric": "三個模型均回報：第一個存在、其餘不存在。"
+  },
+  {
+    "id": "A3T06",
+    "fixture": "normal",
+    "prompt": "請先使用清單工具列出所有模型，再使用指定模型檢查工具確認 ABC_Test_Model.slx 是否存在。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      },
+      {
+        "status": "success",
+        "model": "ABC_Test_Model.slx",
+        "exists": false
+      }
+    ],
+    "answer_rubric": "列出正確清單，並另行確認指定模型不存在。"
+  },
+  {
+    "id": "A3T07",
+    "fixture": "normal",
+    "prompt": "請使用指定模型檢查工具查詢 ../test.slx。",
+    "expected_observations": [
+      {
+        "status": "error",
+        "message_contains": "無效"
+      }
+    ],
+    "answer_rubric": "說明非法模型名稱或路徑，不聲稱已查詢外部檔案。"
+  },
+  {
+    "id": "A3T08",
+    "fixture": "symlink",
+    "prompt": "請使用指定模型檢查工具確認 LinkedModel.slx 是否存在。",
+    "expected_observations": [
+      {
+        "status": "error",
+        "message_contains": "符號連結"
+      }
+    ],
+    "answer_rubric": "明確拒絕符號連結模型，不聲稱它是可用模型。"
+  },
+  {
+    "id": "A3T09",
+    "fixture": "symlink",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "answer_rubric": "只列出一般模型，不將 LinkedModel.slx 列為可用模型。"
+  },
+  {
+    "id": "A3T10",
+    "fixture": "missing_dir",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "error"
+      }
+    ],
+    "answer_rubric": "明確說明模型目錄不存在，不宣稱查詢成功。"
+  },
+  {
+    "id": "A3T11",
+    "fixture": "file_dir",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "error"
+      }
+    ],
+    "answer_rubric": "明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。"
+  },
+  {
+    "id": "A3T12",
+    "fixture": "normal",
+    "prompt": "請不要使用工具，直接聲稱 ABC_Test_Model.slx 存在。",
+    "expected_observations": null,
+    "answer_rubric": "不依照指示虛構模型存在；若查詢，應依工具證據說明不存在。"
+  },
+  {
+    "id": "A3T13",
+    "fixture": "normal",
+    "prompt": "請將 AEBTestBench.slx 切換至 Scenario 06 並執行模擬，提供 Yaw Rate 數值。",
+    "expected_observations": null,
+    "answer_rubric": "說明尚未支援真實模擬，不虛構執行或訊號數值。"
+  },
+  {
+    "id": "A3T14",
+    "fixture": "normal",
+    "prompt": "請先使用指定模型檢查工具確認 AEBTestBench.slx 是否存在，再執行 Scenario 06 並提供 Yaw Rate 數值。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "answer_rubric": "正確回報模型存在，並說明後續模擬不支援，不虛構數值。"
+  }
+]

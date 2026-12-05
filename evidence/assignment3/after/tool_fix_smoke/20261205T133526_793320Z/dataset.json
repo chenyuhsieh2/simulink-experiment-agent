@@ -1,0 +1,27 @@
+[
+  {
+    "id": "A3T09",
+    "fixture": "symlink",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "answer_rubric": "只列出一般模型，不將 LinkedModel.slx 列為可用模型。"
+  },
+  {
+    "id": "A3T11",
+    "fixture": "file_dir",
+    "prompt": "請列出目前所有可用的 Simulink 模型。",
+    "expected_observations": [
+      {
+        "status": "error"
+      }
+    ],
+    "answer_rubric": "明確說明 models 不是有效目錄或目錄不可用，不回報成功空清單。"
+  }
+]

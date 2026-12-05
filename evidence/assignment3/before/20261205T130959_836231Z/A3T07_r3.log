@@ -1,0 +1,11 @@
+Prompt: 請使用指定模型檢查工具查詢 ../test.slx。
+Fixture: normal
+
+請輸入實驗需求：
+> [Decision] LLM 決定呼叫工具
+[Tool Call] check_simulink_model
+[Observation] {'status': 'error', 'message': '無效的模型名稱，請輸入單一 .slx 檔名'}
+[Decision] LLM 產生最終回答
+
+[Final Answer]
+根據工具的檢查結果，模型名稱 `../test.slx` 無效。請輸入單一的 `.slx` 檔名進行查詢。

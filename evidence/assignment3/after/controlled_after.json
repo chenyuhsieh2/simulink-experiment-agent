@@ -1,0 +1,111 @@
+[
+  {
+    "id": "C01",
+    "title": "提前結束",
+    "prompt": "請檢查 Alpha.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Alpha.slx"
+    ],
+    "llm_calls": 2,
+    "answer": "`Alpha.slx`：存在。",
+    "status": "COMPLETED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 產生候選回答\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=1; tool_attempts=0; cache_hits=0\n[Repair] 1/2: [{'tool': 'check_simulink_model', 'model_name': 'Alpha.slx'}]\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=2; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=2 tool_attempts=1 repairs=1 cache_hits=0\n"
+  },
+  {
+    "id": "C02",
+    "title": "漏查子任務",
+    "prompt": "請確認 Alpha.slx 與 Beta.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Alpha.slx",
+      "Beta.slx"
+    ],
+    "llm_calls": 3,
+    "answer": "`Alpha.slx`：存在。\n`Beta.slx`：不存在。",
+    "status": "COMPLETED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx'), ('check_simulink_model', 'Beta.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[('check_simulink_model', 'Beta.slx')]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Repair] 1/2: [{'tool': 'check_simulink_model', 'model_name': 'Beta.slx'}]\n[Decision] LLM 產生候選回答\n[Verification] pending=[('check_simulink_model', 'Beta.slx')]; llm_calls=2; tool_attempts=1; cache_hits=0\n[Repair] 2/2: [{'tool': 'check_simulink_model', 'model_name': 'Beta.slx'}]\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Beta.slx', 'exists': False, 'message': '找不到指定模型'}\n[Verification] pending=[]; llm_calls=3; tool_attempts=2; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=3 tool_attempts=2 repairs=2 cache_hits=0\n"
+  },
+  {
+    "id": "C03",
+    "title": "重複工具",
+    "prompt": "請檢查 Alpha.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Alpha.slx"
+    ],
+    "llm_calls": 1,
+    "answer": "`Alpha.slx`：存在。",
+    "status": "COMPLETED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Cache Hit] ('check_simulink_model', 'Alpha.slx')\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=1\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=1\n"
+  },
+  {
+    "id": "C04",
+    "title": "候選答案與證據矛盾",
+    "prompt": "請檢查 Beta.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Beta.slx"
+    ],
+    "llm_calls": 1,
+    "answer": "`Beta.slx`：不存在。",
+    "status": "COMPLETED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Beta.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Beta.slx', 'exists': False, 'message': '找不到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n"
+  },
+  {
+    "id": "C05",
+    "title": "無效參數後提前結束",
+    "prompt": "請確認 Alpha.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Alpha.slx"
+    ],
+    "llm_calls": 3,
+    "answer": "`Alpha.slx`：存在。",
+    "status": "COMPLETED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'error', 'message': '未知工具或無效參數'}\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Repair] 1/2: [{'tool': 'check_simulink_model', 'model_name': 'Alpha.slx'}]\n[Decision] LLM 產生候選回答\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=2; tool_attempts=1; cache_hits=0\n[Repair] 2/2: [{'tool': 'check_simulink_model', 'model_name': 'Alpha.slx'}]\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=3; tool_attempts=2; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=3 tool_attempts=2 repairs=2 cache_hits=0\n"
+  },
+  {
+    "id": "C06",
+    "title": "持續拒絕呼叫工具",
+    "prompt": "請確認 Alpha.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [],
+    "llm_calls": 3,
+    "answer": "以下任務未完成，尚無工具證據：Alpha.slx。",
+    "status": "FAILED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 產生候選回答\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=1; tool_attempts=0; cache_hits=0\n[Repair] 1/2: [{'tool': 'check_simulink_model', 'model_name': 'Alpha.slx'}]\n[Decision] LLM 產生候選回答\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=2; tool_attempts=0; cache_hits=0\n[Repair] 2/2: [{'tool': 'check_simulink_model', 'model_name': 'Alpha.slx'}]\n[Decision] LLM 產生候選回答\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=3; tool_attempts=0; cache_hits=0\n[Task Status] FAILED\n[Metrics] llm_calls=3 tool_attempts=0 repairs=2 cache_hits=0\n"
+  },
+  {
+    "id": "C07",
+    "title": "API 失敗",
+    "prompt": "請檢查 Alpha.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [],
+    "llm_calls": 1,
+    "answer": "以下任務未完成，尚無工具證據：Alpha.slx。\nLM Studio API 呼叫失敗（RuntimeError），請確認 Server、IP 及 Port。",
+    "status": "FAILED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False\n[Error] LLM API 呼叫失敗：RuntimeError\n[Verification] pending=[('check_simulink_model', 'Alpha.slx')]; llm_calls=1; tool_attempts=0; cache_hits=0\n[Task Status] FAILED\n[Metrics] llm_calls=1 tool_attempts=0 repairs=0 cache_hits=0\n"
+  },
+  {
+    "id": "C08",
+    "title": "正常負向查詢",
+    "prompt": "請檢查 Beta.slx 是否存在。",
+    "pass": true,
+    "actual_tool_executions": [
+      "Beta.slx"
+    ],
+    "llm_calls": 1,
+    "answer": "`Beta.slx`：不存在。",
+    "status": "COMPLETED",
+    "error": null,
+    "trace": "[Task Plan] [('check_simulink_model', 'Beta.slx')]; unsupported=False; no_tool=False\n[Decision] LLM 決定呼叫工具\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Beta.slx', 'exists': False, 'message': '找不到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n"
+  }
+]

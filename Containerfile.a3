@@ -1,0 +1,5 @@
+# Keep the original Assignment 2 runtime and dependencies unchanged for comparison.
+FROM localhost/simulink-experiment-agent:a2-final
+WORKDIR /app
+COPY agent.py tools.py ./
+CMD ["python", "agent.py"]

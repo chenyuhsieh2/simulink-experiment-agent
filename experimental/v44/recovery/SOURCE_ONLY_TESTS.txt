@@ -1,0 +1,15 @@
+test_invalid_discrete (test_recovery.TestRecovery.test_invalid_discrete) ... ok
+test_mismatched_samples (test_recovery.TestRecovery.test_mismatched_samples) ... ok
+test_missing_signal (test_recovery.TestRecovery.test_missing_signal) ... ok
+test_no_sim_flag_required (test_recovery.TestRecovery.test_no_sim_flag_required) ... ok
+test_recovered_data_and_csv (test_recovery.TestRecovery.test_recovered_data_and_csv) ... ok
+test_replay_catches_difference (test_recovery.TestRecovery.test_replay_catches_difference) ... ok
+test_wrong_offset (test_recovery.TestRecovery.test_wrong_offset) ... ok
+test_wrong_original (test_recovery.TestRecovery.test_wrong_original) ... ok
+test_wrong_raw (test_recovery.TestRecovery.test_wrong_raw) ... ok
+test_wrong_stop (test_recovery.TestRecovery.test_wrong_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.020s
+
+OK

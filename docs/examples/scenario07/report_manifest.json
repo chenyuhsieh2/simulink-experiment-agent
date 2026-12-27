@@ -1,0 +1,20 @@
+{
+  "schema": "a4-report-v1",
+  "artifacts": [
+    {
+      "path": "summary.json",
+      "bytes": 5602,
+      "sha256": "3e887ca92c028e2c936b87d1573cfb33c59fa04f7f4121aaf4f79b6ba54dcace"
+    },
+    {
+      "path": "metrics.csv",
+      "bytes": 1396,
+      "sha256": "8ba63ac85b99993a585a0805d7a4840faadb9795062e814d971370de848da357"
+    },
+    {
+      "path": "report.html",
+      "bytes": 40150,
+      "sha256": "402b607ba5f73636f2705ece300a46bf5316d2221b7ffc494f73aad26b6e821f"
+    }
+  ]
+}

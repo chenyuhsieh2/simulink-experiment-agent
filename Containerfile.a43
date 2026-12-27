@@ -1,0 +1,4 @@
+FROM localhost/simulink-experiment-agent:a4-v42
+WORKDIR /app
+COPY agent_a43.py report_engine.py ./
+CMD ["python", "-u", "agent_a43.py"]

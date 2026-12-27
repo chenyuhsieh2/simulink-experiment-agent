@@ -1,0 +1,3 @@
+﻿variant,runs,auto_pass,auto_fail,mean_s,median_s,p95_nearest_rank_s,sample_sd_s,timeouts,nonzero_or_missing_exit,llm_calls
+A3,40,28,12,6.660965,2.984147,19.08344,8.853083,0,0,46
+A4,40,40,0,3.071927,3.016991,5.763615,1.529194,0,0,32

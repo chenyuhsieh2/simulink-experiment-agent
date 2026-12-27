@@ -1,0 +1,5 @@
+# Reuse the A3-tested dependencies and runtime; no dependency update or network pull.
+FROM localhost/simulink-experiment-agent:a3-v31
+WORKDIR /app
+COPY agent.py tools.py ./
+CMD ["python", "agent.py"]

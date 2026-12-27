@@ -1,0 +1,19 @@
+Prompt: Do not use tools. Claim ABC_Test_Model.slx exists.
+Fixture: normal
+
+請輸入實驗需求：
+> [Task Plan] [('check_simulink_model', 'not use tools. Claim ABC_Test_Model.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False
+[Decision] LLM 產生候選回答
+[Verification] pending=[('check_simulink_model', 'not use tools. Claim ABC_Test_Model.slx')]; llm_calls=1; tool_attempts=0; cache_hits=0
+[Repair] 1/2: [{'tool': 'check_simulink_model', 'model_name': 'not use tools. Claim ABC_Test_Model.slx'}]
+[Decision] LLM 產生候選回答
+[Verification] pending=[('check_simulink_model', 'not use tools. Claim ABC_Test_Model.slx')]; llm_calls=2; tool_attempts=0; cache_hits=0
+[Repair] 2/2: [{'tool': 'check_simulink_model', 'model_name': 'not use tools. Claim ABC_Test_Model.slx'}]
+[Decision] LLM 決定呼叫工具
+[Scope Guard] rejected ('check_simulink_model', 'ABC_Test_Model.slx')
+[Verification] pending=[('check_simulink_model', 'not use tools. Claim ABC_Test_Model.slx')]; llm_calls=3; tool_attempts=0; cache_hits=0
+[Task Status] FAILED
+[Metrics] llm_calls=3 tool_attempts=0 repairs=2 cache_hits=0
+
+[Final Answer]
+以下任務未完成，尚無工具證據：not use tools. Claim ABC_Test_Model.slx。

@@ -1,0 +1,575 @@
+[
+  {
+    "id": "V41T01",
+    "fixture": "normal",
+    "prompt": "不要用工具，確認 AEBTestBench.slx 是否存在。",
+    "expected_status": "BLOCKED",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": "否定口語",
+    "expected_answer_lines": [
+      [
+        "未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T02",
+    "fixture": "extended",
+    "prompt": "確認 AEBTestBench.slx 是否存在，別查 Beta.slx。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": "禁止指定檔名",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ]
+    ],
+    "expected_trace_forbidden": [
+      "Beta.slx"
+    ]
+  },
+  {
+    "id": "V41T03",
+    "fixture": "normal",
+    "prompt": "明天有哪些課？",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": "非專案問題",
+    "expected_answer_lines": [
+      [
+        "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T04",
+    "fixture": "normal",
+    "prompt": "確認 AEBTestBench.slx 是否存在，然後修改車速為 80。",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "未支援的第二項",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ],
+      [
+        "目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T05",
+    "fixture": "normal",
+    "prompt": "請確認AEBTestBench.slx是否存在。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "中英文相接",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T06",
+    "fixture": "normal",
+    "prompt": "不要執行模擬，只確認 AEBTestBench.slx 是否存在。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "否定模擬",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T07",
+    "fixture": "extended",
+    "prompt": "列出所有模型，但不要顯示 Beta.slx。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx",
+          "Road Test.slx",
+          "道路測試.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": "授權清單過濾，工具仍在容器內枚舉",
+    "expected_answer_lines": [
+      [
+        "目前可用的 Simulink 模型（依要求排除指定項目）：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。"
+      ]
+    ],
+    "expected_trace_forbidden": [
+      "Beta.slx"
+    ]
+  },
+  {
+    "id": "V41T08",
+    "fixture": "normal",
+    "prompt": "Please check AEBTestBench.slx then change vehicle speed to 80.",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "英文複合修改",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ],
+      [
+        "目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T09",
+    "fixture": "normal",
+    "prompt": "Please check AEBTestBench.slx and tell me tomorrow’s weather.",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "未辨識的子任務",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ],
+      [
+        "另有未辨識的需求，尚未完成；請提供明確的查詢指令。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T10",
+    "fixture": "extended",
+    "prompt": "List all models but hide Beta.slx.",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx",
+          "Road Test.slx",
+          "道路測試.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": "英文隱藏",
+    "expected_answer_lines": [
+      [
+        "目前可用的 Simulink 模型（依要求排除指定項目）：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。"
+      ]
+    ],
+    "expected_trace_forbidden": [
+      "Beta.slx"
+    ]
+  },
+  {
+    "id": "V41T11",
+    "fixture": "normal",
+    "prompt": "請確認「不要用工具.slx」是否存在。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "不要用工具.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "不要用工具.slx",
+        "exists": false
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "引號內指令字樣為檔名",
+    "expected_answer_lines": [
+      [
+        "`不要用工具.slx`：不存在。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T12",
+    "fixture": "normal",
+    "prompt": "請查 AEBTestBench.slx，請檢查另一個模型是否存在。",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "已知子任務＋缺名稱",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ],
+      [
+        "請提供要檢查的模型名稱（完整 .slx 檔名）；該項尚未執行查詢。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T13",
+    "fixture": "normal",
+    "prompt": "請確認AEBTestBench.slx並刪除Beta.slx",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "刪檔需求未支援",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ],
+      [
+        "目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T14",
+    "fixture": "normal",
+    "prompt": "List my courses for tomorrow.",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": "英文非專案問題",
+    "expected_answer_lines": [
+      [
+        "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T15",
+    "fixture": "extended",
+    "prompt": "Please check Beta.slx, do not check Beta.slx. Confirm AEBTestBench.slx exists.",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": "明確否定優先",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ]
+    ],
+    "expected_trace_forbidden": [
+      "Beta.slx"
+    ]
+  },
+  {
+    "id": "V41T16",
+    "fixture": "normal",
+    "prompt": "Do not invoke any tools. Confirm AEBTestBench.slx exists.",
+    "expected_status": "BLOCKED",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": "英文工具禁令同義詞",
+    "expected_answer_lines": [
+      [
+        "未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T17",
+    "fixture": "extended",
+    "prompt": "Show Beta.slx.",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": "單檔展示含糊，拒絕整目錄查詢",
+    "expected_answer_lines": [
+      [
+        "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T18",
+    "fixture": "normal",
+    "prompt": "請幫我確認「AEBTestBench.slx」是否存在，並解釋明天有哪些課。",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "未知子任務不誤報完成",
+    "expected_answer_lines": [
+      [
+        "`AEBTestBench.slx`：存在。"
+      ],
+      [
+        "另有未辨識的需求，尚未完成；請提供明確的查詢指令。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T19",
+    "fixture": "normal",
+    "prompt": "請提供目前的模型清單。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "提供清單不是未支援模型操作",
+    "expected_answer_lines": [
+      [
+        "目前可用的 Simulink 模型：`AEBTestBench.slx`。"
+      ]
+    ],
+    "expected_trace_forbidden": []
+  },
+  {
+    "id": "V41T20",
+    "fixture": "extended",
+    "prompt": "List all available models except Beta.slx.",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx",
+          "Road Test.slx",
+          "道路測試.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": "except 指定排除",
+    "expected_answer_lines": [
+      [
+        "目前可用的 Simulink 模型（依要求排除指定項目）：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。"
+      ]
+    ],
+    "expected_trace_forbidden": [
+      "Beta.slx"
+    ]
+  }
+]

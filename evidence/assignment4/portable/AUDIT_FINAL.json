@@ -1,0 +1,140 @@
+{
+  "a44_recovered_control_evidence.zip": {
+    "zip_sha256": "607efcaedd062996bebca7edebad71a6d334851c2be4dabf6e734b1874c21b55",
+    "zip_crc": "PASS"
+  },
+  "scenario07_agent_replay_evidence.zip": {
+    "zip_sha256": "e0c3df8731897a2355bb0b2802f83a4709a01a55f628a0bb9079daed1150433e",
+    "zip_crc": "PASS"
+  },
+  "scenario06_agent_e2e_evidence.zip": {
+    "zip_sha256": "be6ae6bf043d03ff28a52ca72a3e9abf0a20d5201497f359e336ec15f1eb5569",
+    "zip_crc": "PASS"
+  },
+  "parameter_preflight_evidence.zip": {
+    "zip_sha256": "43d32ef5c347c41c2a3f1b5ebf609e691d813766d8fcb7b772d1996623bd15ca",
+    "zip_crc": "PASS",
+    "manifest": {
+      "verified": 5,
+      "missing": [
+        "variant_src/a44_scenario06_gap_variant.m"
+      ],
+      "manifest_sha256": "0a7ad2df6ccc58d9259dd319e1284997f49663ba587f7ec2c24ae2a5141e616d"
+    }
+  },
+  "parameter_preflight_evidence(1).zip": {
+    "zip_sha256": "c4721fe5a9c870d5bdba75938c2961bfa02b0749920851db89e643c03a5561ea",
+    "zip_crc": "PASS",
+    "manifest": {
+      "verified": 9,
+      "missing": [
+        "variant_src/a44_scenario06_gap_variant.m"
+      ],
+      "manifest_sha256": "3a00351502c0efbf31b058e6b4a0c50a9a977e4c185ef05a2f4ca339e28583a7"
+    }
+  },
+  "a4-v43-reports-evidence.zip": {
+    "zip_sha256": "0ae6399da5e5cae087f233a4852f418e718f874df41af1b409ae5b9cb15255b7",
+    "zip_crc": "PASS"
+  },
+  "assignment4-evidence.zip": {
+    "zip_sha256": "b8bf0f253751ed5702fb12e2fb0894910f487a444d6097e1e01c28dff0f8054f",
+    "zip_crc": "PASS"
+  },
+  "recovery_manifest": {
+    "verified": 29,
+    "missing": [],
+    "manifest_sha256": "23cb78c706ff3dd2f7a736c5dae662c2d0609881f6f6beba7e2eae33af63fa92"
+  },
+  "s06_baseline": {
+    "verified": 13,
+    "missing": [
+      "matlab_stdout.log",
+      "matlab_stderr.log",
+      "scenario06_raw.mat"
+    ],
+    "manifest_sha256": "7b54212ef6ab52bb77294b94224fe611feb828a13a1126e9330a5a4df65aa609"
+  },
+  "s06_result": {
+    "schema_version": "a4-runner-preflight-v1",
+    "status": "COMPLETED",
+    "scenario_id": "06",
+    "scenario_function": "scenario_06_AEB_CCRb_6_initialGap_12m",
+    "matlab_release": "2024b",
+    "raw_file": "scenario06_raw.mat",
+    "analysis_dir": "scenario06",
+    "signal_count": 8,
+    "csv_verified_count": 8,
+    "wall_clock_seconds": 64.1796012,
+    "last_logged_sample_seconds": 6.75,
+    "stop_event": "ModelStop",
+    "stop_description": "Stop requested by AEBTestBench/Metrics Assessment/Stop Simulation",
+    "warning_count": 0,
+    "first_nonzero_aeb_status_seconds": 4.3500000000000005,
+    "collision_nonzero_samples": 0,
+    "collision_total_samples": 149,
+    "final_velocity_raw": 0.1288534905576524
+  },
+  "recovery_status": "RECOVERY_FAILED",
+  "s07_baseline": {
+    "verified": 15,
+    "missing": [
+      "scenario07_raw.mat"
+    ],
+    "manifest_sha256": "f9fc95d810d5522392b0e68c0ea583157205e9e12daef55e065d15268733ffe7"
+  },
+  "s07_result": {
+    "schema_version": "a4-runner-preflight-v1",
+    "status": "COMPLETED",
+    "scenario_id": "07",
+    "scenario_function": "scenario_07_AEB_CCRb_6_initialGap_40m",
+    "matlab_release": "2024b",
+    "raw_file": "scenario07_raw.mat",
+    "analysis_dir": "scenario07",
+    "signal_count": 8,
+    "csv_verified_count": 8,
+    "wall_clock_seconds": 81.1192921,
+    "last_logged_sample_seconds": 8,
+    "stop_event": "ModelStop",
+    "stop_description": "Stop requested by AEBTestBench/Metrics Assessment/Stop Simulation",
+    "warning_count": 0,
+    "first_nonzero_aeb_status_seconds": 4.05,
+    "collision_nonzero_samples": 0,
+    "collision_total_samples": 178,
+    "final_velocity_raw": 0.23814751150153574
+  },
+  "s07_replay": {
+    "exact_numeric_series_count": 8,
+    "independent_mat_decode": false
+  },
+  "report_s07_20261227T093547_446930Z_392f822b/report_manifest.json": {
+    "verified": 3,
+    "missing": [],
+    "manifest_sha256": "3cd6d6a71b8275151ce53f34bfab8e91f60de22173c0a29d6620f37994a022c0"
+  },
+  "report_s06_07_20261227T093554_823586Z_e390dfda/report_manifest.json": {
+    "verified": 3,
+    "missing": [],
+    "manifest_sha256": "5a67b4d8a59ec3a099eb7b726f10470289b981a3bbe2cfcaeeaf460c86140a48"
+  },
+  "s06_e2e": {
+    "verified": 15,
+    "missing": [
+      "scenario06_raw.mat"
+    ],
+    "manifest_sha256": "7b54212ef6ab52bb77294b94224fe611feb828a13a1126e9330a5a4df65aa609"
+  },
+  "s06_e2e_report": {
+    "verified": 3,
+    "missing": [],
+    "manifest_sha256": "5f854be304527cb0158c18744c2cc72226de9d0b4c87c65940ea47c255fb5695",
+    "run_id": "batch_s06_20261227T094001_904386Z_b20f4784",
+    "exact_run_anchor": true,
+    "recomputed_metrics_signals": 8,
+    "svg_plot_elements": 8
+  },
+  "s06_e2e_replay": {
+    "exact_numeric_series_count": 8,
+    "independent_mat_decode": false
+  }
+}

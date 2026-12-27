@@ -1,0 +1,25 @@
+{
+  "schema": "a44-v2-evidence-review",
+  "uploaded_zip_sha256": "c4721fe5a9c870d5bdba75938c2961bfa02b0749920851db89e643c03a5561ea",
+  "manifest_verified_present": [
+    "variant_configuration.json",
+    "binding_src/scenario_06_AEB_CCRb_6_initialGap_12m.m",
+    "load_trace.txt",
+    "geometry_result.json",
+    "scenario_geometry.csv",
+    "setup_result.json",
+    "helper_trace.txt",
+    "matlab_stdout.log",
+    "matlab_stderr.log"
+  ],
+  "manifest_omitted": [
+    "variant_src/a44_scenario06_gap_variant.m"
+  ],
+  "verified_count": 9,
+  "geometry_samples": 144,
+  "geometry_csv_verification": "PASS",
+  "setup_receipt_matches_status": true,
+  "explicit_helper_return_marker": "21.700000000",
+  "adapter_source_matches_generated": true,
+  "scope": "Portable ZIP; official source and derivative bytes unavailable for independent rehash; no sim() in this evidence."
+}

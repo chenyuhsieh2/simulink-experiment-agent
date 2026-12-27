@@ -1,0 +1,11 @@
+REAL UPLOADED SCENARIO 07 PORTABLE EVIDENCE CHECK
+Archive SHA-256: e0c3df8731897a2355bb0b2802f83a4709a01a55f628a0bb9079daed1150433e
+Manifest SHA-256: f9fc95d810d5522392b0e68c0ea583157205e9e12daef55e065d15268733ffe7
+Run ID: batch_s07_20261227T091046_058463Z_cc413628
+15/16 artifact hashes available and verified here; omitted raw MAT remains local.
+Manual and Agent exports: 8/8 parsed time/value arrays exactly equal; all manual SHA-256 match replay summary.
+Recomputed final velocity: 0.238147511501536 m/s
+First nonzero AEB state: 4.05 s
+Collision: 0/178
+HTML structural inspection: 8 SVG graphs, 10 tables. Browser visual rendering unavailable in this environment.
+No MATLAB, LM Studio, Podman or raw MAT decoding performed in this environment.

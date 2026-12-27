@@ -1,0 +1,4 @@
+# Hash-pinned historical sources/evidence: keep exact line ending bytes.
+evaluation/baselines/** -text
+evidence/assignment4/paired/** -text
+evidence/assignment4/portable/*.zip -text

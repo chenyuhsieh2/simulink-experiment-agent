@@ -1,0 +1,30 @@
+{
+  "run_id": "20261226T162133_320721Z",
+  "repeat": 2,
+  "seed": 711482304,
+  "timeout_seconds": 420,
+  "subset": false,
+  "case_count": 20,
+  "dataset_sha256": "cdcdfd7f929ddfd7cbfc582e4fbd17d41fe9086c033f7e8b0d9269ad464f91a7",
+  "source_model_sha256": "f02b4c325743c48bee360130b498edf235d148b82f6ca3cab916be87d45976d9",
+  "source_sha256": {
+    "A3": {
+      "agent.py": "6e36dd5318236f2fcce2ef779f9bcc1af5bc177d35e9122635d6c9824f2a4761",
+      "tools.py": "a04c9dce0a6c0f4127d3bdc14b19846b2c615b1158793c4fb381bfd633c1e086"
+    },
+    "A4": {
+      "agent.py": "a2b101af3441f890f80a3e39feb0d85c0263e238987f83f29e33554fac12ef8f",
+      "tools.py": "a04c9dce0a6c0f4127d3bdc14b19846b2c615b1158793c4fb381bfd633c1e086"
+    }
+  },
+  "python": "3.11.18 (main, Nov  5 2026, 07:57:53) [GCC 14.2.0]",
+  "versions": {
+    "openai": "3.57.0",
+    "langgraph": "1.2.24"
+  },
+  "warmup": "One fixed valid query per variant per block; excluded from measured rows; abort if warmup fails.",
+  "ordering": "Seeded case order, paired variants alternating first within each block.",
+  "fixture": "Local real model copied into isolated temporary directories; alternate names are copies for file-presence checks only.",
+  "metric": "Subprocess wall time including startup; not isolated LLM time.",
+  "grading": "Automatic status/evidence/answer-fragment check, manual review pending; not blind or independent."
+}

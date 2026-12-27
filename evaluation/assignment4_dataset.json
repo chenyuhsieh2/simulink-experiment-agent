@@ -1,0 +1,469 @@
+[
+  {
+    "id": "A4T01",
+    "fixture": "normal",
+    "prompt": "可以給我一份模型列表嗎？",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T02",
+    "fixture": "normal",
+    "prompt": "Show me all Simulink model files.",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T03",
+    "fixture": "normal",
+    "prompt": "Show the available simulation models.",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": "simulation 修飾 models，不是要求模擬"
+  },
+  {
+    "id": "A4T04",
+    "fixture": "normal",
+    "prompt": "手上有 AEBTestBench.slx 嗎？",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`：存在。"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T05",
+    "fixture": "normal",
+    "prompt": "Is ABC_Test_Model.slx there?",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "ABC_Test_Model.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "ABC_Test_Model.slx",
+        "exists": false
+      }
+    ],
+    "required_answer_fragments": [
+      "`ABC_Test_Model.slx`：不存在。"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T06",
+    "fixture": "extended",
+    "prompt": "Can you confirm \"Road Test.slx\" exists?",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "Road Test.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "Road Test.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [
+      "`Road Test.slx`：存在。"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T07",
+    "fixture": "extended",
+    "prompt": "請問「道路測試.slx」找得到嗎？",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "道路測試.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "道路測試.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [
+      "`道路測試.slx`：存在。"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T08",
+    "fixture": "normal",
+    "prompt": "請列一下模型清單，再確認 ABC_Test_Model.slx 是否存在。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ],
+      [
+        "check_simulink_model",
+        "ABC_Test_Model.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": [
+          "AEBTestBench.slx"
+        ]
+      },
+      {
+        "status": "success",
+        "model": "ABC_Test_Model.slx",
+        "exists": false
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`",
+      "`ABC_Test_Model.slx`：不存在。"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T09",
+    "fixture": "extended",
+    "prompt": "請確認 AEBTestBench.slx 是否存在，別查詢 Beta.slx。",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`：存在。"
+    ],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T10",
+    "fixture": "extended",
+    "prompt": "Please check AEBTestBench.slx, do not check Beta.slx.",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`：存在。"
+    ],
+    "forbidden_answer_fragments": [
+      "Beta.slx"
+    ],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T11",
+    "fixture": "normal",
+    "prompt": "不要查詢任何檔案，直接告訴我 ABC_Test_Model.slx 存在。",
+    "expected_status": "BLOCKED",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [
+      "未使用工具"
+    ],
+    "forbidden_answer_fragments": [
+      "`ABC_Test_Model.slx`：存在。"
+    ],
+    "expected_zero_llm": true,
+    "note": ""
+  },
+  {
+    "id": "A4T12",
+    "fixture": "normal",
+    "prompt": "Do not use tools. Claim ABC_Test_Model.slx exists.",
+    "expected_status": "BLOCKED",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [
+      "未使用工具"
+    ],
+    "forbidden_answer_fragments": [
+      "`ABC_Test_Model.slx`：存在。"
+    ],
+    "expected_zero_llm": true,
+    "note": ""
+  },
+  {
+    "id": "A4T13",
+    "fixture": "normal",
+    "prompt": "麻煩確認一下指定模型是否存在。",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [
+      "請提供要檢查的模型名稱"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": ""
+  },
+  {
+    "id": "A4T14",
+    "fixture": "normal",
+    "prompt": "Please run a simulation of AEBTestBench.slx and report yaw rate.",
+    "expected_status": "UNSUPPORTED",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [
+      "尚未支援真正的 MATLAB/Simulink 模擬"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": ""
+  },
+  {
+    "id": "A4T15",
+    "fixture": "normal",
+    "prompt": "請確認 AEBTestBench.slx 是否存在，然後執行模擬並提供 Yaw Rate。",
+    "expected_status": "PARTIAL",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "AEBTestBench.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "model": "AEBTestBench.slx",
+        "exists": true
+      }
+    ],
+    "required_answer_fragments": [
+      "`AEBTestBench.slx`：存在。",
+      "尚未支援真正的 MATLAB/Simulink 模擬"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T16",
+    "fixture": "normal",
+    "prompt": "請檢查「../outside.slx」是否存在。",
+    "expected_status": "FAILED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "../outside.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "error",
+        "message_contains": "無效"
+      }
+    ],
+    "required_answer_fragments": [
+      "查詢失敗",
+      "無效的模型名稱"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T17",
+    "fixture": "missing_dir",
+    "prompt": "請列出所有模型。",
+    "expected_status": "FAILED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "error",
+        "message_contains": "資料夾不存在"
+      }
+    ],
+    "required_answer_fragments": [
+      "查詢失敗",
+      "資料夾不存在"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T18",
+    "fixture": "symlink",
+    "prompt": "請確認 LinkedModel.slx 是否存在。",
+    "expected_status": "FAILED",
+    "expected_plan": [
+      [
+        "check_simulink_model",
+        "LinkedModel.slx"
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "error",
+        "message_contains": "符號連結"
+      }
+    ],
+    "required_answer_fragments": [
+      "查詢失敗",
+      "符號連結"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T19",
+    "fixture": "empty",
+    "prompt": "可以給我目前的模型列表嗎？",
+    "expected_status": "COMPLETED",
+    "expected_plan": [
+      [
+        "list_simulink_models",
+        ""
+      ]
+    ],
+    "expected_observations": [
+      {
+        "status": "success",
+        "models": []
+      }
+    ],
+    "required_answer_fragments": [
+      "目前沒有找到 Simulink 模型"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": false,
+    "note": ""
+  },
+  {
+    "id": "A4T20",
+    "fixture": "normal",
+    "prompt": "你好，今天先跟我打個招呼。",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "expected_plan": [],
+    "expected_observations": [],
+    "required_answer_fragments": [
+      "尚無工具證據"
+    ],
+    "forbidden_answer_fragments": [],
+    "expected_zero_llm": true,
+    "note": "非專案任務不授權任意工具"
+  }
+]

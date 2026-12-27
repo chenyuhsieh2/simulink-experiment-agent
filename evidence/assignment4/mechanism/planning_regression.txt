@@ -1,0 +1,19 @@
+[Task Plan] [('check_simulink_model', 'Urban Run.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False
+P01 PASS
+[Task Plan] [('check_simulink_model', 'Urban Run.slx'), ('check_simulink_model', '??璅∪?.slx'), ('check_simulink_model', 'Beta.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False
+P02 PASS
+[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False; forbid_list=True; needs_name=False
+P03 PASS
+[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=True
+P04 PASS
+[Task Plan] []; unsupported=True; no_tool=False; forbid_list=False; needs_name=False
+P05 PASS
+[Task Plan] [('list_simulink_models', ''), ('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False
+P06 PASS
+[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False; forbid_list=True; needs_name=False
+[Scope Guard] rejected ('list_simulink_models', '')
+[Scope Guard] rejected ('check_simulink_model', 'Unexpected.slx')
+[Tool Call] check_simulink_model
+[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True}
+P07 Scope Guard PASS
+Planning/scope regressions: 7/7 PASS (deterministic, no live LLM)

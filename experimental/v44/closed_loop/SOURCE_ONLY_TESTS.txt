@@ -1,0 +1,72 @@
+test_baseline_exact_id_gate (test_closed_loop.TestClosedLoop.test_baseline_exact_id_gate) ... ok
+test_both_stage_stops_after_bad_control (test_closed_loop.TestClosedLoop.test_both_stage_stops_after_bad_control) ... Baseline anchored: 16/16 files verified.
+Experiment directory: /tmp/tmp38mvukgx/pair
+Zero replay yaw_rate PASS max_abs 0.0
+Zero replay steering_angle PASS max_abs 0.0
+Zero replay ego_velocity REVIEW max_abs 1.0
+Zero replay ego_acceleration PASS max_abs 0.0
+Zero replay aeb_status PASS max_abs 0.0
+Zero replay TTC PASS max_abs 0.0
+Zero replay headway PASS max_abs 0.0
+Zero replay collision PASS max_abs 0.0
+{
+  "schema": "a44-closed-loop-v1",
+  "status": "REVIEW_CONTROL_REPLAY",
+  "baseline_id": "batch_s06_20261227T094001_904386Z_b20f4784",
+  "baseline_manifest_sha256": "7b54212ef6ab52bb77294b94224fe611feb828a13a1126e9330a5a4df65aa609",
+  "stage": "both",
+  "archive_scope": "Raw MAT and MathWorks-derived factory stay in original local run folders; portable ZIP omits them. No independent MAT decoding.",
+  "control": {
+    "run": "/tmp/tmp38mvukgx/pair/control",
+    "manifest_sha256": "dummy",
+    "status": "COMPLETED"
+  },
+  "zero_replay_status": "REVIEW_REPLAY",
+  "zero_replay_passed": 7
+}
+ok
+test_both_stage_stops_after_failed_control (test_closed_loop.TestClosedLoop.test_both_stage_stops_after_failed_control) ... Baseline anchored: 16/16 files verified.
+Experiment directory: /tmp/tmp1m5ez1el/pair
+{
+  "schema": "a44-closed-loop-v1",
+  "status": "FAILED",
+  "baseline_id": "batch_s06_20261227T094001_904386Z_b20f4784",
+  "baseline_manifest_sha256": "7b54212ef6ab52bb77294b94224fe611feb828a13a1126e9330a5a4df65aa609",
+  "stage": "both",
+  "archive_scope": "Raw MAT and MathWorks-derived factory stay in original local run folders; portable ZIP omits them. No independent MAT decoding.",
+  "control": {
+    "run": "/tmp/tmp1m5ez1el/pair/control",
+    "manifest_sha256": "dummy",
+    "status": "FAILED"
+  },
+  "error": "ValueError: Control simulation did not complete. No variant started."
+}
+ok
+test_effect_no_resample (test_closed_loop.TestClosedLoop.test_effect_no_resample) ... ok
+test_effect_pass (test_closed_loop.TestClosedLoop.test_effect_pass) ... ok
+test_effect_unchanged (test_closed_loop.TestClosedLoop.test_effect_unchanged) ... ok
+test_effect_wrong_unit (test_closed_loop.TestClosedLoop.test_effect_wrong_unit) ... ok
+test_manifest_and_tamper (test_closed_loop.TestClosedLoop.test_manifest_and_tamper) ... ok
+test_manifest_incomplete (test_closed_loop.TestClosedLoop.test_manifest_incomplete) ... ok
+test_zero_replay_gate_wrong_signal (test_closed_loop.TestClosedLoop.test_zero_replay_gate_wrong_signal) ... ok
+test_zero_replay_pass (test_closed_loop.TestClosedLoop.test_zero_replay_pass) ... ok
+test_geometry_verify_and_tamper (test_gap_preflight.TestGap.test_geometry_verify_and_tamper) ... ok
+test_hash_mismatch_rejected (test_gap_preflight.TestGap.test_hash_mismatch_rejected) ... ok
+test_invalid_delta (test_gap_preflight.TestGap.test_invalid_delta) ... ok
+test_output_under_source_rejected (test_gap_preflight.TestGap.test_output_under_source_rejected) ... ok
+test_prepare_fixture_source_unchanged (test_gap_preflight.TestGap.test_prepare_fixture_source_unchanged) ... ok
+test_reject_changed_pattern (test_gap_preflight.TestGap.test_reject_changed_pattern) ... ok
+test_setup_marker_only_rejected (test_gap_preflight.TestGap.test_setup_marker_only_rejected) ... ok
+test_setup_markers_verified (test_gap_preflight.TestGap.test_setup_markers_verified) ... ok
+test_setup_path_not_restored (test_gap_preflight.TestGap.test_setup_path_not_restored) ... ok
+test_setup_wrong_path_rejected (test_gap_preflight.TestGap.test_setup_wrong_path_rejected) ... ok
+test_setup_wrong_return_distance_rejected (test_gap_preflight.TestGap.test_setup_wrong_return_distance_rejected) ... ok
+test_shift_2 (test_gap_preflight.TestGap.test_shift_2) ... ok
+test_shift_5 (test_gap_preflight.TestGap.test_shift_5) ... ok
+test_wrapper_source_allowlist_and_geometry (test_gap_preflight.TestGap.test_wrapper_source_allowlist_and_geometry) ... ok
+test_zero_only_name_and_marker (test_gap_preflight.TestGap.test_zero_only_name_and_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.026s
+
+OK

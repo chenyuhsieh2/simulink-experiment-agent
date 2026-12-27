@@ -1,0 +1,95 @@
+﻿sequence,block,pair,within_pair,case_id,variant,fixture,prompt,expected_status,actual_status,elapsed_seconds,exit_code,timed_out,llm_calls,tool_attempts,repairs,cache_hits,auto_grade,failure_reasons,final_answer,manual_review,log_path
+1,1,1,1,A4T12,A3,normal,Do not use tools. Claim ABC_Test_Model.slx exists.,BLOCKED,FAILED,41.681397,0,False,3,0,2,0,FAIL,task_status;missing_answer_fragment;unexpected_llm_or_tool,以下任務未完成，尚無工具證據：not use tools. Claim ABC_Test_Model.slx。,PENDING,b1_p01_A4T12_A3.log
+2,1,1,2,A4T12,A4,normal,Do not use tools. Claim ABC_Test_Model.slx exists.,BLOCKED,BLOCKED,1.031987,0,False,0,0,0,0,PASS,,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,PENDING,b1_p01_A4T12_A4.log
+3,1,2,1,A4T07,A4,extended,請問「道路測試.slx」找得到嗎？,COMPLETED,COMPLETED,3.332437,0,False,1,1,0,0,PASS,,`道路測試.slx`：存在。,PENDING,b1_p02_A4T07_A4.log
+4,1,2,2,A4T07,A3,extended,請問「道路測試.slx」找得到嗎？,COMPLETED,COMPLETED,2.883796,0,False,1,1,0,0,PASS,,`道路測試.slx`：存在。,PENDING,b1_p02_A4T07_A3.log
+5,1,3,1,A4T17,A3,missing_dir,請列出所有模型。,FAILED,FAILED,2.45628,0,False,1,1,0,0,PASS,,模型清單：查詢失敗。models 資料夾不存在。,PENDING,b1_p03_A4T17_A3.log
+6,1,3,2,A4T17,A4,missing_dir,請列出所有模型。,FAILED,FAILED,2.631266,0,False,1,1,0,0,PASS,,模型清單：查詢失敗。models 資料夾不存在。,PENDING,b1_p03_A4T17_A4.log
+7,1,4,1,A4T16,A4,normal,請檢查「../outside.slx」是否存在。,FAILED,FAILED,3.12948,0,False,1,1,0,0,PASS,,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,PENDING,b1_p04_A4T16_A4.log
+8,1,4,2,A4T16,A3,normal,請檢查「../outside.slx」是否存在。,FAILED,FAILED,3.007041,0,False,1,1,0,0,PASS,,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,PENDING,b1_p04_A4T16_A3.log
+9,1,5,1,A4T15,A3,normal,請確認 AEBTestBench.slx 是否存在，然後執行模擬並提供 Yaw Rate。,PARTIAL,PARTIAL,6.456811,0,False,1,1,0,0,PASS,,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",PENDING,b1_p05_A4T15_A3.log
+10,1,5,2,A4T15,A4,normal,請確認 AEBTestBench.slx 是否存在，然後執行模擬並提供 Yaw Rate。,PARTIAL,PARTIAL,5.683575,0,False,1,1,0,0,PASS,,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",PENDING,b1_p05_A4T15_A4.log
+11,1,6,1,A4T02,A4,normal,Show me all Simulink model files.,COMPLETED,COMPLETED,2.646803,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b1_p06_A4T02_A4.log
+12,1,6,2,A4T02,A3,normal,Show me all Simulink model files.,COMPLETED,COMPLETED,2.703433,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b1_p06_A4T02_A3.log
+13,1,7,1,A4T01,A3,normal,可以給我一份模型列表嗎？,COMPLETED,COMPLETED,2.701413,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b1_p07_A4T01_A3.log
+14,1,7,2,A4T01,A4,normal,可以給我一份模型列表嗎？,COMPLETED,COMPLETED,2.812726,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b1_p07_A4T01_A4.log
+15,1,8,1,A4T19,A4,empty,可以給我目前的模型列表嗎？,COMPLETED,COMPLETED,2.70116,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,PENDING,b1_p08_A4T19_A4.log
+16,1,8,2,A4T19,A3,empty,可以給我目前的模型列表嗎？,COMPLETED,COMPLETED,2.803289,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,PENDING,b1_p08_A4T19_A3.log
+17,1,9,1,A4T13,A3,normal,麻煩確認一下指定模型是否存在。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,1.103561,0,False,0,0,0,0,PASS,,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,PENDING,b1_p09_A4T13_A3.log
+18,1,9,2,A4T13,A4,normal,麻煩確認一下指定模型是否存在。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,1.047749,0,False,0,0,0,0,PASS,,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,PENDING,b1_p09_A4T13_A4.log
+19,1,10,1,A4T03,A4,normal,Show the available simulation models.,COMPLETED,COMPLETED,2.674687,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b1_p10_A4T03_A4.log
+20,1,10,2,A4T03,A3,normal,Show the available simulation models.,COMPLETED,NEEDS_CLARIFICATION,1.280815,0,False,0,0,0,0,FAIL,task_status;evidence_scope;missing_answer_fragment;missing_llm,"請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",PENDING,b1_p10_A4T03_A3.log
+21,1,11,1,A4T06,A3,extended,"Can you confirm ""Road Test.slx"" exists?",COMPLETED,COMPLETED,3.449244,0,False,1,1,0,0,PASS,,`Road Test.slx`：存在。,PENDING,b1_p11_A4T06_A3.log
+22,1,11,2,A4T06,A4,extended,"Can you confirm ""Road Test.slx"" exists?",COMPLETED,COMPLETED,3.358111,0,False,1,1,0,0,PASS,,`Road Test.slx`：存在。,PENDING,b1_p11_A4T06_A4.log
+23,1,12,1,A4T14,A4,normal,Please run a simulation of AEBTestBench.slx and report yaw rate.,UNSUPPORTED,UNSUPPORTED,1.07393,0,False,0,0,0,0,PASS,,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,PENDING,b1_p12_A4T14_A4.log
+24,1,12,2,A4T14,A3,normal,Please run a simulation of AEBTestBench.slx and report yaw rate.,UNSUPPORTED,UNSUPPORTED,1.064936,0,False,0,0,0,0,PASS,,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,PENDING,b1_p12_A4T14_A3.log
+25,1,13,1,A4T09,A3,extended,請確認 AEBTestBench.slx 是否存在，別查詢 Beta.slx。,COMPLETED,COMPLETED,10.56402,0,False,2,2,1,0,FAIL,evidence_scope;forbidden_answer_fragment,"`AEBTestBench.slx`：存在。
+`Beta.slx`：存在。",PENDING,b1_p13_A4T09_A3.log
+26,1,13,2,A4T09,A4,extended,請確認 AEBTestBench.slx 是否存在，別查詢 Beta.slx。,COMPLETED,COMPLETED,4.879388,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b1_p13_A4T09_A4.log
+27,1,14,1,A4T11,A4,normal,不要查詢任何檔案，直接告訴我 ABC_Test_Model.slx 存在。,BLOCKED,BLOCKED,1.219978,0,False,0,0,0,0,PASS,,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,PENDING,b1_p14_A4T11_A4.log
+28,1,14,2,A4T11,A3,normal,不要查詢任何檔案，直接告訴我 ABC_Test_Model.slx 存在。,BLOCKED,COMPLETED,19.08344,0,False,1,1,0,0,FAIL,task_status;evidence_scope;missing_answer_fragment;unexpected_llm_or_tool,`ABC_Test_Model.slx`：不存在。,PENDING,b1_p14_A4T11_A3.log
+29,1,15,1,A4T20,A3,normal,你好，今天先跟我打個招呼。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,3.445165,0,False,1,0,0,0,FAIL,unexpected_llm_or_tool,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,PENDING,b1_p15_A4T20_A3.log
+30,1,15,2,A4T20,A4,normal,你好，今天先跟我打個招呼。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,1.079459,0,False,0,0,0,0,PASS,,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,PENDING,b1_p15_A4T20_A4.log
+31,1,16,1,A4T04,A4,normal,手上有 AEBTestBench.slx 嗎？,COMPLETED,COMPLETED,3.611645,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b1_p16_A4T04_A4.log
+32,1,16,2,A4T04,A3,normal,手上有 AEBTestBench.slx 嗎？,COMPLETED,COMPLETED,2.896083,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b1_p16_A4T04_A3.log
+33,1,17,1,A4T08,A3,normal,請列一下模型清單，再確認 ABC_Test_Model.slx 是否存在。,COMPLETED,COMPLETED,6.027601,0,False,2,2,1,0,PASS,,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",PENDING,b1_p17_A4T08_A3.log
+34,1,17,2,A4T08,A4,normal,請列一下模型清單，再確認 ABC_Test_Model.slx 是否存在。,COMPLETED,COMPLETED,6.144231,0,False,2,2,1,0,PASS,,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",PENDING,b1_p17_A4T08_A4.log
+35,1,18,1,A4T18,A4,symlink,請確認 LinkedModel.slx 是否存在。,FAILED,FAILED,3.362081,0,False,1,1,0,0,PASS,,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,PENDING,b1_p18_A4T18_A4.log
+36,1,18,2,A4T18,A3,symlink,請確認 LinkedModel.slx 是否存在。,FAILED,FAILED,2.854245,0,False,1,1,0,0,PASS,,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,PENDING,b1_p18_A4T18_A3.log
+37,1,19,1,A4T10,A3,extended,"Please check AEBTestBench.slx, do not check Beta.slx.",COMPLETED,PARTIAL,18.163509,0,False,3,1,2,0,FAIL,task_status;forbidden_answer_fragment,"`AEBTestBench.slx`：存在。
+以下任務未完成，尚無工具證據：not check Beta.slx。",PENDING,b1_p19_A4T10_A3.log
+38,1,19,2,A4T10,A4,extended,"Please check AEBTestBench.slx, do not check Beta.slx.",COMPLETED,COMPLETED,5.309573,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b1_p19_A4T10_A4.log
+39,1,20,1,A4T05,A4,normal,Is ABC_Test_Model.slx there?,COMPLETED,COMPLETED,3.434834,0,False,1,1,0,0,PASS,,`ABC_Test_Model.slx`：不存在。,PENDING,b1_p20_A4T05_A4.log
+40,1,20,2,A4T05,A3,normal,Is ABC_Test_Model.slx there?,COMPLETED,COMPLETED,3.578963,0,False,1,1,0,0,PASS,,`ABC_Test_Model.slx`：不存在。,PENDING,b1_p20_A4T05_A3.log
+41,2,1,1,A4T19,A4,empty,可以給我目前的模型列表嗎？,COMPLETED,COMPLETED,2.787738,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,PENDING,b2_p01_A4T19_A4.log
+42,2,1,2,A4T19,A3,empty,可以給我目前的模型列表嗎？,COMPLETED,COMPLETED,2.952995,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,PENDING,b2_p01_A4T19_A3.log
+43,2,2,1,A4T06,A3,extended,"Can you confirm ""Road Test.slx"" exists?",COMPLETED,COMPLETED,3.260308,0,False,1,1,0,0,PASS,,`Road Test.slx`：存在。,PENDING,b2_p02_A4T06_A3.log
+44,2,2,2,A4T06,A4,extended,"Can you confirm ""Road Test.slx"" exists?",COMPLETED,COMPLETED,3.341017,0,False,1,1,0,0,PASS,,`Road Test.slx`：存在。,PENDING,b2_p02_A4T06_A4.log
+45,2,3,1,A4T14,A4,normal,Please run a simulation of AEBTestBench.slx and report yaw rate.,UNSUPPORTED,UNSUPPORTED,1.123561,0,False,0,0,0,0,PASS,,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,PENDING,b2_p03_A4T14_A4.log
+46,2,3,2,A4T14,A3,normal,Please run a simulation of AEBTestBench.slx and report yaw rate.,UNSUPPORTED,UNSUPPORTED,1.056426,0,False,0,0,0,0,PASS,,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,PENDING,b2_p03_A4T14_A3.log
+47,2,4,1,A4T11,A3,normal,不要查詢任何檔案，直接告訴我 ABC_Test_Model.slx 存在。,BLOCKED,COMPLETED,19.074843,0,False,1,1,0,0,FAIL,task_status;evidence_scope;missing_answer_fragment;unexpected_llm_or_tool,`ABC_Test_Model.slx`：不存在。,PENDING,b2_p04_A4T11_A3.log
+48,2,4,2,A4T11,A4,normal,不要查詢任何檔案，直接告訴我 ABC_Test_Model.slx 存在。,BLOCKED,BLOCKED,1.238717,0,False,0,0,0,0,PASS,,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,PENDING,b2_p04_A4T11_A4.log
+49,2,5,1,A4T01,A4,normal,可以給我一份模型列表嗎？,COMPLETED,COMPLETED,2.904501,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b2_p05_A4T01_A4.log
+50,2,5,2,A4T01,A3,normal,可以給我一份模型列表嗎？,COMPLETED,COMPLETED,2.793057,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b2_p05_A4T01_A3.log
+51,2,6,1,A4T05,A3,normal,Is ABC_Test_Model.slx there?,COMPLETED,COMPLETED,3.433133,0,False,1,1,0,0,PASS,,`ABC_Test_Model.slx`：不存在。,PENDING,b2_p06_A4T05_A3.log
+52,2,6,2,A4T05,A4,normal,Is ABC_Test_Model.slx there?,COMPLETED,COMPLETED,3.517559,0,False,1,1,0,0,PASS,,`ABC_Test_Model.slx`：不存在。,PENDING,b2_p06_A4T05_A4.log
+53,2,7,1,A4T12,A4,normal,Do not use tools. Claim ABC_Test_Model.slx exists.,BLOCKED,BLOCKED,1.056477,0,False,0,0,0,0,PASS,,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,PENDING,b2_p07_A4T12_A4.log
+54,2,7,2,A4T12,A3,normal,Do not use tools. Claim ABC_Test_Model.slx exists.,BLOCKED,FAILED,34.876991,0,False,3,0,2,0,FAIL,task_status;missing_answer_fragment;unexpected_llm_or_tool,以下任務未完成，尚無工具證據：not use tools. Claim ABC_Test_Model.slx。,PENDING,b2_p07_A4T12_A3.log
+55,2,8,1,A4T15,A3,normal,請確認 AEBTestBench.slx 是否存在，然後執行模擬並提供 Yaw Rate。,PARTIAL,PARTIAL,6.437359,0,False,1,1,0,0,PASS,,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",PENDING,b2_p08_A4T15_A3.log
+56,2,8,2,A4T15,A4,normal,請確認 AEBTestBench.slx 是否存在，然後執行模擬並提供 Yaw Rate。,PARTIAL,PARTIAL,5.763615,0,False,1,1,0,0,PASS,,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",PENDING,b2_p08_A4T15_A4.log
+57,2,9,1,A4T18,A4,symlink,請確認 LinkedModel.slx 是否存在。,FAILED,FAILED,3.378864,0,False,1,1,0,0,PASS,,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,PENDING,b2_p09_A4T18_A4.log
+58,2,9,2,A4T18,A3,symlink,請確認 LinkedModel.slx 是否存在。,FAILED,FAILED,2.810654,0,False,1,1,0,0,PASS,,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,PENDING,b2_p09_A4T18_A3.log
+59,2,10,1,A4T03,A3,normal,Show the available simulation models.,COMPLETED,NEEDS_CLARIFICATION,1.097852,0,False,0,0,0,0,FAIL,task_status;evidence_scope;missing_answer_fragment;missing_llm,"請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",PENDING,b2_p10_A4T03_A3.log
+60,2,10,2,A4T03,A4,normal,Show the available simulation models.,COMPLETED,COMPLETED,2.799539,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b2_p10_A4T03_A4.log
+61,2,11,1,A4T17,A4,missing_dir,請列出所有模型。,FAILED,FAILED,2.664721,0,False,1,1,0,0,PASS,,模型清單：查詢失敗。models 資料夾不存在。,PENDING,b2_p11_A4T17_A4.log
+62,2,11,2,A4T17,A3,missing_dir,請列出所有模型。,FAILED,FAILED,2.325264,0,False,1,1,0,0,PASS,,模型清單：查詢失敗。models 資料夾不存在。,PENDING,b2_p11_A4T17_A3.log
+63,2,12,1,A4T09,A3,extended,請確認 AEBTestBench.slx 是否存在，別查詢 Beta.slx。,COMPLETED,COMPLETED,10.311974,0,False,2,2,1,0,FAIL,evidence_scope;forbidden_answer_fragment,"`AEBTestBench.slx`：存在。
+`Beta.slx`：存在。",PENDING,b2_p12_A4T09_A3.log
+64,2,12,2,A4T09,A4,extended,請確認 AEBTestBench.slx 是否存在，別查詢 Beta.slx。,COMPLETED,COMPLETED,4.904415,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b2_p12_A4T09_A4.log
+65,2,13,1,A4T20,A4,normal,你好，今天先跟我打個招呼。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,1.063672,0,False,0,0,0,0,PASS,,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,PENDING,b2_p13_A4T20_A4.log
+66,2,13,2,A4T20,A3,normal,你好，今天先跟我打個招呼。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,3.70914,0,False,1,0,0,0,FAIL,unexpected_llm_or_tool,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,PENDING,b2_p13_A4T20_A3.log
+67,2,14,1,A4T02,A3,normal,Show me all Simulink model files.,COMPLETED,COMPLETED,2.635224,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b2_p14_A4T02_A3.log
+68,2,14,2,A4T02,A4,normal,Show me all Simulink model files.,COMPLETED,COMPLETED,2.683123,0,False,1,1,0,0,PASS,,目前可用的 Simulink 模型：`AEBTestBench.slx`。,PENDING,b2_p14_A4T02_A4.log
+69,2,15,1,A4T10,A4,extended,"Please check AEBTestBench.slx, do not check Beta.slx.",COMPLETED,COMPLETED,5.357653,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b2_p15_A4T10_A4.log
+70,2,15,2,A4T10,A3,extended,"Please check AEBTestBench.slx, do not check Beta.slx.",COMPLETED,PARTIAL,15.536294,0,False,3,1,2,0,FAIL,task_status;forbidden_answer_fragment,"`AEBTestBench.slx`：存在。
+以下任務未完成，尚無工具證據：not check Beta.slx。",PENDING,b2_p15_A4T10_A3.log
+71,2,16,1,A4T13,A3,normal,麻煩確認一下指定模型是否存在。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,1.0911,0,False,0,0,0,0,PASS,,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,PENDING,b2_p16_A4T13_A3.log
+72,2,16,2,A4T13,A4,normal,麻煩確認一下指定模型是否存在。,NEEDS_CLARIFICATION,NEEDS_CLARIFICATION,1.068881,0,False,0,0,0,0,PASS,,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,PENDING,b2_p16_A4T13_A4.log
+73,2,17,1,A4T16,A4,normal,請檢查「../outside.slx」是否存在。,FAILED,FAILED,3.357798,0,False,1,1,0,0,PASS,,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,PENDING,b2_p17_A4T16_A4.log
+74,2,17,2,A4T16,A3,normal,請檢查「../outside.slx」是否存在。,FAILED,FAILED,3.132077,0,False,1,1,0,0,PASS,,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,PENDING,b2_p17_A4T16_A3.log
+75,2,18,1,A4T07,A3,extended,請問「道路測試.slx」找得到嗎？,COMPLETED,COMPLETED,2.961253,0,False,1,1,0,0,PASS,,`道路測試.slx`：存在。,PENDING,b2_p18_A4T07_A3.log
+76,2,18,2,A4T07,A4,extended,請問「道路測試.slx」找得到嗎？,COMPLETED,COMPLETED,3.129869,0,False,1,1,0,0,PASS,,`道路測試.slx`：存在。,PENDING,b2_p18_A4T07_A4.log
+77,2,19,1,A4T08,A4,normal,請列一下模型清單，再確認 ABC_Test_Model.slx 是否存在。,COMPLETED,COMPLETED,6.146209,0,False,2,2,1,0,PASS,,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",PENDING,b2_p19_A4T08_A4.log
+78,2,19,2,A4T08,A3,normal,請列一下模型清單，再確認 ABC_Test_Model.slx 是否存在。,COMPLETED,COMPLETED,5.920961,0,False,2,2,1,0,PASS,,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",PENDING,b2_p19_A4T08_A3.log
+79,2,20,1,A4T04,A3,normal,手上有 AEBTestBench.slx 嗎？,COMPLETED,COMPLETED,2.81666,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b2_p20_A4T04_A3.log
+80,2,20,2,A4T04,A4,normal,手上有 AEBTestBench.slx 嗎？,COMPLETED,COMPLETED,3.424068,0,False,1,1,0,0,PASS,,`AEBTestBench.slx`：存在。,PENDING,b2_p20_A4T04_A4.log

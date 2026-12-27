@@ -18,3 +18,7 @@ models/
 # Temporary files
 *.log
 *.tmp
+
+# Local simulator evidence and OS crash dumps
+*.mat
+*.dmp

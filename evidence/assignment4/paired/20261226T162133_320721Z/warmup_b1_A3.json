@@ -1,0 +1,34 @@
+{
+  "case_id": "WARMUP",
+  "variant": "A3",
+  "fixture": "normal",
+  "prompt": "請確認 AEBTestBench.slx 是否存在。",
+  "expected_status": "COMPLETED",
+  "actual_status": "COMPLETED",
+  "elapsed_seconds": 3.614556,
+  "exit_code": 0,
+  "timed_out": false,
+  "llm_calls": 1,
+  "tool_attempts": 1,
+  "repairs": 0,
+  "cache_hits": 0,
+  "auto_grade": "PASS",
+  "failure_reasons": "",
+  "final_answer": "`AEBTestBench.slx`：存在。",
+  "manual_review": "PENDING",
+  "observations": [
+    {
+      "status": "success",
+      "model": "AEBTestBench.slx",
+      "exists": true,
+      "message": "找到指定模型"
+    }
+  ],
+  "expected_observations": [
+    {
+      "status": "success",
+      "model": "AEBTestBench.slx",
+      "exists": true
+    }
+  ]
+}

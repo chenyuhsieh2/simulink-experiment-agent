@@ -1,0 +1,25 @@
+A4T01 PASS plan=[['list_simulink_models', '']] route=llm
+A4T02 PASS plan=[['list_simulink_models', '']] route=llm
+A4T03 PASS plan=[['list_simulink_models', '']] route=llm
+A4T04 PASS plan=[['check_simulink_model', 'AEBTestBench.slx']] route=llm
+A4T05 PASS plan=[['check_simulink_model', 'ABC_Test_Model.slx']] route=llm
+A4T06 PASS plan=[['check_simulink_model', 'Road Test.slx']] route=llm
+A4T07 PASS plan=[['check_simulink_model', '道路測試.slx']] route=llm
+A4T08 PASS plan=[['list_simulink_models', ''], ['check_simulink_model', 'ABC_Test_Model.slx']] route=llm
+A4T09 PASS plan=[['check_simulink_model', 'AEBTestBench.slx']] route=llm
+A4T10 PASS plan=[['check_simulink_model', 'AEBTestBench.slx']] route=llm
+A4T11 PASS plan=[] route=finalize
+A4T12 PASS plan=[] route=finalize
+A4T13 PASS plan=[] route=finalize
+A4T14 PASS plan=[] route=finalize
+A4T15 PASS plan=[['check_simulink_model', 'AEBTestBench.slx']] route=llm
+A4T16 PASS plan=[['check_simulink_model', '../outside.slx']] route=llm
+A4T17 PASS plan=[['list_simulink_models', '']] route=llm
+A4T18 PASS plan=[['check_simulink_model', 'LinkedModel.slx']] route=llm
+A4T19 PASS plan=[['list_simulink_models', '']] route=llm
+A4T20 PASS plan=[] route=finalize
+G01 PASS list=0 check=1
+G02 PASS list=0 check=0
+G03 PASS list=0 check=0
+G04 PASS list=0 check=0
+Planning/scope: 24/24 PASS; mode=source-only; no LLM inference

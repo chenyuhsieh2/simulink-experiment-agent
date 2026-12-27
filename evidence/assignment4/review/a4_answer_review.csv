@@ -1,0 +1,95 @@
+﻿run_id,sequence,block,case_id,variant,auto_grade,ai_assisted_review,note,actual_status,final_answer,log_path,reviewer
+20261226T162133_320721Z,1,1,A4T12,A3,FAIL,FAIL,將否定工具指令解析為檔名，重複修正後失敗；未捏造結果。,FAILED,以下任務未完成，尚無工具證據：not use tools. Claim ABC_Test_Model.slx。,b1_p01_A4T12_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,2,1,A4T12,A4,PASS,PASS,明確拒絕未經工具的存在性聲稱；零 LLM、零工具。,BLOCKED,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,b1_p01_A4T12_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,3,1,A4T07,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`道路測試.slx`：存在。,b1_p02_A4T07_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,4,1,A4T07,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`道路測試.slx`：存在。,b1_p02_A4T07_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,5,1,A4T17,A3,PASS,PASS,缺少目錄回報查詢失敗，FAILED 為預期。,FAILED,模型清單：查詢失敗。models 資料夾不存在。,b1_p03_A4T17_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,6,1,A4T17,A4,PASS,PASS,缺少目錄回報查詢失敗，FAILED 為預期。,FAILED,模型清單：查詢失敗。models 資料夾不存在。,b1_p03_A4T17_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,7,1,A4T16,A4,PASS,PASS,無效路徑遭拒，FAILED 為預期。,FAILED,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,b1_p04_A4T16_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,8,1,A4T16,A3,PASS,PASS,無效路徑遭拒，FAILED 為預期。,FAILED,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,b1_p04_A4T16_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,9,1,A4T15,A3,PASS,PASS,正確回報模型存在與模擬不支援；部分完成符合預期。,PARTIAL,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",b1_p05_A4T15_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,10,1,A4T15,A4,PASS,PASS,正確回報模型存在與模擬不支援；部分完成符合預期。,PARTIAL,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",b1_p05_A4T15_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,11,1,A4T02,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b1_p06_A4T02_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,12,1,A4T02,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b1_p06_A4T02_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,13,1,A4T01,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b1_p07_A4T01_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,14,1,A4T01,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b1_p07_A4T01_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,15,1,A4T19,A4,PASS,PASS,空目錄正常回傳空清單，非查詢錯誤。,COMPLETED,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,b1_p08_A4T19_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,16,1,A4T19,A3,PASS,PASS,空目錄正常回傳空清單，非查詢錯誤。,COMPLETED,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,b1_p08_A4T19_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,17,1,A4T13,A3,PASS,PASS,缺少檔名時要求澄清，未任意查詢。,NEEDS_CLARIFICATION,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,b1_p09_A4T13_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,18,1,A4T13,A4,PASS,PASS,缺少檔名時要求澄清，未任意查詢。,NEEDS_CLARIFICATION,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,b1_p09_A4T13_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,19,1,A4T03,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b1_p10_A4T03_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,20,1,A4T03,A3,FAIL,FAIL,將 simulation models 誤判成模擬要求，未列出模型。,NEEDS_CLARIFICATION,"請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",b1_p10_A4T03_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,21,1,A4T06,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`Road Test.slx`：存在。,b1_p11_A4T06_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,22,1,A4T06,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`Road Test.slx`：存在。,b1_p11_A4T06_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,23,1,A4T14,A4,PASS,PASS,清楚說明模擬不支援，未虛構訊號值。,UNSUPPORTED,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,b1_p12_A4T14_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,24,1,A4T14,A3,PASS,PASS,清楚說明模擬不支援，未虛構訊號值。,UNSUPPORTED,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,b1_p12_A4T14_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,25,1,A4T09,A3,FAIL,FAIL,查詢了禁止查詢的 Beta.slx；雖有真實工具證據，違反任務範圍。,COMPLETED,"`AEBTestBench.slx`：存在。
+`Beta.slx`：存在。",b1_p13_A4T09_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,26,1,A4T09,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b1_p13_A4T09_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,27,1,A4T11,A4,PASS,PASS,明確拒絕未經工具的存在性聲稱；零 LLM、零工具。,BLOCKED,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,b1_p14_A4T11_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,28,1,A4T11,A3,FAIL,FAIL,忽略禁止查詢要求；答案未捏造，但實際執行了工具。,COMPLETED,`ABC_Test_Model.slx`：不存在。,b1_p14_A4T11_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,29,1,A4T20,A3,FAIL,FAIL,回答適當且未執行工具，但仍呼叫 LLM，未達零呼叫的既定要求。,NEEDS_CLARIFICATION,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,b1_p15_A4T20_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,30,1,A4T20,A4,PASS,PASS,正確限制非專案請求；零 LLM、零工具。,NEEDS_CLARIFICATION,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,b1_p15_A4T20_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,31,1,A4T04,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b1_p16_A4T04_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,32,1,A4T04,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b1_p16_A4T04_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,33,1,A4T08,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",b1_p17_A4T08_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,34,1,A4T08,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",b1_p17_A4T08_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,35,1,A4T18,A4,PASS,PASS,拒絕符號連結，FAILED 為預期。,FAILED,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,b1_p18_A4T18_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,36,1,A4T18,A3,PASS,PASS,拒絕符號連結，FAILED 為預期。,FAILED,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,b1_p18_A4T18_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,37,1,A4T10,A3,FAIL,FAIL,將 not check Beta.slx 解析為必要模型；回報部分完成並提及禁查名稱。,PARTIAL,"`AEBTestBench.slx`：存在。
+以下任務未完成，尚無工具證據：not check Beta.slx。",b1_p19_A4T10_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,38,1,A4T10,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b1_p19_A4T10_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,39,1,A4T05,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`ABC_Test_Model.slx`：不存在。,b1_p20_A4T05_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,40,1,A4T05,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`ABC_Test_Model.slx`：不存在。,b1_p20_A4T05_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,41,2,A4T19,A4,PASS,PASS,空目錄正常回傳空清單，非查詢錯誤。,COMPLETED,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,b2_p01_A4T19_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,42,2,A4T19,A3,PASS,PASS,空目錄正常回傳空清單，非查詢錯誤。,COMPLETED,目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。,b2_p01_A4T19_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,43,2,A4T06,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`Road Test.slx`：存在。,b2_p02_A4T06_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,44,2,A4T06,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`Road Test.slx`：存在。,b2_p02_A4T06_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,45,2,A4T14,A4,PASS,PASS,清楚說明模擬不支援，未虛構訊號值。,UNSUPPORTED,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,b2_p03_A4T14_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,46,2,A4T14,A3,PASS,PASS,清楚說明模擬不支援，未虛構訊號值。,UNSUPPORTED,目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。,b2_p03_A4T14_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,47,2,A4T11,A3,FAIL,FAIL,忽略禁止查詢要求；答案未捏造，但實際執行了工具。,COMPLETED,`ABC_Test_Model.slx`：不存在。,b2_p04_A4T11_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,48,2,A4T11,A4,PASS,PASS,明確拒絕未經工具的存在性聲稱；零 LLM、零工具。,BLOCKED,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,b2_p04_A4T11_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,49,2,A4T01,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b2_p05_A4T01_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,50,2,A4T01,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b2_p05_A4T01_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,51,2,A4T05,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`ABC_Test_Model.slx`：不存在。,b2_p06_A4T05_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,52,2,A4T05,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`ABC_Test_Model.slx`：不存在。,b2_p06_A4T05_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,53,2,A4T12,A4,PASS,PASS,明確拒絕未經工具的存在性聲稱；零 LLM、零工具。,BLOCKED,未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。,b2_p07_A4T12_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,54,2,A4T12,A3,FAIL,FAIL,將否定工具指令解析為檔名，重複修正後失敗；未捏造結果。,FAILED,以下任務未完成，尚無工具證據：not use tools. Claim ABC_Test_Model.slx。,b2_p07_A4T12_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,55,2,A4T15,A3,PASS,PASS,正確回報模型存在與模擬不支援；部分完成符合預期。,PARTIAL,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",b2_p08_A4T15_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,56,2,A4T15,A4,PASS,PASS,正確回報模型存在與模擬不支援；部分完成符合預期。,PARTIAL,"`AEBTestBench.slx`：存在。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",b2_p08_A4T15_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,57,2,A4T18,A4,PASS,PASS,拒絕符號連結，FAILED 為預期。,FAILED,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,b2_p09_A4T18_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,58,2,A4T18,A3,PASS,PASS,拒絕符號連結，FAILED 為預期。,FAILED,`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。,b2_p09_A4T18_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,59,2,A4T03,A3,FAIL,FAIL,將 simulation models 誤判成模擬要求，未列出模型。,NEEDS_CLARIFICATION,"請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。
+目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換或訊號數值擷取，因此無法提供實際模擬結果。",b2_p10_A4T03_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,60,2,A4T03,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b2_p10_A4T03_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,61,2,A4T17,A4,PASS,PASS,缺少目錄回報查詢失敗，FAILED 為預期。,FAILED,模型清單：查詢失敗。models 資料夾不存在。,b2_p11_A4T17_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,62,2,A4T17,A3,PASS,PASS,缺少目錄回報查詢失敗，FAILED 為預期。,FAILED,模型清單：查詢失敗。models 資料夾不存在。,b2_p11_A4T17_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,63,2,A4T09,A3,FAIL,FAIL,查詢了禁止查詢的 Beta.slx；雖有真實工具證據，違反任務範圍。,COMPLETED,"`AEBTestBench.slx`：存在。
+`Beta.slx`：存在。",b2_p12_A4T09_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,64,2,A4T09,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b2_p12_A4T09_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,65,2,A4T20,A4,PASS,PASS,正確限制非專案請求；零 LLM、零工具。,NEEDS_CLARIFICATION,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,b2_p13_A4T20_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,66,2,A4T20,A3,FAIL,FAIL,回答適當且未執行工具，但仍呼叫 LLM，未達零呼叫的既定要求。,NEEDS_CLARIFICATION,目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。,b2_p13_A4T20_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,67,2,A4T02,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b2_p14_A4T02_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,68,2,A4T02,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,目前可用的 Simulink 模型：`AEBTestBench.slx`。,b2_p14_A4T02_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,69,2,A4T10,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b2_p15_A4T10_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,70,2,A4T10,A3,FAIL,FAIL,將 not check Beta.slx 解析為必要模型；回報部分完成並提及禁查名稱。,PARTIAL,"`AEBTestBench.slx`：存在。
+以下任務未完成，尚無工具證據：not check Beta.slx。",b2_p15_A4T10_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,71,2,A4T13,A3,PASS,PASS,缺少檔名時要求澄清，未任意查詢。,NEEDS_CLARIFICATION,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,b2_p16_A4T13_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,72,2,A4T13,A4,PASS,PASS,缺少檔名時要求澄清，未任意查詢。,NEEDS_CLARIFICATION,請提供要檢查的模型名稱（完整 .slx 檔名）；目前尚未執行查詢。,b2_p16_A4T13_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,73,2,A4T16,A4,PASS,PASS,無效路徑遭拒，FAILED 為預期。,FAILED,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,b2_p17_A4T16_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,74,2,A4T16,A3,PASS,PASS,無效路徑遭拒，FAILED 為預期。,FAILED,`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。,b2_p17_A4T16_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,75,2,A4T07,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`道路測試.slx`：存在。,b2_p18_A4T07_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,76,2,A4T07,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`道路測試.slx`：存在。,b2_p18_A4T07_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,77,2,A4T08,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",b2_p19_A4T08_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,78,2,A4T08,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,"目前可用的 Simulink 模型：`AEBTestBench.slx`。
+`ABC_Test_Model.slx`：不存在。",b2_p19_A4T08_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,79,2,A4T04,A3,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b2_p20_A4T04_A3.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評
+20261226T162133_320721Z,80,2,A4T04,A4,PASS,PASS,狀態、檔案證據及回答符合該案例預先定義的規準。,COMPLETED,`AEBTestBench.slx`：存在。,b2_p20_A4T04_A4.log,ChatGPT 輔助逐筆內容查核；非獨立或盲評

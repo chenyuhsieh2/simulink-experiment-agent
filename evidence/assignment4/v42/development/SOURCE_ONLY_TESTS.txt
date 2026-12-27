@@ -1,0 +1,22 @@
+test_bad_tool_calls (test_integration.AgentTests.test_bad_tool_calls) ... ok
+test_denials (test_integration.AgentTests.test_denials) ... ok
+test_invalid_evidence (test_integration.AgentTests.test_invalid_evidence) ... ok
+test_legacy_passthrough (test_integration.AgentTests.test_legacy_passthrough) ... ok
+test_mismatched_scenario (test_integration.AgentTests.test_mismatched_scenario) ... ok
+test_multiple_and_mutation (test_integration.AgentTests.test_multiple_and_mutation) ... ok
+test_no_confirmation_no_job (test_integration.AgentTests.test_no_confirmation_no_job) ... ok
+test_plan_valid (test_integration.AgentTests.test_plan_valid) ... ok
+test_runner_error_unknown (test_integration.AgentTests.test_runner_error_unknown) ... ok
+test_success (test_integration.AgentTests.test_success) ... ok
+test_timeout_no_success (test_integration.AgentTests.test_timeout_no_success) ... ok
+test_unknown_scenario (test_integration.AgentTests.test_unknown_scenario) ... ok
+test_health_and_auth (test_integration.HttpTests.test_health_and_auth) ... ok
+test_http_client (test_integration.HttpTests.test_http_client) ... ok
+test_idempotency_and_busy (test_integration.HttpTests.test_idempotency_and_busy) ... ok
+test_schema (test_integration.HttpTests.test_schema) ... ok
+test_unknown_job (test_integration.HttpTests.test_unknown_job) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.048s
+
+OK

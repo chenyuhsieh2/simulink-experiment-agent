@@ -1,0 +1,28 @@
+[
+  {
+    "variant": "A3",
+    "runs": 40,
+    "auto_pass": 28,
+    "auto_fail": 12,
+    "mean_s": 6.660965,
+    "median_s": 2.984147,
+    "p95_nearest_rank_s": 19.08344,
+    "sample_sd_s": 8.853083,
+    "timeouts": 0,
+    "nonzero_or_missing_exit": 0,
+    "llm_calls": 46
+  },
+  {
+    "variant": "A4",
+    "runs": 40,
+    "auto_pass": 40,
+    "auto_fail": 0,
+    "mean_s": 3.071927,
+    "median_s": 3.016991,
+    "p95_nearest_rank_s": 5.763615,
+    "sample_sd_s": 1.529194,
+    "timeouts": 0,
+    "nonzero_or_missing_exit": 0,
+    "llm_calls": 32
+  }
+]

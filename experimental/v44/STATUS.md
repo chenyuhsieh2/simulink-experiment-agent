@@ -1,0 +1,2 @@
+# Experimental only — not part of the v4.3 release entry point
+The +5 m geometry and binding preflight passed. The 0 m full simulation reached a raw save log but Windows crashed during export. Recovery failed because MATLAB could not read the MAT file. No completed zero-offset replay, no +5 m closed-loop run and no LLM parameter tool integration are claimed. Do not invoke these experimental scripts on an unstable computer. See portable evidence / recovery status. Source files are preserved as development history, not a supported feature.

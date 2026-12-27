@@ -1,0 +1,7 @@
+# Fresh installation without historical tags; not the frozen benchmark image.
+FROM docker.io/library/python:3.11-slim
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY agent.py tools.py ./
+CMD ["python", "agent.py"]

@@ -1,0 +1,5 @@
+# Tested environment must match the existing A4 v4.0 runtime.
+FROM localhost/simulink-experiment-agent:a4-v40
+WORKDIR /app
+COPY agent.py tools.py ./
+CMD ["python", "agent.py"]

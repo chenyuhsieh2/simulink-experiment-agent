@@ -1,0 +1,36 @@
+test_anchored_manifest_mismatch (test_report.TestReports.test_anchored_manifest_mismatch) ... ok
+test_comparison (test_report.TestReports.test_comparison) ... [Report Decision] COMPARE 06 07
+[Scope] Read-only existing evidence; no MATLAB or LLM call.
+[Evidence] batch_s06_20261227T091046_058463Z_cc413628 16/16 SHA files 542e6ca53370382145fffdfaf1eb2ed6794d40989f0f75790547cf4478a57254
+[Evidence] batch_s07_20261227T091046_058463Z_cc413628 16/16 SHA files 20979fe041ab6bfb9d399b675db94a226df8e6e79897c7bc4c14ef39380d2f5c
+ok
+test_failed_simulation_does_not_report (test_report.TestReports.test_failed_simulation_does_not_report) ... ok
+test_grammar_denials (test_report.TestReports.test_grammar_denials) ... ok
+test_grammar_supported (test_report.TestReports.test_grammar_supported) ... ok
+test_inconsistent_rehashed_numeric (test_report.TestReports.test_inconsistent_rehashed_numeric) ... ok
+test_latest_completed_not_running (test_report.TestReports.test_latest_completed_not_running) ... ok
+test_mismatched_model_refused (test_report.TestReports.test_mismatched_model_refused) ... [Report Decision] COMPARE 06 07
+[Scope] Read-only existing evidence; no MATLAB or LLM call.
+[Evidence] batch_s06_20261227T091046_058463Z_cc413628 16/16 SHA files 542e6ca53370382145fffdfaf1eb2ed6794d40989f0f75790547cf4478a57254
+[Evidence] batch_s07_20261227T091046_058463Z_cc413628 16/16 SHA files 20979fe041ab6bfb9d399b675db94a226df8e6e79897c7bc4c14ef39380d2f5c
+ok
+test_missing_scenario (test_report.TestReports.test_missing_scenario) ... [Report Decision] ANALYZE 06
+[Scope] Read-only existing evidence; no MATLAB or LLM call.
+ok
+test_no_write_inside_evidence (test_report.TestReports.test_no_write_inside_evidence) ... ok
+test_portable_missing_mat_explicit (test_report.TestReports.test_portable_missing_mat_explicit) ... ok
+test_read_only_analysis (test_report.TestReports.test_read_only_analysis) ... [Report Decision] ANALYZE 07
+[Scope] Read-only existing evidence; no MATLAB or LLM call.
+[Evidence] batch_s07_20261227T091046_058463Z_cc413628 16/16 SHA files 20979fe041ab6bfb9d399b675db94a226df8e6e79897c7bc4c14ef39380d2f5c
+ok
+test_simulation_exact_job_report (test_report.TestReports.test_simulation_exact_job_report) ... ok
+test_simulation_report_partial (test_report.TestReports.test_simulation_report_partial) ... ok
+test_tampered_csv (test_report.TestReports.test_tampered_csv) ... [Report Decision] ANALYZE 07
+[Scope] Read-only existing evidence; no MATLAB or LLM call.
+ok
+test_tampered_mat (test_report.TestReports.test_tampered_mat) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.077s
+
+OK

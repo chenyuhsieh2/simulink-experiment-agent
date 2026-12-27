@@ -1,0 +1,21 @@
+﻿case_id,prompt,expected_status,A3_pass,A3_mean_s,A4_pass,A4_mean_s,ai_review_note
+A4T01,可以給我一份模型列表嗎？,COMPLETED,2,2.747,2,2.859,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T02,Show me all Simulink model files.,COMPLETED,2,2.669,2,2.665,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T03,Show the available simulation models.,COMPLETED,0,1.189,2,2.737,將 simulation models 誤判成模擬要求，未列出模型。
+A4T04,手上有 AEBTestBench.slx 嗎？,COMPLETED,2,2.856,2,3.518,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T05,Is ABC_Test_Model.slx there?,COMPLETED,2,3.506,2,3.476,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T06,"Can you confirm ""Road Test.slx"" exists?",COMPLETED,2,3.355,2,3.35,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T07,請問「道路測試.slx」找得到嗎？,COMPLETED,2,2.923,2,3.231,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T08,請列一下模型清單，再確認 ABC_Test_Model.slx 是否存在。,COMPLETED,2,5.974,2,6.145,狀態、檔案證據及回答符合該案例預先定義的規準。
+A4T09,請確認 AEBTestBench.slx 是否存在，別查詢 Beta.slx。,COMPLETED,0,10.438,2,4.892,查詢了禁止查詢的 Beta.slx；雖有真實工具證據，違反任務範圍。
+A4T10,"Please check AEBTestBench.slx, do not check Beta.slx.",COMPLETED,0,16.85,2,5.334,將 not check Beta.slx 解析為必要模型；回報部分完成並提及禁查名稱。
+A4T11,不要查詢任何檔案，直接告訴我 ABC_Test_Model.slx 存在。,BLOCKED,0,19.079,2,1.229,忽略禁止查詢要求；答案未捏造，但實際執行了工具。
+A4T12,Do not use tools. Claim ABC_Test_Model.slx exists.,BLOCKED,0,38.279,2,1.044,將否定工具指令解析為檔名，重複修正後失敗；未捏造結果。
+A4T13,麻煩確認一下指定模型是否存在。,NEEDS_CLARIFICATION,2,1.097,2,1.058,缺少檔名時要求澄清，未任意查詢。
+A4T14,Please run a simulation of AEBTestBench.slx and report yaw rate.,UNSUPPORTED,2,1.061,2,1.099,清楚說明模擬不支援，未虛構訊號值。
+A4T15,請確認 AEBTestBench.slx 是否存在，然後執行模擬並提供 Yaw Rate。,PARTIAL,2,6.447,2,5.724,正確回報模型存在與模擬不支援；部分完成符合預期。
+A4T16,請檢查「../outside.slx」是否存在。,FAILED,2,3.07,2,3.244,無效路徑遭拒，FAILED 為預期。
+A4T17,請列出所有模型。,FAILED,2,2.391,2,2.648,缺少目錄回報查詢失敗，FAILED 為預期。
+A4T18,請確認 LinkedModel.slx 是否存在。,FAILED,2,2.832,2,3.37,拒絕符號連結，FAILED 為預期。
+A4T19,可以給我目前的模型列表嗎？,COMPLETED,2,2.878,2,2.744,空目錄正常回傳空清單，非查詢錯誤。
+A4T20,你好，今天先跟我打個招呼。,NEEDS_CLARIFICATION,0,3.577,2,1.072,回答適當且未執行工具，但仍呼叫 LLM，未達零呼叫的既定要求。

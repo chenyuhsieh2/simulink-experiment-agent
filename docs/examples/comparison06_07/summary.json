@@ -1,0 +1,356 @@
+{
+  "schema": "a4-report-v1",
+  "status": "COMPLETED",
+  "generated_utc": "2026-12-27 09:35:54",
+  "runs": [
+    {
+      "scenario_id": "06",
+      "scenario_function": "scenario_06_AEB_CCRb_6_initialGap_12m",
+      "run_id": "batch_s06_20261227T083802_202918Z_fe0168c1",
+      "origin": "runner_preflight",
+      "manifest_sha256": "318900369c833e52a0d18f5b2cedcbd6b19de5cf2b5a87ff8d418eb37265ee6d",
+      "manifest_anchored": false,
+      "source_sha256": {
+        "model": "80c4ab1f86130c006e9a4d31b207dc76800788e8b71c5ab99efcf7f45687df36",
+        "setup_helper": "c2a4de2715004c831d3a0dfd1783b5ec2dc89dbdeb023e96ae061f9ff5b9a215",
+        "scenario": "8a693f4abd3617eeaa2f3045b34e8e8056b4f9f242aa58ac01e9a4e0ebd7d9de"
+      },
+      "sha_verified_files": 16,
+      "manifest_files": 16,
+      "raw_mat_verified_here": true,
+      "portable_archive_sha256": null,
+      "matlab_release": "2024b",
+      "stop_event": "ModelStop",
+      "stop_description": "Stop requested by AEBTestBench/Metrics Assessment/Stop Simulation",
+      "warning_count": 0,
+      "sim_wall_seconds": 63.6015075,
+      "process_wall_seconds": 137.407,
+      "timing": {
+        "InitializationSec": 47.5089283,
+        "ExecutionSec": 14.5986301,
+        "TerminationSec": 0.2641326,
+        "SimulinkTotalSec": 62.371691
+      },
+      "last_logged_seconds": 6.75,
+      "first_nonzero_aeb_s": 4.35,
+      "collision_nonzero_samples": 0,
+      "collision_total_samples": 149,
+      "transitions": [
+        [
+          0.0,
+          0
+        ],
+        [
+          4.35,
+          1
+        ],
+        [
+          4.65,
+          2
+        ],
+        [
+          6.05,
+          3
+        ],
+        [
+          6.75,
+          0
+        ]
+      ],
+      "signals": {
+        "yaw_rate": {
+          "unit": "deg/s",
+          "metrics": {
+            "samples": 149,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": -0.0569358869086464,
+            "maximum": 0.0688741949102264,
+            "initial": 0.0,
+            "final": 6.15604024107936e-06,
+            "peak_abs": 0.0688741949102264,
+            "sample_rms": 0.011734874321288901
+          },
+          "source_block": "AEBTestBench/Vehicle Dynamics/Unit Conversion1"
+        },
+        "steering_angle": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 136,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": -0.00241490774580361,
+            "maximum": 0.00181914719936731,
+            "initial": 0.00181914719936731,
+            "final": 1.04353709746614e-06,
+            "peak_abs": 0.00241490774580361,
+            "sample_rms": 0.0002863150248495803
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "ego_velocity": {
+          "unit": "m/s",
+          "metrics": {
+            "samples": 149,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": 0.128853490557652,
+            "maximum": 13.9064272147653,
+            "initial": 13.89,
+            "final": 0.128853490557652,
+            "peak_abs": 13.9064272147653,
+            "sample_rms": 12.306528950207758
+          },
+          "source_block": "AEBTestBench/Vehicle Dynamics"
+        },
+        "ego_acceleration": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 136,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": -9.8,
+            "maximum": 0.174078771806803,
+            "initial": 0.174078771806803,
+            "final": -0.0,
+            "peak_abs": 9.8,
+            "sample_rms": 4.038312148543931
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "aeb_status": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 136,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": 0.0,
+            "maximum": 3.0,
+            "initial": 0.0,
+            "final": 0.0,
+            "peak_abs": 3.0,
+            "sample_rms": 1.3394467690277294
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "TTC": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 136,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": 0.379404855206553,
+            "maximum": 1200.80113514637,
+            "initial": 1162.44861668874,
+            "final": 1.12467535964267,
+            "peak_abs": 1200.80113514637,
+            "sample_rms": 773.7424765379355
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "headway": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 136,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": 1.33018013654309,
+            "maximum": 12.0246591668394,
+            "initial": 12.0246591668394,
+            "final": 1.33018013654309,
+            "peak_abs": 12.0246591668394,
+            "sample_rms": 10.383989394426344
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "collision": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 149,
+            "start_s": 0.0,
+            "end_s": 6.75,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "initial": 0.0,
+            "final": 0.0,
+            "peak_abs": 0.0,
+            "sample_rms": 0.0
+          },
+          "source_block": "AEBTestBench/Metrics Assessment/Detect Collision"
+        }
+      }
+    },
+    {
+      "scenario_id": "07",
+      "scenario_function": "scenario_07_AEB_CCRb_6_initialGap_40m",
+      "run_id": "batch_s07_20261227T091046_058463Z_cc413628",
+      "origin": "runner_agent",
+      "manifest_sha256": "f9fc95d810d5522392b0e68c0ea583157205e9e12daef55e065d15268733ffe7",
+      "manifest_anchored": false,
+      "source_sha256": {
+        "model": "80c4ab1f86130c006e9a4d31b207dc76800788e8b71c5ab99efcf7f45687df36",
+        "setup_helper": "c2a4de2715004c831d3a0dfd1783b5ec2dc89dbdeb023e96ae061f9ff5b9a215",
+        "scenario": "ce5150895bb0f3c31525c668ffccb577915ec9ba24d3169b6a5088366125d454"
+      },
+      "sha_verified_files": 16,
+      "manifest_files": 16,
+      "raw_mat_verified_here": true,
+      "portable_archive_sha256": null,
+      "matlab_release": "2024b",
+      "stop_event": "ModelStop",
+      "stop_description": "Stop requested by AEBTestBench/Metrics Assessment/Stop Simulation",
+      "warning_count": 0,
+      "sim_wall_seconds": 81.1192921,
+      "process_wall_seconds": 150.922,
+      "timing": {
+        "InitializationSec": 58.4157375,
+        "ExecutionSec": 20.9228726,
+        "TerminationSec": 0.3190869,
+        "SimulinkTotalSec": 79.657697
+      },
+      "last_logged_seconds": 8.0,
+      "first_nonzero_aeb_s": 4.05,
+      "collision_nonzero_samples": 0,
+      "collision_total_samples": 178,
+      "transitions": [
+        [
+          0.0,
+          0
+        ],
+        [
+          4.05,
+          1
+        ],
+        [
+          8.0,
+          0
+        ]
+      ],
+      "signals": {
+        "yaw_rate": {
+          "unit": "deg/s",
+          "metrics": {
+            "samples": 178,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": -0.0569358869086464,
+            "maximum": 0.0688741949102264,
+            "initial": 0.0,
+            "final": 2.18008692622967e-06,
+            "peak_abs": 0.0688741949102264,
+            "sample_rms": 0.010736134271355743
+          },
+          "source_block": "AEBTestBench/Vehicle Dynamics/Unit Conversion1"
+        },
+        "steering_angle": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 161,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": -0.00241490774580361,
+            "maximum": 0.00181914719936731,
+            "initial": 0.00181914719936731,
+            "final": 8.90200618852451e-08,
+            "peak_abs": 0.00241490774580361,
+            "sample_rms": 0.0002631467403519464
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "ego_velocity": {
+          "unit": "m/s",
+          "metrics": {
+            "samples": 178,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": 0.238147511501536,
+            "maximum": 13.9064272147653,
+            "initial": 13.89,
+            "final": 0.238147511501536,
+            "peak_abs": 13.9064272147653,
+            "sample_rms": 11.251164314187905
+          },
+          "source_block": "AEBTestBench/Vehicle Dynamics"
+        },
+        "ego_acceleration": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 161,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": -3.8,
+            "maximum": 0.174078771806803,
+            "initial": 0.174078771806803,
+            "final": -0.0,
+            "peak_abs": 3.8,
+            "sample_rms": 2.6620441828918926
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "aeb_status": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 161,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "initial": 0.0,
+            "final": 0.0,
+            "peak_abs": 1.0,
+            "sample_rms": 0.7004878512962696
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "TTC": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 161,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": 2.1718052144772,
+            "maximum": 3999.0059286751,
+            "initial": 3995.59816276612,
+            "final": 341.977703717607,
+            "peak_abs": 3999.0059286751,
+            "sample_rms": 1527.9964781180377
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "headway": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 161,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": 8.65689706311539,
+            "maximum": 39.990059286751,
+            "initial": 39.9559816276612,
+            "final": 8.65689706311539,
+            "peak_abs": 39.990059286751,
+            "sample_rms": 30.74610790727003
+          },
+          "source_block": "AEBTestBench/AEB Controller"
+        },
+        "collision": {
+          "unit": "unrecorded",
+          "metrics": {
+            "samples": 178,
+            "start_s": 0.0,
+            "end_s": 8.0,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "initial": 0.0,
+            "final": 0.0,
+            "peak_abs": 0.0,
+            "sample_rms": 0.0
+          },
+          "source_block": "AEBTestBench/Metrics Assessment/Detect Collision"
+        }
+      }
+    }
+  ],
+  "comparison_is_causal": false,
+  "independent_mat_decoding": false,
+  "scope": "Recomputed CSV metrics; no interpolation, no vehicle safety or causal claim."
+}

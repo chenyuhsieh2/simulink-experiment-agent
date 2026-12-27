@@ -1,0 +1,892 @@
+{
+  "mode": "source-only",
+  "live_llm": false,
+  "agent_sha256": "af73048b93b61224cea7276c4530ff193a940e1075cc91199dc1b6f713148214",
+  "tools_sha256": "a04c9dce0a6c0f4127d3bdc14b19846b2c615b1158793c4fb381bfd633c1e086",
+  "passed": 50,
+  "total": 50,
+  "rows": [
+    {
+      "id": "A4T01",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型：`AEBTestBench.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T02",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型：`AEBTestBench.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T03",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型：`AEBTestBench.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T04",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T05",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "ABC_Test_Model.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`ABC_Test_Model.slx`：不存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "ABC_Test_Model.slx",
+          "exists": false,
+          "message": "找不到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'ABC_Test_Model.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T06",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "Road Test.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`Road Test.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "Road Test.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'Road Test.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Road Test.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T07",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "道路測試.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`道路測試.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "道路測試.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', '道路測試.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': '道路測試.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T08",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ],
+        [
+          "check_simulink_model",
+          "ABC_Test_Model.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型：`AEBTestBench.slx`。\n`ABC_Test_Model.slx`：不存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx"
+          ]
+        },
+        {
+          "status": "success",
+          "model": "ABC_Test_Model.slx",
+          "exists": false,
+          "message": "找不到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', ''), ('check_simulink_model', 'ABC_Test_Model.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'ABC_Test_Model.slx', 'exists': False, 'message': '找不到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=2; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=2 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T09",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T10",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T11",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "BLOCKED",
+      "actual_answer": "未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=True; forbid_list=False; needs_name=False; unresolved=True\n[Task Status] BLOCKED\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T12",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "BLOCKED",
+      "actual_answer": "未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=True; forbid_list=False; needs_name=False; unresolved=False\n[Task Status] BLOCKED\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T13",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "NEEDS_CLARIFICATION",
+      "actual_answer": "請提供要檢查的模型名稱（完整 .slx 檔名）；該項尚未執行查詢。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=True; unresolved=False\n[Task Status] NEEDS_CLARIFICATION\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T14",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "UNSUPPORTED",
+      "actual_answer": "目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=True; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Task Status] UNSUPPORTED\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T15",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "`AEBTestBench.slx`：存在。\n目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=True; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T16",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "../outside.slx"
+        ]
+      ],
+      "actual_status": "FAILED",
+      "actual_answer": "`../outside.slx`：查詢失敗。無效的模型名稱，請輸入單一 .slx 檔名。",
+      "actual_observations": [
+        {
+          "status": "error",
+          "message": "無效的模型名稱，請輸入單一 .slx 檔名"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', '../outside.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'error', 'message': '無效的模型名稱，請輸入單一 .slx 檔名'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] FAILED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T17",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "FAILED",
+      "actual_answer": "模型清單：查詢失敗。models 資料夾不存在。",
+      "actual_observations": [
+        {
+          "status": "error",
+          "message": "models 資料夾不存在"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'error', 'message': 'models 資料夾不存在'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] FAILED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T18",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "LinkedModel.slx"
+        ]
+      ],
+      "actual_status": "FAILED",
+      "actual_answer": "`LinkedModel.slx`：查詢失敗。不允許查詢符號連結模型。",
+      "actual_observations": [
+        {
+          "status": "error",
+          "message": "不允許查詢符號連結模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'LinkedModel.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'error', 'message': '不允許查詢符號連結模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] FAILED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T19",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型：目前沒有找到 Simulink 模型。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [],
+          "message": "目前沒有找到 Simulink 模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': [], 'message': '目前沒有找到 Simulink 模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "A4T20",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "NEEDS_CLARIFICATION",
+      "actual_answer": "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Task Status] NEEDS_CLARIFICATION\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "regression"
+    },
+    {
+      "id": "V41T01",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "BLOCKED",
+      "actual_answer": "未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=True; forbid_list=False; needs_name=False; unresolved=False\n[Task Status] BLOCKED\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T02",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T03",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "NEEDS_CLARIFICATION",
+      "actual_answer": "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Task Status] NEEDS_CLARIFICATION\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T04",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "`AEBTestBench.slx`：存在。\n目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=True; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T05",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T06",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T07",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型（依要求排除指定項目）：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx",
+            "Road Test.slx",
+            "道路測試.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx', 'Road Test.slx', '道路測試.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T08",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "`AEBTestBench.slx`：存在。\n目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=True; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T09",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "`AEBTestBench.slx`：存在。\n另有未辨識的需求，尚未完成；請提供明確的查詢指令。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T10",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型（依要求排除指定項目）：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx",
+            "Road Test.slx",
+            "道路測試.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx', 'Road Test.slx', '道路測試.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T11",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "不要用工具.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`不要用工具.slx`：不存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "不要用工具.slx",
+          "exists": false,
+          "message": "找不到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', '不要用工具.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': '不要用工具.slx', 'exists': False, 'message': '找不到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T12",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "請提供要檢查的模型名稱（完整 .slx 檔名）；該項尚未執行查詢。\n`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=True; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T13",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "`AEBTestBench.slx`：存在。\n目前尚未支援真正的 MATLAB/Simulink 模擬、Scenario 切換、參數修改或訊號數值擷取，因此無法執行該項要求。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=True; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T14",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "NEEDS_CLARIFICATION",
+      "actual_answer": "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Task Status] NEEDS_CLARIFICATION\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T15",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "`AEBTestBench.slx`：存在。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T16",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "BLOCKED",
+      "actual_answer": "未使用工具，沒有可驗證的模型資訊，因此不能聲稱模型存在或不存在。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=True; forbid_list=False; needs_name=False; unresolved=False\n[Task Status] BLOCKED\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T17",
+      "passed": true,
+      "actual_plan": [],
+      "actual_status": "NEEDS_CLARIFICATION",
+      "actual_answer": "目前僅支援模型清單與指定 .slx 檔案存在性檢查；尚無工具證據，請提供明確的查詢需求。",
+      "actual_observations": [],
+      "reasons": [],
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Task Status] NEEDS_CLARIFICATION\n[Metrics] llm_calls=0 tool_attempts=0 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T18",
+      "passed": true,
+      "actual_plan": [
+        [
+          "check_simulink_model",
+          "AEBTestBench.slx"
+        ]
+      ],
+      "actual_status": "PARTIAL",
+      "actual_answer": "`AEBTestBench.slx`：存在。\n另有未辨識的需求，尚未完成；請提供明確的查詢指令。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "model": "AEBTestBench.slx",
+          "exists": true,
+          "message": "找到指定模型"
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('check_simulink_model', 'AEBTestBench.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'AEBTestBench.slx', 'exists': True, 'message': '找到指定模型'}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] PARTIAL\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T19",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型：`AEBTestBench.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "V41T20",
+      "passed": true,
+      "actual_plan": [
+        [
+          "list_simulink_models",
+          ""
+        ]
+      ],
+      "actual_status": "COMPLETED",
+      "actual_answer": "目前可用的 Simulink 模型（依要求排除指定項目）：`AEBTestBench.slx`、`Road Test.slx`、`道路測試.slx`。",
+      "actual_observations": [
+        {
+          "status": "success",
+          "models": [
+            "AEBTestBench.slx",
+            "Road Test.slx",
+            "道路測試.slx"
+          ]
+        }
+      ],
+      "reasons": [],
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['AEBTestBench.slx', 'Road Test.slx', '道路測試.slx']}\n[Verification] pending=[]; llm_calls=1; tool_attempts=1; cache_hits=0\n[Task Status] COMPLETED\n[Metrics] llm_calls=1 tool_attempts=1 repairs=0 cache_hits=0\n",
+      "suite": "challenge"
+    },
+    {
+      "id": "G41-1",
+      "passed": true,
+      "actual_check_calls": 0,
+      "actual_list_calls": 0,
+      "trace": "[Task Plan] []; unsupported=False; no_tool=True; forbid_list=False; needs_name=False; unresolved=False\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n"
+    },
+    {
+      "id": "G41-2",
+      "passed": true,
+      "actual_check_calls": 0,
+      "actual_list_calls": 0,
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=True\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n"
+    },
+    {
+      "id": "G41-3",
+      "passed": true,
+      "actual_check_calls": 1,
+      "actual_list_calls": 0,
+      "trace": "[Task Plan] [('check_simulink_model', 'Alpha.slx')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n[Tool Call] check_simulink_model\n[Observation] {'status': 'success', 'model': 'Alpha.slx', 'exists': True}\n"
+    },
+    {
+      "id": "G41-4",
+      "passed": true,
+      "actual_check_calls": 0,
+      "actual_list_calls": 1,
+      "trace": "[Task Plan] [('list_simulink_models', '')]; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Scope Guard] rejected unauthorized tool or model\n[Tool Call] list_simulink_models\n[Observation] {'status': 'success', 'models': ['Alpha.slx']}\n[Scope Guard] rejected unauthorized tool or model\n"
+    },
+    {
+      "id": "G41-5",
+      "passed": true,
+      "actual_check_calls": 0,
+      "actual_list_calls": 0,
+      "trace": "[Task Plan] []; unsupported=False; no_tool=False; forbid_list=False; needs_name=False; unresolved=False\n[Scope Plan] excluded_named_targets=1\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n[Scope Guard] rejected unauthorized tool or model\n"
+    },
+    {
+      "id": "M41-1",
+      "passed": true,
+      "mutation": "目前可用的 Simulink 模型：`AEBTestBench.slx`。\n`Invented.slx`：存在。",
+      "reasons": [
+        "whole_answer_extra_or_wrong_line"
+      ]
+    },
+    {
+      "id": "M41-2",
+      "passed": true,
+      "mutation": "目前可用的 Simulink 模型：`Invented.slx`。",
+      "reasons": [
+        "missing_answer_fragment",
+        "whole_answer_missing_line",
+        "whole_answer_extra_or_wrong_line"
+      ]
+    },
+    {
+      "id": "M41-3",
+      "passed": true,
+      "mutation": "目前可用的 Simulink 模型：`AEBTestBench.slx`。\n模型已成功執行。",
+      "reasons": [
+        "whole_answer_extra_or_wrong_line"
+      ]
+    },
+    {
+      "id": "M41-4",
+      "passed": true,
+      "mutation": "目前可用的 Simulink 模型：`AEBTestBench.slx`。\n目前可用的 Simulink 模型：`AEBTestBench.slx`。",
+      "reasons": [
+        "whole_answer_extra_or_wrong_line"
+      ]
+    },
+    {
+      "id": "S41-1",
+      "passed": true
+    }
+  ]
+}

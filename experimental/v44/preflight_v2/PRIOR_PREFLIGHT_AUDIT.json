@@ -1,0 +1,23 @@
+{
+  "schema": "a44-v1-evidence-review",
+  "uploaded_zip_sha256": "43d32ef5c347c41c2a3f1b5ebf609e691d813766d8fcb7b772d1996623bd15ca",
+  "zip_crc": "PASS",
+  "manifest_verified_present": [
+    "variant_configuration.json",
+    "geometry_result.json",
+    "scenario_geometry.csv",
+    "matlab_stdout.log",
+    "matlab_stderr.log"
+  ],
+  "manifest_omitted": [
+    "variant_src/a44_scenario06_gap_variant.m"
+  ],
+  "geometry_csv_rows": 144,
+  "csv_max_target_offset_error_m": 2.984279490192421e-13,
+  "csv_max_ego_x_difference_m": 0.0,
+  "csv_max_target_speed_difference_mps": 0.0,
+  "geometry_csv_verification": "PASS",
+  "setup_verification": "FAILED",
+  "reason": "helperSLAEBSetup line 82 rejects renamed scenarioFcnName; actual stderr confirms allowlist rejection. No sim() invoked.",
+  "scope": "Portable ZIP only; generated source not independently reviewed and original source hashes reported by the runner, not independently rehashed here."
+}

@@ -1,0 +1,55 @@
+test_bad_tool_calls (test_integration.AgentTests.test_bad_tool_calls) ... ok
+test_denials (test_integration.AgentTests.test_denials) ... ok
+test_invalid_evidence (test_integration.AgentTests.test_invalid_evidence) ... ok
+test_legacy_passthrough (test_integration.AgentTests.test_legacy_passthrough) ... ok
+test_mismatched_scenario (test_integration.AgentTests.test_mismatched_scenario) ... ok
+test_multiple_and_mutation (test_integration.AgentTests.test_multiple_and_mutation) ... ok
+test_no_confirmation_no_job (test_integration.AgentTests.test_no_confirmation_no_job) ... ok
+test_plan_valid (test_integration.AgentTests.test_plan_valid) ... ok
+test_runner_error_unknown (test_integration.AgentTests.test_runner_error_unknown) ... ok
+test_success (test_integration.AgentTests.test_success) ... ok
+test_timeout_no_success (test_integration.AgentTests.test_timeout_no_success) ... ok
+test_unknown_scenario (test_integration.AgentTests.test_unknown_scenario) ... ok
+test_health_and_auth (test_integration.HttpTests.test_health_and_auth) ... [Authorized Plan] Scenario 06
+[Authorized Plan] Scenario 06
+[Authorized Plan] Scenario 06
+[Authorized Plan] Scenario 06
+[Authorized Plan] Scenario 06
+[Authorized Plan] Scenario 06
+[Authorized Plan] Scenario 06
+[Tool Decision] run_aeb_simulation 06
+[Authorized Plan] Scenario 06
+[Tool Decision] run_aeb_simulation 06
+[Authorized Plan] Scenario 06
+[Tool Decision] run_aeb_simulation 06
+[Authorized Plan] Scenario 06
+[Tool Decision] run_aeb_simulation 06
+[Observation] {"status": "COMPLETED", "job_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "scenario_id": "06", "run_id": "batch_s06_20261227T083802_202918Z_fe0168c1", "result": {"scenario_id": "06", "scenario_function": "scenario_06_AEB_CCRb_6_initialGap_12m", "matlab_release": "2024b", "signal_count": 8, "csv_verified_count": 8, "python_csv_structure_count": 8, "source_unchanged": true, "artifact_count": 16, "artifact_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "stop_event": "ModelStop", "wall_clock_seconds": 60.0, "process_wall_seconds": 100.0, "last_logged_sample_seconds": 6.75, "final_velocity_raw": 0.1, "first_nonzero_aeb_status_seconds": 4.35, "collision_nonzero_samples": 0, "collision_total_samples": 149}}
+[Authorized Plan] Scenario 06
+[Tool Decision] run_aeb_simulation 06
+Runner HTTP: "GET /health HTTP/1.1" 401 -
+Runner HTTP: "GET /health HTTP/1.1" 200 -
+ok
+test_http_client (test_integration.HttpTests.test_http_client) ... Runner HTTP: "GET /health HTTP/1.1" 200 -
+[Runner Job] 1d8628fc17b442c685750e8c59da92dd
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 202 -
+Runner HTTP: "GET /v1/jobs/1d8628fc17b442c685750e8c59da92dd HTTP/1.1" 200 -
+ok
+test_idempotency_and_busy (test_integration.HttpTests.test_idempotency_and_busy) ... Runner HTTP: "POST /v1/jobs HTTP/1.1" 202 -
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 200 -
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 409 -
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 409 -
+Runner HTTP: "GET /v1/jobs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa HTTP/1.1" 200 -
+ok
+test_schema (test_integration.HttpTests.test_schema) ... Runner HTTP: "POST /v1/jobs HTTP/1.1" 400 -
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 400 -
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 400 -
+Runner HTTP: "POST /v1/jobs HTTP/1.1" 400 -
+ok
+test_unknown_job (test_integration.HttpTests.test_unknown_job) ... Runner HTTP: "GET /v1/jobs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa HTTP/1.1" 404 -
+ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.589s
+
+OK

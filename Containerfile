@@ -1,14 +1,8 @@
-
+# Fresh A4.3 entry point; not the historical frozen image.
 FROM docker.io/library/python:3.11-slim
-
 WORKDIR /app
-
-# 複製並安裝 Python 套件
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-
-# 複製 Agent 與 Tools
-COPY main.py agent.py tools.py ./
-
-# 預設執行 LangGraph Agent
-CMD ["python", "agent.py"]
+COPY agent.py tools.py agent_a42.py simulation_client.py agent_a43.py report_engine.py ./
+COPY runner_service ./runner_service
+CMD ["python", "-u", "agent_a43.py"]

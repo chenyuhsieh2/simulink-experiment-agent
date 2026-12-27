@@ -1,0 +1,20 @@
+test_geometry_verify_and_tamper (test_gap_preflight.TestGap.test_geometry_verify_and_tamper) ... ok
+test_hash_mismatch_rejected (test_gap_preflight.TestGap.test_hash_mismatch_rejected) ... ok
+test_invalid_delta (test_gap_preflight.TestGap.test_invalid_delta) ... ok
+test_output_under_source_rejected (test_gap_preflight.TestGap.test_output_under_source_rejected) ... ok
+test_prepare_fixture_source_unchanged (test_gap_preflight.TestGap.test_prepare_fixture_source_unchanged) ... ok
+test_reject_changed_pattern (test_gap_preflight.TestGap.test_reject_changed_pattern) ... ok
+test_setup_marker_only_rejected (test_gap_preflight.TestGap.test_setup_marker_only_rejected) ... ok
+test_setup_markers_verified (test_gap_preflight.TestGap.test_setup_markers_verified) ... ok
+test_setup_path_not_restored (test_gap_preflight.TestGap.test_setup_path_not_restored) ... ok
+test_setup_wrong_path_rejected (test_gap_preflight.TestGap.test_setup_wrong_path_rejected) ... ok
+test_setup_wrong_return_distance_rejected (test_gap_preflight.TestGap.test_setup_wrong_return_distance_rejected) ... ok
+test_shift_2 (test_gap_preflight.TestGap.test_shift_2) ... ok
+test_shift_5 (test_gap_preflight.TestGap.test_shift_5) ... ok
+test_wrapper_source_allowlist_and_geometry (test_gap_preflight.TestGap.test_wrapper_source_allowlist_and_geometry) ... ok
+test_zero_only_name_and_marker (test_gap_preflight.TestGap.test_zero_only_name_and_marker) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.010s
+
+OK
